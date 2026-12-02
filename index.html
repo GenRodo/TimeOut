@@ -549,6 +549,8 @@ dialog::backdrop{background:rgba(18,19,18,.5);backdrop-filter:blur(2px)}
 /* Horas escritas a mano: campo de texto, se escribe 1930, 19:30 o 19 */
 input.hm{font-variant-numeric:tabular-nums;text-align:center;font-weight:600;min-width:5.2em;max-width:7em;letter-spacing:.02em}
 input.hm.bad{border-color:var(--f)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--f) 30%,transparent)}
+a.btn{text-decoration:none}
+.wsptxt{width:100%;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:4px}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -557,7 +559,7 @@ input.hm.bad{border-color:var(--f)!important;box-shadow:0 0 0 2px color-mix(in s
 const HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>TimeOut · Horario del personal</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
 const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 let S=JSON.parse(document.getElementById('estado').textContent);
-const AREAS=['Cocina','Barra','Garzones','Caja'];
+const AREAS=['Cocina','Barra','Garzones','Caja','Ayudantes'];
 const DIAS=['lun','mar','mié','jue','vie','sáb','dom'];
 const DIASL=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -575,7 +577,7 @@ function normReps(){S.nov.forEach(n=>{n.reps=n.reps||{};Object.keys(n.reps).forE
 normReps();
 const FER_BASE={"2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo", "2026-05-01": "Día del Trabajo", "2026-05-21": "Glorias Navales", "2026-06-21": "Día de los Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo", "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen", "2026-09-18": "Independencia Nacional", "2026-09-19": "Glorias del Ejército", "2026-10-12": "Encuentro de Dos Mundos", "2026-10-31": "Iglesias Evangélicas y Protestantes", "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción", "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-03-26": "Viernes Santo", "2027-03-27": "Sábado Santo", "2027-05-01": "Día del Trabajo", "2027-05-21": "Glorias Navales", "2027-06-21": "Día de los Pueblos Indígenas", "2027-06-28": "San Pedro y San Pablo", "2027-07-16": "Virgen del Carmen", "2027-08-15": "Asunción de la Virgen", "2027-09-18": "Independencia Nacional", "2027-09-19": "Glorias del Ejército", "2027-10-11": "Encuentro de Dos Mundos", "2027-10-31": "Iglesias Evangélicas y Protestantes", "2027-11-01": "Todos los Santos", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Navidad"};
 if(!S.feriados){S.feriados={};Object.keys(FER_BASE).forEach(d=>{S.feriados[d]={n:FER_BASE[d],cerrado:false};});}
-S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];
+S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};
 if(!S.notasMes){S.notasMes={};if(S.notas&&Object.keys(S.notas).length)S.notasMes[S.meses[0]]=S.notas;}
 if(S.metas.antFull==null)S.metas.antFull=200000;if(S.metas.antPart==null)S.metas.antPart=150000;
 const AUT='Autorizado por supervisor';
@@ -819,7 +821,7 @@ function vSemana(){const W=weeksOf(ui.mes);if(ui.sem>W.length)ui.sem=1;const w=W
     inArea(a).forEach(p=>{h+=`<tr class="${isVac(p.n)?'vac':''}">${whoCell(p,stats(p,w))}`;w.days.forEach(d=>{h+=td(p,d);});h+='</tr>';});
     if(areas.length===1)h+=coverage(a,w);});
   h+=`</tbody></table></div><div class="below"><div class="legend"><span class="chip k-c">Turno</span><span class="chip k-ap">Apertura</span><span class="chip abs ab-falla">Falla</span><span class="chip abs ab-lic">Licencia</span><span class="chip rep">Cubre</span><span class="chip k-apoyo">Apoyo</span><span class="chip ext">Horas extra</span><span><span class="vacm"></span>Vacante</span></div>
-  <div class="acts"><button class="btn" data-act="extnew">Registrar horas extra</button><button class="btn" data-act="nuevo">Agregar trabajador</button><button class="btn" data-act="copiar">Copiar la semana anterior en esta</button></div></div>`;
+  <div class="acts"><button class="btn" data-act="extnew">Registrar horas extra</button><button class="btn" data-act="nuevo">Agregar trabajador</button><button class="btn" data-act="copiar">Copiar la semana anterior en esta</button><button class="btn" data-act="plantilla">Plantilla de 2 semanas</button><button class="btn" data-act="wsp">Enviar por WhatsApp</button></div></div>`;
   const NM=S.notasMes[ui.mes]||{};areas.forEach(a=>{h+=NM[a]?`<p class="nota"><b>Nota de ${a}:</b> ${esc(NM[a])} <button class="btn sm" data-act="nota" data-a="${a}">Editar</button></p>`:(areas.length===1?`<p class="nota"><button class="btn sm" data-act="nota" data-a="${a}">Agregar nota de ${a} para este mes</button></p>`:'');});
   return h;}
 
@@ -956,7 +958,7 @@ function respDif(st){const L=[],n=(x,a,b)=>x+' '+(x===1?a:b);
   if(JSON.stringify(S.limpieza||null)!==JSON.stringify(st.limpieza||null))L.push(st.limpieza?'Listas de limpieza: cambian.':'Listas de limpieza: se quitan.');
   return L;}
 function applyBackup(st){
-  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
+  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
   if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];changed();dlg.close();toast('Respaldo cargado. Revisa y presiona Guardar para dejarlo.',true);}
 const hs=x=>x.slice(3)==='00'?x.slice(0,2):x;
@@ -1304,14 +1306,14 @@ function vSemanaMovil(w,areas){
     inArea(a).forEach(p=>{const st=stats(p,w),c=cellBtn(p,dd);
       h+=`<div class="mrow${isVac(p.n)?' vac':''}"><div class="mwho"><button class="nm" data-act="persona" data-p="${esc(p.n)}">${esc(tc(p.n))}</button><span class="mmeta st-${p.c==='Apoyo'?'neutral':st.cls}">${fh(st.h)} h${st.meta?' · '+esc(st.meta):''}</span></div>${c||'<span class="libre">No trabaja</span>'}</div>`;});
     h+='</section>';});
-  h+=`<div class="below"><div class="acts"><button class="btn" data-act="extnew">Registrar horas extra</button><button class="btn" data-act="nuevo">Agregar trabajador</button><button class="btn" data-act="copiar">Copiar la semana anterior</button></div></div>`;
+  h+=`<div class="below"><div class="acts"><button class="btn" data-act="extnew">Registrar horas extra</button><button class="btn" data-act="nuevo">Agregar trabajador</button><button class="btn" data-act="copiar">Copiar la semana anterior</button><button class="btn" data-act="plantilla">Plantilla de 2 semanas</button><button class="btn" data-act="wsp">Enviar por WhatsApp</button></div></div>`;
   const NM=S.notasMes[ui.mes]||{};areas.forEach(a=>{if(NM[a])h+=`<p class="nota"><b>Nota de ${a}:</b> ${esc(NM[a])} <button class="btn sm" data-act="nota" data-a="${a}">Editar</button></p>`;});
   return h;}
 
 /* ---------- estado y deshacer ---------- */
-const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas});
+const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla});
 function pushUndo(){undo.push(snapshot());if(undo.length>30)undo.shift();}
-function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
+function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
 function changed(sinRender){dirty=true;try{localStorage.setItem(DKEY,JSON.stringify({base:S.guardado,data:JSON.parse(snapshot())}));}catch(e){}
   /* sinRender: al escribir en un campo no se redibuja, para no perder el foco ni el clic siguiente */
   if(!sinRender){render();return;}const e=document.querySelector('.topbar .estado');if(e){e.className='estado dirty';e.textContent='Cambios sin guardar';}const u=document.querySelector('.topbar [data-act="undo"]');if(u)u.disabled=false;}
@@ -1511,6 +1513,19 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
     AREAS.forEach(a=>{const L=inArea(a);if(!L.length)return;h+=`<h3 class="sth">${a}</h3>`+L.map(p=>`<button class="it" data-ed="xlsgo" data-v="persona" data-p="${esc(p.n)}"><span><b>${esc(tc(p.n))}</b><small>${esc(cargoOf(p))}${p.full?' · '+esc(p.full):''}</small></span></button>`).join('');});
     h+=`<footer><button class="btn" data-ed="mexp">Volver</button><button class="btn" data-ed="close">Cancelar</button></footer>`;}
+  else if(m==='plant'){const w=weeksOf(ui.mes)[ui.sem-1],{m0}=plDesde(),uno=plAreas().length===1;
+    h+=`<h2>Plantilla de 2 semanas</h2><p class="f">Guarda dos semanas seguidas (A y B) y la app arma cualquier mes alternándolas. La alternancia sigue de un mes al otro.</p>`;
+    plAreas().forEach(a=>{h+=`<div class="absbox"><b>${a}</b><span class="hint" style="margin:0">${esc(plInfo(a))}</span></div>`;});
+    h+=`<h3>Guardar</h3><p class="hint">La semana ${w.n} (desde el ${fdate(m0)}) queda como semana A y la siguiente (desde el ${fdate(addD(m0,7))}) como B, ${uno?'para '+ui.area:'para todas las áreas'}. Reemplaza la plantilla que había.</p>
+      <div class="absbtns"><button class="btn" data-ed="plsave">Guardar estas 2 semanas como plantilla</button></div>
+      <h3>Armar el mes</h3><p class="hint">Reemplaza los turnos de ${ymName(ui.mes)} de las personas de la plantilla; los apoyos no se tocan. Si alguien se fue, sus turnos pasan a quien lo reemplaza. Se puede deshacer.</p>
+      <div class="absbtns"><button class="btn pri" data-ed="plarm"${plAreas().some(a=>S.plantilla[a])?'':' disabled'}>Armar ${ymName(ui.mes)} con la plantilla</button></div>`;
+    h+=`<footer><button class="btn" data-ed="close">Cerrar</button></footer>`;}
+  else if(m==='wsp'){const ps=[];plAreas().forEach(a=>inArea(a).forEach(p=>{if(!isVac(p.n))ps.push([p.n,tc(p.n)]);}));const txt=wspTexto();
+    h+=`<h2>Enviar horario por WhatsApp</h2><p class="f">Solo van los nombres, los días y el horario de entrada y salida. No van horas, contrato, días trabajados ni feriados.</p>`;
+    h+=`<div class="two">${fld('Quién',sel('wq',[['','Todos']].concat(ps),F.wq))}${fld('Periodo',sel('wp',[['semana','Semana '+ui.sem],['mes','Todo el mes']],F.wp))}</div>`;
+    h+=`<textarea class="wsptxt" readonly rows="12">${esc(txt)}</textarea>`;
+    h+=`<footer><button class="btn" data-ed="close">Cerrar</button><button class="btn" data-ed="wspcopy">Copiar</button><a class="btn pri" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-ed="wspgo">Abrir WhatsApp</a></footer>`;}
   else if(m==='conn'){h+=`<h2>Conexión con Google</h2><p class="f">Los datos se guardan en tu Google Drive mediante tu script. Esto se configura una vez en cada equipo.</p>`;
     h+=fld('Dirección del script (termina en /exec)',inp('url','text',F.url,' autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"'));
     h+=fld('Clave',inp('key','password',F.key,' autocomplete="off"'),'La misma que pusiste en el script.');
@@ -1572,6 +1587,10 @@ function openNov(p,tipo,d,existing){if(existing){F=JSON.parse(JSON.stringify(exi
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   const b=e.target.closest('[data-ed]');if(!b||b.disabled)return;const a=b.dataset.ed;
   if(a==='close'){dlg.close();return;}
+  if(a==='plsave'){plGuardar();draw();return;}
+  if(a==='plarm'){plArmar();return;}
+  if(a==='wspgo'){return;}
+  if(a==='wspcopy'){const x=wspTexto();(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast('Horario copiado. Pégalo en WhatsApp.')).catch(()=>{const ta=dlg.querySelector('.wsptxt');if(ta){ta.select();document.execCommand('copy');toast('Horario copiado.');}});return;}
   if(a==='xlsgo'){dlg.close();exportX(b.dataset.v,b.dataset.p);return;}
   if(a==='xlspers'){openD('xlsp');return;}
   if(a==='mundo'){doUndo();return;}
@@ -1711,7 +1730,7 @@ dlg.addEventListener('change',e=>{const t=e.target;if(edSoloLect()){draw();retur
   if(t.dataset.k&&(ed.mode==='ant'||ed.mode==='cons')){const k=t.dataset.k;F[k]=t.value;F.err='';
     if(ed.mode==='ant'&&k==='p'){const p=person(F.p);F.rut=p&&p.rut||'';F.cargo=p&&p.cargo||'';draw();}else if(ed.mode==='cons'&&k==='local'){draw();}
     if(ed.mode==='ant')antLive();else consLive();return;}
-  if(t.dataset.k){F[t.dataset.k]=t.value;F.err='';if(['d1','d2','dest','c','nc','hasta','o'].includes(t.dataset.k)){if(t.dataset.k==='d1'&&(!F.d2||F.d2<F.d1))F.d2=F.d1;draw();}}});
+  if(t.dataset.k){F[t.dataset.k]=t.value;F.err='';if(['d1','d2','dest','c','nc','hasta','o','wq','wp'].includes(t.dataset.k)){if(t.dataset.k==='d1'&&(!F.d2||F.d2<F.d1))F.d2=F.d1;draw();}}});
 function antLive(){const p=person(F.p),mx=antMax(p,F.fecha),c=p&&(F.fecha?cOn(p,F.fecha):p.c),m=+F.monto||0,ov=mx&&m>mx;const el=dlg.querySelector('#antHint');
   if(el)el.innerHTML=!p?'':mx==null?(c==='Apoyo'?'Apoyo: sin máximo.':'Define si es full o part time para ver su máximo.'):ov?`<span class="warnb">Pasa el máximo de ${money(mx)} (${CLBL[c].toLowerCase()}): queda como autorizado por supervisor.</span>`:`Máximo ${money(mx)} (${CLBL[c].toLowerCase()}).`;
   const o=dlg.querySelector('[data-k=obs]');if(ov&&!F.obs){F.obs=AUT;if(o)o.value=AUT;}else if(!ov&&F.obs===AUT){F.obs='';if(o)o.value='';}
@@ -1732,6 +1751,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='contrato'){const p=person(b.dataset.p);if(p.c!=='?'){editPer(p);return;}pushUndo();p.c=CONTR[(CONTR.indexOf(p.c)+1)%CONTR.length];changed();}
   else if(a==='undo'){doUndo();$('#toast').classList.remove('on');}
   else if(a==='copiar'){if(mesCerr(ui.mes))toast(cerrMsg(ui.mes));else copyPrev();}
+  else if(a==='plantilla')openD('plant');
+  else if(a==='wsp'){F={wq:'',wp:'semana'};openD('wsp');}
   else if(a==='cerrar')openD('cerrar');
   else if(a==='reabrir')openD('reabrir');
   else if(a==='save')save();
@@ -1782,6 +1803,43 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.act!=='resbu
   const i=document.querySelector('[data-act="resbuscar"]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!dlg.open&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();doUndo();}});
 
+/* ---------- plantilla de 2 semanas: la semana A y la B se repiten. Se guarda por área, anclada al lunes de la semana A,
+   así la alternancia sigue igual de un mes al otro aunque el mes empiece a mitad de semana. ---------- */
+const plAreas=()=>ui.area==='Todas'?AREAS:[ui.area];
+const dDias=(a,b)=>Math.round((Dt(b)-Dt(a))/864e5);
+const plSem=(P,d)=>((Math.floor(dDias(P.ancla,d)/7))%2+2)%2;
+function plDesde(){const w=weeksOf(ui.mes)[ui.sem-1];const m0=w.days[0].iso;return {m0,dias:range(m0,addD(m0,13))};}
+function plGuardar(){const {m0,dias}=plDesde();
+  if(dias.some(d=>!S.meses.includes(ymOf(d)))){toast('Esta semana y la siguiente tienen que estar creadas completas. Elige una semana anterior o crea el mes siguiente.');return;}
+  const D={};dias.forEach((d,i)=>D[d]=i);pushUndo();const L=[];
+  plAreas().forEach(a=>{const sem=[[],[]];
+    S.turnos.forEach(t=>{const i=D[t.d],p=person(t.p);if(i==null||t.t==='apoyo'||!p||p.a!==a||p.c==='Apoyo')return;sem[i>6?1:0].push({p:t.p,k:i%7,s:t.s,e:t.e,t:t.t});});
+    if(sem[0].length||sem[1].length){S.plantilla[a]={ancla:m0,sem};L.push(a);}});
+  if(!L.length){undo.pop();toast('No hay turnos en estas dos semanas para guardar.');return;}
+  changed();toast('Plantilla guardada ('+L.join(', ')+'): semana A desde el '+fdate(m0)+', semana B desde el '+fdate(addD(m0,7))+'.',true);}
+function plArmar(){const ym=ui.mes;if(mesCerr(ym)){toast(cerrMsg(ym));return;}
+  const A=plAreas().filter(a=>S.plantilla[a]);if(!A.length){toast('Primero guarda una plantilla.');return;}
+  const dias=monthDays(ym),M={};dias.forEach(d=>M[d]=1);const add=[],quita={};
+  A.forEach(a=>{const P=S.plantilla[a];P.sem.forEach(L=>L.forEach(x=>{quita[x.p]=1;}));
+    dias.forEach(d=>{const sem=P.sem[plSem(P,d)],k=dow(d);
+      sem.forEach(x=>{if(x.k!==k)return;const q=owner(x.p,d);if(!q)return;quita[q.n]=1;
+        if(!add.some(y=>y.p===q.n&&y.d===d&&y.s===x.s))add.push({id:nid(),a:q.a,p:q.n,d,s:x.s,e:x.e,t:x.t});});});});
+  pushUndo();S.turnos=S.turnos.filter(t=>!(quita[t.p]&&M[t.d]&&t.t!=='apoyo')).concat(add);dlg.close();changed();
+  toast(ymName(ym)+' armado con la plantilla ('+A.join(', ')+'): '+add.length+' turnos.',true);}
+function plInfo(a){const P=S.plantilla[a];if(!P)return 'Sin plantilla.';
+  return 'Semana A desde el '+fdate(P.ancla)+'. En '+ymName(ui.mes)+': '+weeksOf(ui.mes).map(w=>'sem '+w.n+' = '+(plSem(P,w.days[0].iso)?'B':'A')).join(', ')+'.';}
+
+/* ---------- WhatsApp: solo nombre, días y horario de entrada y salida (sin horas, contrato, días trabajados ni feriados) ---------- */
+function wspTexto(){const w=weeksOf(ui.mes)[ui.sem-1];
+  const dias=F.wp==='mes'?monthDays(ui.mes):w.days.filter(d=>d.inMonth).map(d=>d.iso);
+  const fecha=d=>tc(DIAS[dow(d)])+' '+(+d.slice(8));
+  let t=`*Horario ${ui.area==='Todas'?'del personal':ui.area}*\n`+(F.wp==='mes'?ymName(ui.mes):`Semana del ${+dias[0].slice(8)} al ${+dias[dias.length-1].slice(8)} de ${MESES[+ui.mes.slice(5,7)-1]}`)+'\n';
+  plAreas().forEach(a=>{inArea(a).forEach(p=>{if(isVac(p.n)||(F.wq&&F.wq!==p.n))return;
+    const L=dias.map(d=>{const rp=REPIX[p.n+'|'+d]||[];if(!active(p,d)&&!rp.length)return null;const n=NOVIX[p.n+'|'+d];
+      const H=cerrado(d)?[]:sh(p.n,d).filter(x=>!absT(n,x)).map(x=>x.s+' a '+x.e).concat(rp.map(o=>o.s+' a '+o.e));
+      if(!H.length&&p.c==='Apoyo')return null;return fecha(d)+': '+(H.length?H.join(' y '):'Libre');}).filter(Boolean);
+    if(!L.length)return;t+=`\n*${tc(p.n)}*\n`+L.join('\n')+'\n';});});
+  return t.trim();}
 function copyPrev(){const w=weeksOf(ui.mes)[ui.sem-1];const names={};S.personas.forEach(p=>{if(ui.area==='Todas'||p.a===ui.area)names[p.n]=1;});
   const tgt=w.days.filter(d=>d.inMonth).map(d=>d.iso),T={};tgt.forEach(d=>T[d]=1);const src={};tgt.forEach(d=>{src[addD(d,-7)]=d;});
   pushUndo();S.turnos=S.turnos.filter(t=>!(names[t.p]&&T[t.d]&&t.t!=='apoyo'));
@@ -2098,7 +2156,7 @@ function api(method,body){const post=b=>fetch(CONF.url,{method:'POST',body:JSON.
     window.__scriptViejo=true;const sep=CONF.url.includes('?')?'&':'?';
     return fetch(CONF.url+sep+'key='+encodeURIComponent(CONF.key)+'&t='+Date.now()).then(x=>x.json());});}
 function applyState(st){S.personas=st.personas||[];S.turnos=st.turnos||[];S.meses=(st.meses&&st.meses.length?st.meses:S.meses).slice().sort();S.metas=Object.assign({},S.metas,st.metas||{});
-  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];
+  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};
   S.notasMes=st.notasMes||(st.notas&&Object.keys(st.notas).length?{[S.meses[0]]:st.notas}:{});S.guardado=st.guardado||null;
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});
   S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
