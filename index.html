@@ -612,6 +612,8 @@ select.enh{display:none!important}
 .rdet[open] summary::after,.phor[open]>summary::after{transform:rotate(90deg)}
 .rdet .stats{margin:10px 0 0}
 .phor>summary{color:var(--ink);font-size:16px;font-weight:800;margin:4px 0 10px}
+.improw{display:grid;grid-template-columns:minmax(110px,1fr) 1.4fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}.improw span b{display:block}.improw small{color:var(--muted);font-size:12px}
+.lista .hrow .acts{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -960,7 +962,7 @@ function vPagos(){const ym=ui.mes,mes=MESES[+ym.slice(5,7)-1],ord=(a,b)=>{const 
       <tr class="tot"><td colspan="4">Total anticipos</td><td class="m">${money(totA)}</td><td colspan="2"></td></tr></tbody></table></div>`;
   h+=`<p class="nota">Máximo por anticipo: full time ${money(S.metas.antFull)}, part time ${money(S.metas.antPart)}. Un anticipo por persona al mes; si pasa del máximo queda como "${AUT}".</p></div>`;
   const C=S.consumos.filter(c=>ymOf(c.d)===ym).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:ord(a,b));
-  h+=`<div class="lista"><div class="hrow"><h3>Consumo de ${mes}</h3><button class="btn pri" data-act="consnew">Registrar consumo</button></div>`;
+  h+=`<div class="lista"><div class="hrow"><h3>Consumo de ${mes}</h3><div class="acts"><label class="btn">Cargar Excel de consumos<input type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" data-file="consx" hidden></label><button class="btn pri" data-act="consnew">Registrar consumo</button></div></div>`;
   if(!C.length)h+='<p class="nota">No hay consumos registrados este mes.</p>';
   else{const per={};C.forEach(c=>{const x=per[c.p]=per[c.p]||{express:0,novu:0};x[c.local]+=consCalc(c).tot;});
     const keys=Object.keys(per).sort((a,b)=>ord({p:a},{p:b}));let te=0,tn=0;
@@ -1603,6 +1605,17 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
     AREAS.forEach(a=>{const L=inArea(a);if(!L.length)return;h+=`<h3 class="sth">${a}</h3>`+L.map(p=>`<button class="it" data-ed="xlsgo" data-v="persona" data-p="${esc(p.n)}"><span><b>${esc(tc(p.n))}</b><small>${esc(cargoOf(p))}${p.full?' · '+esc(p.full):''}</small></span></button>`).join('');});
     h+=`<footer><button class="btn" data-ed="mexp">Volver</button><button class="btn" data-ed="close">Cancelar</button></footer>`;}
+  else if(m==='consimp'){const R=consImpRows(),ok=R.filter(x=>x.p),names=[...new Set(F.rows.map(x=>normC(x.cli)))],cliOf=k=>F.rows.find(x=>normC(x.cli)===k).cli;
+    const PO=[['','No cargar']].concat(...AREAS.map(a=>S.personas.filter(p=>p.a===a&&!isVac(p.n)&&(ACT[p.n]||F.rows.some(x=>F.asig[normC(x.cli)]===p.n))).map(p=>[p.n,tc(p.n)+' ('+a+')'])));
+    h+=`<h2>Cargar consumos</h2><p class="f">${esc(F.archivo)}: ${F.rows.length} ${F.rows.length===1?'pedido nuevo':'pedidos nuevos'}${F.dup?`, ${F.dup} ya estaban cargados`:''}${F.noComp?`, ${F.noComp} sin completar (no se cargan)`:''}${F.malas?`, ${F.malas} sin fecha o monto`:''}.</p>`;
+    h+=fld('Local',sel('local',[['express','EXPRESS FOOD (20% de descuento)'],['novu','NOVU (sin descuento)']],F.local));
+    if(!F.rows.length)h+='<p class="empty">No hay consumos nuevos para cargar.</p>';
+    else{h+=`<h3>¿Quién es cada cliente?</h3><p class="hint">Revisa que cada nombre del Excel corresponda al trabajador correcto. Los que quedan en "No cargar" se saltan.</p>`;
+      names.forEach(k=>{const n=F.rows.filter(x=>normC(x.cli)===k).length;h+=`<div class="improw"><span><b>${esc(cliOf(k))}</b><small>${n} ${n===1?'pedido':'pedidos'}</small></span><select data-imp="${esc(k)}" aria-label="Trabajador para ${esc(cliOf(k))}">${PO.map(o=>`<option value="${esc(o[0])}"${(F.asig[k]||'')===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;});
+      const per={};ok.forEach(x=>{const k=consCalc({monto:x.monto,delivery:x.dl,local:F.local});const y=per[x.p]=per[x.p]||{n:0,t:0};y.n++;y.t+=k.tot;});
+      if(ok.length)h+=`<h3>Resumen</h3><div class="scroll"><table class="ft pg"><thead><tr><th>Trabajador</th><th class="m">Pedidos</th><th class="m">Total${F.local==='express'?' con descuento':''}</th></tr></thead><tbody>${Object.keys(per).map(p=>`<tr><td><b>${esc(tc(p))}</b></td><td class="m">${per[p].n}</td><td class="m">${money(per[p].t)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="m">${ok.length}</td><td class="m">${money(Object.values(per).reduce((a,y)=>a+y.t,0))}</td></tr></tbody></table></div>`;}
+    if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
+    h+=`<footer><button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="consimpok"${ok.length?'':' disabled'}>Agregar ${ok.length} ${ok.length===1?'consumo':'consumos'}</button></footer>`;}
   else if(m==='plant'){const w=weeksOf(ui.mes)[ui.sem-1],{m0}=plDesde(),uno=plAreas().length===1;
     h+=`<h2>Plantilla de 2 semanas</h2><p class="f">Guarda dos semanas seguidas (A y B) y la app arma cualquier mes alternándolas. La alternancia sigue de un mes al otro.</p>`;
     plAreas().forEach(a=>{h+=`<div class="absbox"><b>${a}</b><span class="hint" style="margin:0">${esc(plInfo(a))}</span></div>`;});
@@ -1677,6 +1690,9 @@ function openNov(p,tipo,d,existing){if(existing){F=JSON.parse(JSON.stringify(exi
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   const b=e.target.closest('[data-ed]');if(!b||b.disabled)return;const a=b.dataset.ed;
   if(a==='close'){dlg.close();return;}
+  if(a==='consimpok'){const R=consImpRows().filter(x=>x.p);if(!R.length)return;pushUndo();
+    R.forEach(x=>S.consumos.push({id:nid('c'),p:x.p,d:x.d,local:F.local,monto:x.monto,delivery:F.local==='express'?x.dl:0,ped:x.ped||undefined}));
+    const ms=[...new Set(R.map(x=>ymOf(x.d)))];dlg.close();changed();toast(R.length+(R.length===1?' consumo agregado':' consumos agregados')+(ms.length>1||ms[0]!==ui.mes?' (en '+ms.map(ymName).join(', ')+')':'')+'.',true);return;}
   if(a==='plsave'){plGuardar();draw();return;}
   if(a==='plarm'){plArmar();return;}
   if(a==='wspgo'){return;}
@@ -1815,6 +1831,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
 
 dlg.addEventListener('change',e=>{const t=e.target;if(edSoloLect()){draw();return;}
   if(t.dataset.file==='resp'){const f=t.files&&t.files[0];if(!f)return;f.text().then(loadBackup).catch(()=>toast('No se pudo leer el archivo.'));return;}
+  if(ed.mode==='consimp'){if(t.dataset.imp!=null){F.asig[t.dataset.imp]=t.value;draw();return;}if(t.dataset.k==='local'){F.local=t.value;draw();return;}}
   if(t.dataset.k&&ed.mode==='ext'){const k=t.dataset.k;F[k]=t.value;F.err='';if(k==='p'||k==='d'){extDefault();draw();}else{const el=dlg.querySelector('#extDur');if(el)el.textContent=F.s&&F.e?fh(dur(F.s,F.e))+' h extra':'';}return;}
   if(t.dataset.cl&&ed.mode==='turno'){const s=S.turnos.find(x=>x.id===t.closest('.edrow').dataset.id);if(!s)return;touch();s[t.dataset.cl]=t.value;changed();draw();return;}
   if(t.dataset.x&&ed.mode==='turno'){const row=t.closest('[data-xid]'),x=S.extras.find(y=>y.id===row.dataset.xid);if(!x)return;if(t.dataset.x!=='m'&&!t.value)return;touch();x[t.dataset.x]=t.dataset.x==='m'?t.value.trim():t.value;changed();if(t.dataset.x!=='m')draw();return;}
@@ -1884,6 +1901,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='novedit'){const n=S.nov.find(x=>x.id===b.dataset.id);if(n)openNov(null,null,null,n);}
   else if(a==='descartar'){try{localStorage.removeItem(DKEY);}catch(x){}location.reload();}});
 document.addEventListener('change',e=>{const t=e.target;if(dlg.contains(t))return;
+  if(t.dataset.file==='consx'){const f=t.files&&t.files[0];t.value='';if(f)consCargar(f);return;}
   if(t.dataset.file==='lmp'){const f=t.files&&t.files[0];if(f)f.text().then(lmpCargar).catch(()=>toast('No se pudo leer el archivo.'));return;}
   if(t.dataset.lmp){lmpCampo(t);return;}
   if(t.dataset.act==='lmpfecha'){if(t.value){ui.lmpDia=t.value;render();}return;}
@@ -1936,6 +1954,55 @@ function enhanceSelects(root){(root||document).querySelectorAll('select:not([dat
     const sel=L.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:'nearest'});});});}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pick'))return;document.querySelectorAll('.pick.open').forEach(x=>{x.classList.remove('open');const p=x.querySelector('.pick-p');if(p)p.remove();});},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=document.querySelector('.pick.open');if(!o)return;e.preventDefault();e.stopPropagation();o.classList.remove('open');const p=o.querySelector('.pick-p');if(p)p.remove();o.querySelector('.pick-b').focus();},true);
+
+/* ---------- cargar consumos desde el Excel de pedidos (Pedido, Fecha, Estado, Cliente "Nombre consumo", Subtotal, Cargos envío, Total) ---------- */
+async function unzipXlsx(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('No es un archivo Excel (.xlsx).');
+  const n=dv.getUint16(e+10,true);let o=dv.getUint32(e+16,true);const F={},dec=new TextDecoder();
+  for(let i=0;i<n;i++){const meth=dv.getUint16(o+10,true),cs=dv.getUint32(o+20,true),nl=dv.getUint16(o+28,true),xl=dv.getUint16(o+30,true),cl=dv.getUint16(o+32,true),lo=dv.getUint32(o+42,true);
+    const name=dec.decode(u.subarray(o+46,o+46+nl));o+=46+nl+xl+cl;
+    if(!/^xl\/(sharedStrings\.xml|workbook\.xml|_rels\/workbook\.xml\.rels|worksheets\/sheet\d+\.xml)$/.test(name))continue;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(ds,ds+cs);
+    if(meth===0)F[name]=dec.decode(raw);
+    else if(meth===8){if(typeof DecompressionStream==='undefined')throw new Error('Este navegador no puede abrir Excel. Guárdalo como CSV y cárgalo de nuevo.');
+      F[name]=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();}}
+  return F;}
+async function leerXlsx(buf){const F=await unzipXlsx(buf),P=s=>new DOMParser().parseFromString(s,'application/xml');
+  const SS=F['xl/sharedStrings.xml']?[...P(F['xl/sharedStrings.xml']).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  let sheet=null;try{const wb=P(F['xl/workbook.xml']),rid=wb.getElementsByTagName('sheet')[0].getAttribute('r:id'),rel=[...P(F['xl/_rels/workbook.xml.rels']).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+    if(rel)sheet=F['xl/'+rel.getAttribute('Target').replace(/^\/?xl\//,'').replace(/^\//,'')];}catch(x){}
+  if(!sheet){const k=Object.keys(F).filter(k=>/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];sheet=k&&F[k];}
+  if(!sheet)throw new Error('El Excel no tiene hojas.');
+  const col=ref=>{let c=0;for(const ch of ref.replace(/\d+/g,''))c=c*26+ch.charCodeAt(0)-64;return c-1;};
+  return [...P(sheet).getElementsByTagName('row')].map(r=>{const row=[];[...r.getElementsByTagName('c')].forEach(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let x;
+    if(t==='s')x=SS[+(v&&v.textContent)];else if(t==='inlineStr')x=[...c.getElementsByTagName('t')].map(z=>z.textContent).join('');else if(v){x=v.textContent;if(t!=='str'&&t!=='b'&&x!==''&&!isNaN(+x))x=+x;}
+    row[col(c.getAttribute('r'))]=x;});return row;});}
+function leerCsv(txt){const sep=(txt.split('\n')[0].match(/;/g)||[]).length>(txt.split('\n')[0].match(/,/g)||[]).length?';':',';
+  return txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const o=[];let cur='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){o.push(cur);cur='';}else cur+=ch;}o.push(cur);return o.map(x=>x.trim());});}
+const normC=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function impFecha(v){if(typeof v==='number'&&v>20000){const d=new Date(Math.round((v-25569)*864e5));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+  const m=String(v||'').trim().match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+pad(+m[2])+'-'+pad(+m[1]);}
+  const m2=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m2?m2[0]:null;}
+const impMonto=v=>typeof v==='number'?Math.round(v):Math.round(+String(v||'').replace(/[^\d,-]/g,'').replace(',','.')||0);
+function impPersona(cli){const nm=normC(String(cli||'').replace(/consumo/ig,''));if(!nm)return '';
+  const P=S.personas.filter(p=>!isVac(p.n)),pr=p=>(ACT[p.n]?0:1);
+  let c=P.filter(p=>normC(p.n)===nm||normC(tc(p.n))===nm);if(!c.length)c=P.filter(p=>normC(p.n).split(' ')[0]===nm.split(' ')[0]);
+  if(!c.length)c=P.filter(p=>p.full&&normC(p.full).split(' ').includes(nm.split(' ')[0]));
+  c.sort((a,b)=>pr(a)-pr(b));return c.length===1||(c.length>1&&pr(c[0])<pr(c[1]))?c[0].n:'';}
+async function consCargar(file){let rows;
+  try{rows=/\.csv$/i.test(file.name)?leerCsv(await file.text()):await leerXlsx(await file.arrayBuffer());}catch(e){toast('No se pudo leer el archivo: '+(e.message||e));return;}
+  const hi=rows.findIndex(r=>(r||[]).some(x=>/cliente/i.test(String(x||''))));if(hi<0){toast('No encontré la columna "Cliente" en el archivo.');return;}
+  const H=rows[hi].map(x=>normC(x)),ix=re=>H.findIndex(x=>re.test(x||''));
+  const C={ped:ix(/pedido/),f:ix(/fecha/),est:ix(/estado/),cli:ix(/cliente/),sub:ix(/subtot/),env:ix(/envio|delivery|despacho/),tot:ix(/^total/)};
+  if(C.f<0||(C.sub<0&&C.tot<0)){toast('Faltan las columnas Fecha y Subtotal (o Total).');return;}
+  const ya={};S.consumos.forEach(c=>{if(c.ped)ya[c.ped]=1;});const L=[];let noComp=0,dup=0,malas=0;
+  rows.slice(hi+1).forEach(r=>{if(!r||!r.some(x=>x!==undefined&&x!==''))return;const est=C.est>=0?normC(r[C.est]):'completado';
+    if(est&&!/complet|entregad|pagad|finaliz/.test(est)){noComp++;return;}
+    const ped=C.ped>=0?String(r[C.ped]||'').trim():'',d=impFecha(r[C.f]),env=C.env>=0?impMonto(r[C.env]):0;
+    const monto=C.sub>=0?impMonto(r[C.sub]):impMonto(r[C.tot])-env;if(!d||!(monto>0)){malas++;return;}
+    if(ped&&ya[ped]){dup++;return;}const cli=String(r[C.cli]||'').trim();L.push({ped,d,cli,p:impPersona(cli),monto,dl:env});});
+  const asig={};L.forEach(x=>{const k=normC(x.cli);if(!(k in asig))asig[k]=x.p;});
+  F={archivo:file.name,rows:L,asig,local:'express',noComp,dup,malas,err:''};openD('consimp');}
+function consImpRows(){return F.rows.map(x=>Object.assign({},x,{p:F.asig[normC(x.cli)]||''}));}
 
 /* ---------- plantilla de 2 semanas: la semana A y la B se repiten. Se guarda por área, anclada al lunes de la semana A,
    así la alternancia sigue igual de un mes al otro aunque el mes empiece a mitad de semana. ---------- */
