@@ -1084,8 +1084,7 @@ function vPersona(){let p=person(ui.persona);if(!p||!ACT[p.n]){p=S.personas.find
       ${N.length?`<ul class="rnov">${N.map(x=>`<li class="rn-${x.k}"><i></i><div><b>${x.tit}: ${x.val}</b><small>${x.exp}</small></div></li>`).join('')}</ul>`:'<p class="rnone">✓ Sin novedades este mes</p>'}
       ${dq.desc>0?`<p class="rdesc">Total a descontar: <b>${hmin(dq.desc)}</b></p>`:''}
       ${plata.length?`<p class="rplata">${plata.join(' · ')}</p>`:''}
-      ${c!=='Apoyo'?`<p class="rvac">Vacaciones disponibles: ${sv}${sv!=='Sin dato'?' días':''}</p>`:''}
-      <details class="rdet"><summary>Ver detalle completo</summary><div class="stats">${items.map(([k,v,hi])=>`<div class="st${hi?' hi':''}"><span>${k}</span><b>${v}</b></div>`).join('')}</div></details></div>`;}
+      ${c!=='Apoyo'?`<p class="rvac">Vacaciones disponibles: ${sv}${sv!=='Sin dato'?' días':''}</p>`:''}</div>`;}
   h+=`<details class="phor" id="phor"${ui.phor?' open':''}><summary class="sth">Horario de ${MESES[+ui.mes.slice(5,7)-1]}</summary>`;
   if(narrow()){weeksOf(ui.mes).forEach(w=>{const st=stats(p,w);h+=`<div class="card wk"><div class="wkh"><b>Semana ${w.n}</b><span class="muted">${w.lbl}</span><span class="wkm st-${p.c==='Apoyo'?'neutral':st.cls}">${fh(st.h)} h${st.meta?' · '+esc(st.meta):''}</span></div>${w.days.filter(x=>x.inMonth).map(x=>{const c=cellBtn(p,x);return c?`<div class="drow"><span class="dl">${DIAS[x.dow]} ${x.day}</span>${c}</div>`:'';}).join('')}</div>`;});return h+'</details>';}
   h+='<div class="scroll"><table class="grid"><thead><tr><th class="who">Semana</th>';DIAS.forEach(d=>{h+=`<th scope="col">${d}</th>`;});h+='</tr></thead><tbody>';
