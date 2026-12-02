@@ -552,6 +552,40 @@ input.hm.bad{border-color:var(--f)!important;box-shadow:0 0 0 2px color-mix(in s
 a.btn{text-decoration:none}
 .wspprev{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:4px}.wspprev img{display:block;width:100%;height:auto}.wspprev .empty{padding:12px;color:#555}
 .wsptxt{width:100%;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:4px}
+/* ====== Listas: botones a la vista y selector con búsqueda ====== */
+select.enh{display:none!important}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;line-height:1.25;cursor:pointer;transition:border-color .12s,background .12s;flex:1 1 auto;min-width:0}
+.opt-b small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.opt-b:hover:not(:disabled){border-color:color-mix(in srgb,var(--sel) 45%,var(--line))}
+.opt-b[aria-checked="true"]{border-color:var(--sel);background:color-mix(in srgb,var(--sel) 9%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 1px var(--sel)}
+.opt-b:disabled{opacity:.5;cursor:default}
+.fl .opts,.fl .pick{color:var(--ink)}
+.pick{position:relative;min-width:0}
+.pick-b{display:flex;align-items:center;gap:8px;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:14.5px;text-align:left;cursor:pointer;min-height:40px}
+.pick-b:hover:not(:disabled){border-color:color-mix(in srgb,var(--sel) 45%,var(--line))}
+.pick.open .pick-b{border-color:var(--sel);box-shadow:0 0 0 3px color-mix(in srgb,var(--sel) 15%,transparent)}
+.pick-b .pv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-b .chev{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .15s}
+.pick.open .chev{transform:rotate(180deg)}
+.av{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--sel) 14%,var(--soft));color:var(--sel);font-style:normal;font-size:11px;font-weight:800;letter-spacing:.02em}
+.pick-p{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(18,19,18,.18);padding:6px;animation:pkin .12s ease-out}
+.pick.inl .pick-p{position:static;margin-top:6px;box-shadow:0 6px 18px rgba(18,19,18,.1)}
+@keyframes pkin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pick-q{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:14.5px;margin-bottom:6px}
+.pick-l{max-height:min(320px,45vh);overflow:auto;display:flex;flex-direction:column;gap:2px}
+.pick-g{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 8px 3px}
+.pick-o{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;width:100%;border:0;background:none;color:var(--ink);border-radius:9px;padding:8px;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer}
+.pick-o .pv{flex:1;min-width:0}
+.pick-o small{flex-basis:100%;font-weight:500;font-size:12px;color:var(--muted);padding-left:0}
+.pick-o .av+.pv+small{padding-left:34px}
+.pick-o:hover:not(:disabled),.pick-o:focus-visible{background:var(--soft)}
+.pick-o[aria-selected="true"]{background:color-mix(in srgb,var(--sel) 10%,transparent)}
+.pick-o .ck{color:var(--sel);font-size:14px;margin-left:auto}
+.pick-o:disabled{opacity:.45}
+.pv .pa{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);margin-left:4px}
+.mesnav .pick-b{border-radius:10px;font-weight:700;min-width:170px}
+.mesnav .pick-p{min-width:230px}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -1048,7 +1082,8 @@ function render(){index();
       if(ui.vista==='semana')sub+=`<div class="seg weeks" aria-label="Semana">${weeksOf(ui.mes).map(w=>`<button data-act="sem" data-v="${w.n}" aria-pressed="${ui.sem===w.n}">Sem ${w.n}<small>${w.lbl}</small></button>`).join('')}</div>`;}
     sub+='</div>';}
   const body=ui.vista==='hoy'?vHoy():ui.vista==='semana'?vSemana():ui.vista==='mes'?vMes():ui.vista==='resumen'?vResumen():ui.vista==='cierre'?vCierre():ui.vista==='pagos'?vPagos():ui.vista==='limpieza'?vLimpieza():ui.vista==='reservas'?vReservas():vPersona();
-  $('#root').innerHTML=`<div class="app${isMini()?' mini':''}">${side}<div class="mainw">${top}<main class="content">${banner}${sub}${body}</main></div></div><nav class="bnav" aria-label="Secciones">${NAV.map(([v,l,k])=>`<button data-act="vista" data-v="${v}" class="${navOn(v)?'on':''}"${navOn(v)?' aria-current="page"':''}>${ico(k)}<span>${l}</span></button>`).join('')}</nav>`;}
+  $('#root').innerHTML=`<div class="app${isMini()?' mini':''}">${side}<div class="mainw">${top}<main class="content">${banner}${sub}${body}</main></div></div><nav class="bnav" aria-label="Secciones">${NAV.map(([v,l,k])=>`<button data-act="vista" data-v="${v}" class="${navOn(v)?'on':''}"${navOn(v)?' aria-current="page"':''}>${ico(k)}<span>${l}</span></button>`).join('')}</nav>`;
+  enhanceSelects($('#root'));}
 
 /* ---------- limpieza: listas por área; los responsables salen del horario de cada día ---------- */
 const LMP_MOM={apertura:'Apertura',durante:'Durante el servicio',cierre:'Cierre'},LMP_ORD={apertura:0,durante:1,cierre:2};
@@ -1560,7 +1595,7 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
     if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
     h+=`<footer>${nuevo?'':'<button class="btn" data-ed="resdel">Borrar</button>'}<button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="ressave">Guardar reserva</button></footer>`;}
   const ro=edSoloLect();if(ro)h=h.replace('<div class="ed">',`<div class="ed"><div class="banner">${esc(ro)}</div>`);
-  dlg.innerHTML=h+'</div>';if(m==='wsp')wspPrev();
+  dlg.innerHTML=h+'</div>';enhanceSelects(dlg);if(m==='wsp')wspPrev();
   if(ro)dlg.querySelectorAll('input,select,textarea,button').forEach(el=>{if(el.dataset.ed!=='close'&&el.dataset.ed!=='novedit')el.disabled=true;});}
 
 /* mes cerrado que tocaría guardar el diálogo abierto (null si ninguno) */
@@ -1807,6 +1842,46 @@ document.addEventListener('change',e=>{const t=e.target;if(dlg.contains(t))retur
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.act!=='resbuscar'||dlg.contains(t))return;ui.resQ=t.value;render();
   const i=document.querySelector('[data-act="resbuscar"]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!dlg.open&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();doUndo();}});
+
+/* ---------- listas: en vez del desplegable del sistema, botones a la vista (pocas opciones) o un selector con búsqueda.
+   El <select> original queda escondido y recibe el cambio, así todo lo demás sigue igual. ---------- */
+const SELHINT={
+  t:{c:'Dentro de sus horas de contrato',ap:'Fuera de contrato, se paga aparte',apoyo:'Sin horario fijo'},
+  c:{Full:'Se paga por días · meta 44,5–45 h',Part:'Se paga por horas · máx. 30 h',Apoyo:'Sin horario ni contrato'},
+  pago:{cubre:'Cuenta como turno trabajado',extra:'Se paga como horas extra',apoyo:'Se registra como apoyo'}};
+const selKey=s=>s.dataset.f||s.dataset.rk||s.dataset.k||s.dataset.act||s.dataset.cl||'';
+const ini=t=>String(t).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+function enhanceSelects(root){(root||document).querySelectorAll('select:not([data-nat]):not(.enh)').forEach(s=>{
+  s.classList.add('enh');const O=[...s.options],key=selKey(s),hint=SELHINT[key]||{},inDlg=!!s.closest('dialog');
+  const tot=O.reduce((a,o)=>a+o.text.length,0),chips=O.length<=5&&tot<=64&&!s.closest('.mesnav');
+  const persona=/^(p|psel|wq|o|otro|nc|lmpelige)$/.test(key)||/Trabajador|Reemplazo|quién/i.test(s.getAttribute('aria-label')||'');
+  const fire=v=>{if(s.value===v)return;s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));};
+  if(chips){const g=document.createElement('div');g.className='opts';g.setAttribute('role','radiogroup');if(s.getAttribute('aria-label'))g.setAttribute('aria-label',s.getAttribute('aria-label'));
+    O.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt-b';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(o.selected));b.disabled=s.disabled||o.disabled;
+      b.innerHTML=`<span>${esc(o.text)}</span>${hint[o.value]?`<small>${esc(hint[o.value])}</small>`:''}`;
+      b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();g.querySelectorAll('.opt-b').forEach(x=>x.setAttribute('aria-checked','false'));b.setAttribute('aria-checked','true');fire(o.value);});g.appendChild(b);});
+    s.after(g);return;}
+  const w=document.createElement('div');w.className='pick'+(inDlg?' inl':'');
+  const cur=()=>s.options[s.selectedIndex]||O[0];
+  const btn=document.createElement('button');btn.type='button';btn.className='pick-b';btn.disabled=s.disabled;btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+  if(s.getAttribute('aria-label'))btn.setAttribute('aria-label',s.getAttribute('aria-label')+': '+(cur()?cur().text:''));
+  const face=o=>{if(!o)return '';const m=o.text.match(/^(.*\S)\s+\(([^)]+)\)$/),nm=m?m[1]:o.text;return (persona&&o.value?`<i class="av">${esc(ini(nm))}</i>`:'')+`<span class="pv">${esc(nm)}${m?` <em class="pa">${esc(m[2])}</em>`:''}</span>`;};
+  btn.innerHTML=face(cur())+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  w.appendChild(btn);s.after(w);w.appendChild(s);
+  btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=w.classList.contains('open');document.querySelectorAll('.pick.open').forEach(x=>{x.classList.remove('open');const p=x.querySelector('.pick-p');if(p)p.remove();});if(open)return;
+    w.classList.add('open');btn.setAttribute('aria-expanded','true');const p=document.createElement('div');p.className='pick-p';p.setAttribute('role','listbox');
+    const many=O.length>8;p.innerHTML=(many?'<input type="search" class="pick-q" placeholder="Buscar…" aria-label="Buscar">':'')+'<div class="pick-l"></div>';
+    const L=p.querySelector('.pick-l');let grp=null;
+    O.forEach(o=>{if(!o.value&&/^Elegir/i.test(o.text))return;const og=o.parentElement.tagName==='OPTGROUP'?o.parentElement.label:null;if(og!==grp){grp=og;if(og){const h=document.createElement('div');h.className='pick-g';h.textContent=og;L.appendChild(h);}}
+      const r=document.createElement('button');r.type='button';r.className='pick-o';r.setAttribute('role','option');r.setAttribute('aria-selected',String(o.selected));r.disabled=o.disabled;r.dataset.t=o.text.toLowerCase();
+      r.innerHTML=face(o)+(hint[o.value]?`<small>${esc(hint[o.value])}</small>`:'')+(o.selected?'<b class="ck" aria-hidden="true">✓</b>':'');
+      r.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();w.classList.remove('open');p.remove();fire(o.value);btn.innerHTML=face(o)+btn.querySelector('.chev').outerHTML;});L.appendChild(r);});
+    w.appendChild(p);const q=p.querySelector('.pick-q');
+    if(q){q.addEventListener('click',ev=>ev.stopPropagation());q.addEventListener('input',()=>{const v=q.value.toLowerCase().trim();L.querySelectorAll('.pick-o').forEach(r=>{r.hidden=v&&!r.dataset.t.includes(v);});L.querySelectorAll('.pick-g').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('pick-g')){if(!n.hidden)any=true;n=n.nextElementSibling;}h.hidden=!any;});});
+      if(!matchMedia('(pointer:coarse)').matches)q.focus();}
+    const sel=L.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:'nearest'});});});}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pick'))return;document.querySelectorAll('.pick.open').forEach(x=>{x.classList.remove('open');const p=x.querySelector('.pick-p');if(p)p.remove();});},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=document.querySelector('.pick.open');if(!o)return;e.preventDefault();e.stopPropagation();o.classList.remove('open');const p=o.querySelector('.pick-p');if(p)p.remove();o.querySelector('.pick-b').focus();},true);
 
 /* ---------- plantilla de 2 semanas: la semana A y la B se repiten. Se guarda por área, anclada al lunes de la semana A,
    así la alternancia sigue igual de un mes al otro aunque el mes empiece a mitad de semana. ---------- */
