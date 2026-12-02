@@ -2112,14 +2112,14 @@ function buildWorkbook(ym,mode,pn){
 
   /* Resumen para el contador: una fila por trabajador y turno (contrato, apertura, reemplazos, apoyo), como la planilla del contador */
   if(mode==='cont'||mode==='full'){const s=B.sheet('Contador');
-    const H=['Trabajador','Cargo','Jornada','Turno','Días Full Time','Horas normales PT','Horas extra','Horas día libre','Horas feriado','Fallas','Atrasos (h)','Vacaciones','Licencia','Permiso sin goce de sueldo','Anticipo','Consumo','Días permiso sin goce de sueldo','Días que falló','Días trabajados en feriado','Comentarios'];
+    const H=['Trabajador','Cargo','Jornada','Turno','Días Full Time','Horas normales PT','Horas extra','Horas día libre','Horas feriado','Fallas','Vacaciones','Licencia','Permiso sin goce de sueldo','Anticipo','Consumo','Días permiso sin goce de sueldo','Días que falló','Días trabajados en feriado','Comentarios'];
     const NC=H.length,HD={b:1,sz:9,fill:'5B9BD5',color:'FFFFFF',bd:1,h:'center',wrap:1},GR='D9D9D9';
-    [16,19,8,18,8,9,8,8,8,7,8,9,8,9,11,11,18,12,13,36].forEach((w,c)=>s.width(c,w));
+    [16,19,8,18,8,9,8,8,8,7,9,8,9,11,11,18,12,13,40].forEach((w,c)=>s.width(c,w));
     H.forEach((h,c)=>s.set(0,c,h,HD));s.heights[0]=42;s.freeze={r:1,c:1};let r=1;
     const dm=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4),dc=d=>d.slice(8)+'-'+d.slice(5,7);
-    const fila=(v,gris)=>{v.forEach((x,c)=>{const num=typeof x==='number',money=c===14||c===15;
-      const st={sz:9,bd:1,h:c<4||c>15?'left':'right',wrap:c>15?1:0};if(gris)st.fill=GR;if(money)st.fmt='"$"#,##0';
-      s.set(r,c,x===''||x==null?'':x,st);});const lines=Math.max(1,...v.slice(16).map(x=>String(x||'').split('\n').length));if(lines>1)s.heights[r]=13*lines;r++;};
+    const fila=(v,gris)=>{v.forEach((x,c)=>{const num=typeof x==='number',money=c===13||c===14;
+      const st={sz:9,bd:1,h:c<4||c>14?'left':'right',wrap:c>14?1:0};if(gris)st.fill=GR;if(money)st.fmt='"$"#,##0';
+      s.set(r,c,x===''||x==null?'':x,st);});const lines=Math.max(1,...v.slice(15).map(x=>String(x||'').split('\n').length));if(lines>1)s.heights[r]=13*lines;r++;};
     const z=v=>v?r2(v):0;
     FI.forEach(f=>{const p=person(f.n),q=Object.assign({},f.q,descF(f,ym)),cargo=f.cargo||(p?cargoOf(p):''),apo=f.c==='Apoyo';
       const hayFT=!apo&&monthDays(ym).some(d=>p&&cOn(p,d)==='Full'),hayPT=!apo&&monthDays(ym).some(d=>p&&cOn(p,d)==='Part');
@@ -2129,17 +2129,20 @@ function buildWorkbook(ym,mode,pn){
       const psg=NV.filter(n=>n.tipo==='psg'&&range(n.d1,n.d2).some(d=>ymOf(d)===ym)).map(n=>n.d1===n.d2?dm(n.d1):'Del '+(+n.d1.slice(8))+(ymOf(n.d1)!==ymOf(n.d2)?' de '+MESES[+n.d1.slice(5,7)-1]:'')+' al '+(+n.d2.slice(8))+' de '+MESES[+n.d2.slice(5,7)-1]);
       const fer=monthDays(ym).filter(d=>S.feriados[d]&&!cerrado(d)&&workedHours(f.n,d)>0).map(d=>dm(d));
       const com=[];monthDays(ym).forEach(d=>{if(apo||cerrado(d)||sh(f.n,d).some(t=>t.t==='c'))return;if((REPIX[f.n+'|'+d]||[]).length||(EXIX[f.n+'|'+d]||[]).length){const h=workedHours(f.n,d);if(h>0)com.push('Día libre trabajado '+dc(d)+' '+fh(h)+' h');}});
-      if(q.sal)com.push((hayFT&&!hayPT?'Salidas anticipadas (no se descuentan): ':'Salidas anticipadas: ')+fh(r2(q.sal/60))+' h');
-      if(hayFT&&!hayPT&&q.atr)com.push('Full time: atrasos no se descuentan');
-      const ft=hayFT?Math.max(0,(q.pagar||0)-(q.fallaD||0)):'',pt=hayPT?r2(q.trabHP!=null?q.trabHP:q.trabH):'';
-      if(!apo)fila([tc(f.n),cargo,jor,'Contrato',ft,pt,z(q.extra),z(q.libH),z(q.fer),q.fallas||0,z(q.atr/60),z(q.vac),z(q.lic),z(q.psg),q.antic||0,q.cons||0,psg.join('\n'),fallas.join('\n'),fer.join('\n'),com.join('\n')]);
-      const vac=Array(10).fill(''),ext=x=>[tc(f.n),cargo,jor].concat(x);
+      const hh=m=>fh(r2(m/60))+' h',atF=q.atr-(q.atrP||0),saF=q.sal-(q.salP||0);
+      if(hayFT&&q.fallaD)com.push('Descontado: '+q.fallaD+(q.fallaD===1?' día':' días')+' por falla');
+      if(hayFT&&!hayPT&&q.fallaH)com.push('Falla de una parte del día: descontar '+fh(r2(q.fallaH))+' h');
+      const fpH=hayFT?0:(q.fallaH||0);if(hayPT&&(q.atrP||q.salP||fpH))com.push('Descontado: '+[fpH?'fallas '+fh(r2(fpH))+' h':'',q.atrP?'atrasos '+hh(q.atrP):'',q.salP?'salidas anticipadas '+hh(q.salP):''].filter(Boolean).join(' y '));
+      if(hayFT&&(atF>0||saF>0))com.push([atF>0?'Atrasos '+hh(atF):'',saF>0?'salidas anticipadas '+hh(saF):''].filter(Boolean).join(' y ')+' (full time, no se descuentan)');
+      const ft=hayFT?Math.max(0,(q.pagar||0)-(q.fallaD||0)):'',pt=hayPT?r2(q.hpag!=null?q.hpag/60:(q.trabHP!=null?q.trabHP:q.trabH)):'';
+      if(!apo)fila([tc(f.n),cargo,jor,'Contrato',ft,pt,z(q.extra),z(q.libH),z(q.fer),q.fallas||0,z(q.vac),z(q.lic),z(q.psg),q.antic||0,q.cons||0,psg.join('\n'),fallas.join('\n'),fer.join('\n'),com.join('\n')]);
+      const vac=Array(9).fill(''),ext=x=>[tc(f.n),cargo,jor].concat(x);
       if(!apo&&q.ap)fila(ext(['Apertura','',r2(q.ap)].concat(vac,['','','','',''])).slice(0,NC),1);
       const RP={};REPS.forEach(o=>{if(o.p===f.n&&ymOf(o.d)===ym&&o.pago==='cubre'&&!cerrado(o.d))RP[o.de]=(RP[o.de]||0)+dur(o.s,o.e);});
       if(!apo)Object.keys(RP).forEach(de=>fila(ext(['Reemplazo '+tc(de),'',r2(RP[de])].concat(vac,['','','','',''])).slice(0,NC),1));
-      if(apo||q.apoH)fila(ext(['Apoyo','',z(q.apoH),'','','','','','','','',apo?q.antic||0:'',apo?q.cons||0:'','','','',apo&&com.length?com.join('\n'):'']).slice(0,NC),1);});
+      if(apo||q.apoH)fila(ext(['Apoyo','',z(q.apoH),'','','','','','','',apo?q.antic||0:'',apo?q.cons||0:'','','','',apo&&com.length?com.join('\n'):'']).slice(0,NC),1);});
     s.autofilter='A1:'+String.fromCharCode(64+NC)+Math.max(2,r);
-    r++;s.set(r,0,'Días Full Time: días a pagar (base de '+(S.metas.base==='mes'?'los días del mes':'30 días')+') ya descontados licencias, permisos sin goce y fallas de día completo. Horas normales PT: horas trabajadas de contrato, ya sin las fallas; los atrasos van aparte en horas con decimales. Filas grises: apertura, reemplazos y apoyo. Todas las horas van en decimales (7,5 = 7 h 30 min). Horas día libre y Horas feriado son un detalle para pagar el recargo: esas horas ya están sumadas en Horas normales, Horas extra o Reemplazo.',{sz:9,color:'595959'});}
+    r++;s.set(r,0,'Días Full Time: días a pagar (base de '+(S.metas.base==='mes'?'los días del mes':'30 días')+') ya descontados licencias, permisos sin goce y fallas de día completo. Horas normales PT: horas trabajadas de contrato, ya descontadas las fallas, los atrasos y las salidas anticipadas. Lo descontado se detalla en Comentarios. Filas grises: apertura, reemplazos y apoyo. Todas las horas van en decimales (7,5 = 7 h 30 min). Horas día libre y Horas feriado son un detalle para pagar el recargo: esas horas ya están sumadas en Horas normales, Horas extra o Reemplazo.',{sz:9,color:'595959'});}
   /* Cierre */
   if(!solo&&!uno){const s=B.sheet('Cierre'),nc=CCOLS.length+3;title(s,'Cierre de '+ymName(ym),nc,S.cerrados[ym]?'Mes cerrado el '+cerrFecha(ym,1)+'. '+gen:gen);
     let r=3;['Área','Trabajador','Contrato'].concat(CCOLS.map(c=>c[1])).forEach((h,c)=>s.set(r,c,h,ST.hdr));s.heights[r]=42;
