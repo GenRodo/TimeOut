@@ -528,6 +528,27 @@ dialog::backdrop{background:rgba(18,19,18,.5);backdrop-filter:blur(2px)}
 .resday .resrow b{min-width:44px;color:var(--sel);font-variant-numeric:tabular-nums}
 .resday .resrow .pill{margin:0 0 0 auto}
 .bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ====== Colores de turnos por tipo ======
+   Turno de contrato azul, apertura verde, falla rojo, licencia amarillo, cubre morado, apoyo gris. */
+:root{--c-bg:#DCE7F7;--c-ink:#163E78;--c:#2F64B5;--g-bg:#D8EFDD;--g-ink:#17552B;--g:#2E8A4A;--f-bg:#F6D5D2;--f-ink:#8A1414;--f:#C62828;
+--l-bg:#FBEDB5;--l-ink:#5E4A00;--l:#C9A000;--m-bg:#E7DAF5;--m-ink:#4A1F7A;--m:#7E4BC2;--gr-bg:#E4E4E2;--gr-ink:#4A4A48;--gr:#8A8A86}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-bg:#16294A;--c-ink:#AFCBF5;--c:#4F86D9;--g-bg:#143321;--g-ink:#A5E0B6;--g:#45A866;--f-bg:#3D1515;--f-ink:#F5A9A3;--f:#E0524A;
+--l-bg:#3A3110;--l-ink:#F2D987;--l:#D6B22E;--m-bg:#2E1F45;--m-ink:#D5BEF2;--m:#9B6FDB;--gr-bg:#2A2A29;--gr-ink:#C2C2BE;--gr:#7A7A76}}
+:root[data-theme="dark"]{--c-bg:#16294A;--c-ink:#AFCBF5;--c:#4F86D9;--g-bg:#143321;--g-ink:#A5E0B6;--g:#45A866;--f-bg:#3D1515;--f-ink:#F5A9A3;--f:#E0524A;
+--l-bg:#3A3110;--l-ink:#F2D987;--l:#D6B22E;--m-bg:#2E1F45;--m-ink:#D5BEF2;--m:#9B6FDB;--gr-bg:#2A2A29;--gr-ink:#C2C2BE;--gr:#7A7A76}
+.chip.k-c,.ms.k-c{background:var(--c-bg);color:var(--c-ink);border-color:var(--c)}
+.chip.k-ap,.ms.k-ap,.chip.ap,.ms.ap{background:var(--g-bg);color:var(--g-ink);border-color:var(--g)}
+.chip.k-apoyo,.ms.k-apoyo{background:var(--gr-bg);color:var(--gr-ink);border-color:var(--gr)}
+.chip.rep,.ms.rep{background:var(--m-bg);color:var(--m-ink);border-color:var(--m)}
+.chip.abs.ab-falla,.ms.abs.ab-falla{background:var(--f-bg);color:var(--f-ink);border:1px solid var(--f);border-left-width:3px}
+.chip.abs.ab-lic,.ms.abs.ab-lic{background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l);border-left-width:3px}
+.ms.abs.ab-falla,.ms.abs.ab-lic{border-left-width:2px}
+.tag.t-falla{background:var(--f);color:#fff}
+.tag.t-lic{background:var(--l);color:#2B2200}
+/* Horas escritas a mano: campo de texto, se escribe 1930, 19:30 o 19 */
+input.hm{font-variant-numeric:tabular-nums;text-align:center;font-weight:600;min-width:5.2em;max-width:7em;letter-spacing:.02em}
+input.hm.bad{border-color:var(--f)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--f) 30%,transparent)}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -745,11 +766,13 @@ function classUI(t){const q=realDiff(t),opt=(k,L,v)=>`<select data-cl="${k}">${L
 function realExtras(ym){const L=[];S.turnos.forEach(t=>{if(t.t!=='c'||ymOf(t.d)!==ym||!(t.rs||t.re)||absT(NOVIX[t.p+'|'+t.d],t))return;const q=realDiff(t);
   if(q.di<0&&q.ci==='ext')L.push({p:t.p,d:t.d,s:t.rs,e:t.s,txt:'Llegó antes de su turno'});if(q.dO>0&&q.co==='ext')L.push({p:t.p,d:t.d,s:t.e,e:t.re,txt:'Se quedó después de su turno'});});return L;}
 const rS=t=>t.rs||t.s,rE=t=>t.re||t.e,dT=t=>dur(rS(t),rE(t));
-function chip(t){const cls=t.t==='apoyo'?'k-apoyo':'k-'+kind(t.s)+(t.t==='ap'?' ap':'');
+/* color del turno por tipo: contrato azul, apertura verde, apoyo gris */
+const kc=t=>t.t==='apoyo'?'k-apoyo':t.t==='ap'?'k-ap':'k-c';
+function chip(t){const cls=kc(t);
   if(t.rs||t.re)return `<span class="chip ${cls} real"><b>${rS(t)}–${rE(t)}</b><i>${fh(dT(t))} h reales${t.t==='ap'?', apertura':''}</i><i class="plan">Planificado ${t.s}–${t.e}</i>${t.t==='c'?realTag(t):''}</span>`;
   return `<span class="chip ${cls}"><b>${t.s}–${t.e}</b><i>${fh(dur(t.s,t.e))} h${t.t==='ap'?', apertura':t.t==='apoyo'?', apoyo':''}</i></span>`;}
 function chipAbs(t,n){const rs=((n.reps||{})[t.id]||[]).filter(r=>r.p);
-  return `<span class="chip abs"><b>${t.s}–${t.e}</b><i>${rs.length?'Reemplazo: '+esc(rs.map(r=>tc(r.p)).join(' y ')):'Sin reemplazo'}</i></span>`;}
+  return `<span class="chip abs ab-${n.tipo}"><b>${t.s}–${t.e}</b><i>${rs.length?'Reemplazo: '+esc(rs.map(r=>tc(r.p)).join(' y ')):'Sin reemplazo'}</i></span>`;}
 function chipOff(t){return `<span class="chip abs"><b>${t.s}–${t.e}</b><i>No se trabajó</i></span>`;}
 function chipExt(x){return `<span class="chip ext"><b>${x.s}–${x.e}</b><i>${fh(dur(x.s,x.e))} h extra${x.m?': '+esc(x.m):''}</i></span>`;}
 function chipRep(o){return `<span class="chip rep"><b>${o.s}–${o.e}</b><i>Cubre a ${esc(tc(o.de))}, ${PAGO[o.pago]}</i></span>`;}
@@ -795,7 +818,7 @@ function vSemana(){const W=weeksOf(ui.mes);if(ui.sem>W.length)ui.sem=1;const w=W
   areas.forEach(a=>{if(areas.length>1)h+=`<tr class="grp"><th colspan="8">${a}</th></tr>`;
     inArea(a).forEach(p=>{h+=`<tr class="${isVac(p.n)?'vac':''}">${whoCell(p,stats(p,w))}`;w.days.forEach(d=>{h+=td(p,d);});h+='</tr>';});
     if(areas.length===1)h+=coverage(a,w);});
-  h+=`</tbody></table></div><div class="below"><div class="legend"><span class="chip k-dia">Entra antes de 14:00</span><span class="chip k-tarde">14:00 a 19:00</span><span class="chip k-noche">Desde 19:00</span><span class="chip ap">Apertura</span><span class="chip rep">Reemplazo</span><span class="chip k-apoyo">Apoyo</span><span class="chip ext">Horas extra</span><span><span class="vacm"></span>Vacante</span></div>
+  h+=`</tbody></table></div><div class="below"><div class="legend"><span class="chip k-c">Turno</span><span class="chip k-ap">Apertura</span><span class="chip abs ab-falla">Falla</span><span class="chip abs ab-lic">Licencia</span><span class="chip rep">Cubre</span><span class="chip k-apoyo">Apoyo</span><span class="chip ext">Horas extra</span><span><span class="vacm"></span>Vacante</span></div>
   <div class="acts"><button class="btn" data-act="extnew">Registrar horas extra</button><button class="btn" data-act="nuevo">Agregar trabajador</button><button class="btn" data-act="copiar">Copiar la semana anterior en esta</button></div></div>`;
   const NM=S.notasMes[ui.mes]||{};areas.forEach(a=>{h+=NM[a]?`<p class="nota"><b>Nota de ${a}:</b> ${esc(NM[a])} <button class="btn sm" data-act="nota" data-a="${a}">Editar</button></p>`:(areas.length===1?`<p class="nota"><button class="btn sm" data-act="nota" data-a="${a}">Agregar nota de ${a} para este mes</button></p>`:'');});
   return h;}
@@ -949,13 +972,13 @@ function vMes(){const ym=ui.mes,days=monthDays(ym),areas=ui.area==='Todas'?AREAS
         if(!active(p,d)&&!sh(p.n,d).length&&!REPIX[p.n+'|'+d]&&!EXIX[p.n+'|'+d]){h+=`<td class="out ${cls}"></td>`;return;}
         const own=sh(p.n,d),n=NOVIX[p.n+'|'+d],cz=cerrado(d);let c='';
         if(n)c+=`<span class="tag t-${n.tipo}" title="${TIPOS[n.tipo]}">${LETRA[n.tipo]}</span>`;
-        own.forEach(t=>{if(t.t!=='ap')tot+=dur(t.s,t.e);const ab=cz||absT(n,t),k=t.t==='apoyo'?'k-apoyo':'k-'+kind(t.s)+(t.t==='ap'?' ap':'');
-          c+=`<span class="ms ${ab?'abs':k}${t.rs||t.re?' real':''}">${hs(ab?t.s:rS(t))}–${hs(ab?t.e:rE(t))}</span>`;});
+        own.forEach(t=>{if(t.t!=='ap')tot+=dur(t.s,t.e);const ab=cz||absT(n,t),k=kc(t);
+          c+=`<span class="ms ${ab?'abs'+(n&&!cz?' ab-'+n.tipo:''):k}${t.rs||t.re?' real':''}">${hs(ab?t.s:rS(t))}–${hs(ab?t.e:rE(t))}</span>`;});
         if(!cz)(REPIX[p.n+'|'+d]||[]).forEach(o=>{c+=`<span class="ms rep" title="Cubre a ${esc(tc(o.de))}">${hs(o.s)}–${hs(o.e)}</span>`;});
         (EXIX[p.n+'|'+d]||[]).forEach(x=>{c+=`<span class="ms ext" title="Horas extra">+${fh(dur(x.s,x.e))}h</span>`;});
         h+=`<td class="${cls}"><button class="mc" data-act="ed" data-p="${esc(p.n)}" data-d="${d}" aria-label="${esc(tc(p.n)+', '+flong(d))}">${c||'<span class="ml">L</span>'}</button></td>`;});
       h+=`<td class="tot">${fh(tot)}</td></tr>`;});});
-  h+=`</tbody></table></div><div class="below"><div class="legend"><span class="chip k-dia">Entra antes de 14</span><span class="chip k-tarde">14 a 19</span><span class="chip k-noche">Desde 19</span><span class="chip ap">Apertura</span><span class="chip rep">Reemplazo</span><span class="chip ext">Horas extra</span><span>Ausencias: F falla, A atraso, V vacaciones, P permiso, L licencia</span></div></div>`;
+  h+=`</tbody></table></div><div class="below"><div class="legend"><span class="chip k-c">Turno</span><span class="chip k-ap">Apertura</span><span class="chip abs ab-falla">Falla</span><span class="chip abs ab-lic">Licencia</span><span class="chip rep">Cubre</span><span class="chip k-apoyo">Apoyo</span><span class="chip ext">Horas extra</span><span>Ausencias: F falla, A atraso, V vacaciones, P permiso, L licencia</span></div></div>`;
   h+='<p class="nota">Toca cualquier día para editarlo. La columna Horas suma los turnos de contrato planificados del mes (sin aperturas).</p>';
   return h;}
 
@@ -1314,7 +1337,26 @@ const edList=()=>S.turnos.filter(t=>t.p===ed.p&&t.d===ed.d).sort((a,b)=>span(a)[
 function touch(){if(!ed.snap){pushUndo();ed.snap=true;}}
 const sel=(k,opts,v)=>`<select data-k="${k}">${opts.map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
 const fld=(lbl,inner,hint)=>`<label class="fl">${lbl}${inner}${hint?`<span class="hint">${hint}</span>`:''}</label>`;
-const inp=(k,type,v,extra)=>`<input type="${type}" data-k="${k}" value="${esc(v==null?'':v)}"${extra||''}>`;
+/* Horas a mano: campo de texto con teclado numérico. Acepta 1930, 19:30, 19.30, 930 o 19 y lo deja como 19:30.
+   Flechas arriba/abajo suben o bajan 15 minutos. Si la hora no es válida, vuelve a la anterior. */
+const HM=' type="text" inputmode="numeric" class="hm" placeholder="hh:mm" autocomplete="off" enterkeyhint="done"';
+function normHM(v){v=String(v||'').trim().replace(/[.,;h ]/g,':');if(!v)return '';let h,m;
+  if(v.includes(':')){const q=v.split(':');h=q[0];m=(q[1]||'0');if(m.length===1)m=m+'0';}
+  else if(/^\d{1,2}$/.test(v)){h=v;m='0';}else if(/^\d{3,4}$/.test(v)){h=v.slice(0,-2);m=v.slice(-2);}else return null;
+  if(!/^\d{1,2}$/.test(h)||!/^\d{1,2}$/.test(m))return null;h=+h;m=+m;if(h===24&&m===0)h=0;if(h>23||m>59)return null;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+document.addEventListener('focusin',e=>{const t=e.target;if(t.classList&&t.classList.contains('hm')){try{t.select();}catch(x){}setTimeout(()=>{try{if(document.activeElement===t)t.select();}catch(x){}},0);}});
+document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('hm'))return;t.classList.remove('bad');
+  const d=t.value.replace(/\D/g,'');if(!t.value.includes(':')&&d.length===4)t.value=d.slice(0,2)+':'+d.slice(2);},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.classList||!t.classList.contains('hm'))return;
+  if(e.key==='Enter'){e.preventDefault();t.blur();return;}
+  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const v=normHM(t.value)||normHM(t.defaultValue)||'12:00';
+  let mi=(+v.slice(0,2))*60+(+v.slice(3))+(e.key==='ArrowUp'?15:-15);mi=((Math.round(mi/15)*15)%1440+1440)%1440;
+  t.value=String(Math.floor(mi/60)).padStart(2,'0')+':'+String(mi%60).padStart(2,'0');},true);
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('hm'))return;const v=normHM(t.value);
+  if(v===null){e.stopImmediatePropagation();t.value=t.defaultValue;t.classList.add('bad');toast('Hora no válida. Escribe, por ejemplo, 1930 o 19:30.');return;}
+  t.classList.remove('bad');t.value=v;if(t.dataset.k&&typeof F==='object'&&F)F[t.dataset.k]=v;},true);
+const inp=(k,type,v,extra)=>type==='time'?`<input${HM} data-k="${k}" value="${esc(v==null?'':v)}">`:`<input type="${type}" data-k="${k}" value="${esc(v==null?'':v)}"${extra||''}>`;
 const areaOpts=()=>AREAS.map(a=>[a,a]);
 const contrOpts=()=>[['Full','Full time'],['Part','Part time'],['Apoyo','Apoyo (sin horario ni contrato)']];
 
@@ -1327,14 +1369,14 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
     reps.forEach(o=>{h+=`<div class="absbox"><b>Cubre a ${esc(tc(o.de))}, ${o.s}–${o.e}</b><span class="hint">Pagado como ${PAGO[o.pago]}. Se edita en la ausencia.</span><div class="absbtns"><button class="btn" data-ed="novedit" data-id="${o.nov.id}">Ver ausencia</button></div></div>`;});
     if(p.c!=='Apoyo'&&!n)h+='<div class="absbtns" style="margin:0 0 10px"><button class="btn" data-ed="swap">Intercambiar este día con otra persona</button></div>';
     if(!l.length)h+='<p class="empty">Sin turno este día. Elige uno frecuente o agrega uno.</p>';
-    l.forEach(t=>{h+=`<div class="edrow" data-id="${t.id}"><input type="time" step="900" data-f="s" value="${t.s}" aria-label="Entrada"><span>a</span><input type="time" step="900" data-f="e" value="${t.e}" aria-label="Salida"><span class="dur">${fh(dur(t.s,t.e))} h</span>
-      <div class="r2"><select data-f="t" aria-label="Tipo de turno"><option value="c"${t.t==='c'?' selected':''}>Contrato</option><option value="ap"${t.t==='ap'?' selected':''}>Apertura (fuera de contrato)</option><option value="apoyo"${t.t==='apoyo'?' selected':''}>Apoyo</option></select><button class="del" data-ed="del">Quitar</button></div>${t.t!=='apoyo'?`<div class="r3"><span>Horario real</span><input type="time" step="900" data-f="rs" value="${t.rs||''}" aria-label="Entrada real"><span>a</span><input type="time" step="900" data-f="re" value="${t.re||''}" aria-label="Salida real">${t.rs||t.re?`<span class="dur">${fh(dT(t))} h</span><button class="del" data-ed="realdel">Borrar</button>`:'<span class="hint" style="margin:0;flex-basis:100%">Llena solo lo que cambió: si llegó a otra hora, solo la entrada; si salió a otra hora, solo la salida. El planificado no cambia.</span>'}</div>${t.t==='c'&&(t.rs||t.re)?classUI(t):''}`:''}</div>`;});
+    l.forEach(t=>{h+=`<div class="edrow" data-id="${t.id}"><input ${HM} data-f="s" value="${t.s}" aria-label="Entrada"><span>a</span><input ${HM} data-f="e" value="${t.e}" aria-label="Salida"><span class="dur">${fh(dur(t.s,t.e))} h</span>
+      <div class="r2"><select data-f="t" aria-label="Tipo de turno"><option value="c"${t.t==='c'?' selected':''}>Contrato</option><option value="ap"${t.t==='ap'?' selected':''}>Apertura (fuera de contrato)</option><option value="apoyo"${t.t==='apoyo'?' selected':''}>Apoyo</option></select><button class="del" data-ed="del">Quitar</button></div>${t.t!=='apoyo'?`<div class="r3"><span>Horario real</span><input ${HM} data-f="rs" value="${t.rs||''}" aria-label="Entrada real"><span>a</span><input ${HM} data-f="re" value="${t.re||''}" aria-label="Salida real">${t.rs||t.re?`<span class="dur">${fh(dT(t))} h</span><button class="del" data-ed="realdel">Borrar</button>`:'<span class="hint" style="margin:0;flex-basis:100%">Llena solo lo que cambió: si llegó a otra hora, solo la entrada; si salió a otra hora, solo la salida. El planificado no cambia.</span>'}</div>${t.t==='c'&&(t.rs||t.re)?classUI(t):''}`:''}</div>`;});
     const pr=presets(p.a);
     if(pr.length)h+=`<h3>Turnos frecuentes en ${p.a}</h3><div class="presets">${pr.map((t,i)=>`<button data-ed="pre" data-i="${i}" aria-label="Usar ${t.s} a ${t.e}">${chip(p.c==='Apoyo'?Object.assign({},t,{t:'apoyo'}):t)}</button>`).join('')}</div>`;
     if(p.c!=='Apoyo'){const ex=S.extras.filter(x=>x.p===ed.p&&x.d===ed.d);
       h+='<h3>Horas extra</h3>';
       if(!ex.length)h+='<p class="empty" style="margin-top:0">Si se quedó más tiempo o vino a reforzar, agrégalas aquí.</p>';
-      ex.forEach(x=>{h+=`<div class="edrow" data-xid="${x.id}"><input type="time" step="900" data-x="s" value="${x.s}" aria-label="Desde"><span>a</span><input type="time" step="900" data-x="e" value="${x.e}" aria-label="Hasta"><span class="dur">${fh(dur(x.s,x.e))} h</span><div class="r2"><input type="text" data-x="m" value="${esc(x.m||'')}" placeholder="Motivo (opcional)" aria-label="Motivo" style="flex:1"><button class="del" data-ed="xdel">Quitar</button></div></div>`;});
+      ex.forEach(x=>{h+=`<div class="edrow" data-xid="${x.id}"><input ${HM} data-x="s" value="${x.s}" aria-label="Desde"><span>a</span><input ${HM} data-x="e" value="${x.e}" aria-label="Hasta"><span class="dur">${fh(dur(x.s,x.e))} h</span><div class="r2"><input type="text" data-x="m" value="${esc(x.m||'')}" placeholder="Motivo (opcional)" aria-label="Motivo" style="flex:1"><button class="del" data-ed="xdel">Quitar</button></div></div>`;});
       h+='<div class="absbtns"><button class="btn" data-ed="xadd">Agregar horas extra</button></div>';}
     h+=`<footer><button class="btn" data-ed="add">Agregar turno</button><button class="btn" data-ed="libre"${l.length?'':' disabled'}>Dejar libre</button><button class="btn pri" data-ed="close">Listo</button></footer>`;}
   else if(m==='nov'){const p=person(F.p);if(F.tipo==='falla'||F.tipo==='atr')F.d2=F.d1;
@@ -1361,7 +1403,7 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
         if(rp)h+=rp.c==='Apoyo'?'<span class="hint" style="align-self:center;margin:0">Se paga como apoyo</span>':`<select data-r="${t.id}" data-ri="${i}" data-rk="pago" aria-label="Cómo se paga"><option value="cubre"${r.pago!=='extra'?' selected':''}>Cubre turno</option><option value="extra"${r.pago==='extra'?' selected':''}>Horas extra</option></select>`;
         else if(L.length>1)h+=`<button class="del" data-ed="repdel" data-r="${t.id}" data-ri="${i}">Quitar</button>`;
         h+='</div>';
-        if(rp)h+=`<div class="g3"><label class="mini">Entró<input type="time" step="900" data-r="${t.id}" data-ri="${i}" data-rk="s" value="${r.s||t.s}"></label><label class="mini">Salió<input type="time" step="900" data-r="${t.id}" data-ri="${i}" data-rk="e" value="${r.e||t.e}"></label><span class="dur">${fh(dur(r.s||t.s,r.e||t.e))} h</span>${L.length>1?`<button class="del" data-ed="repdel" data-r="${t.id}" data-ri="${i}">Quitar</button>`:''}</div>`;
+        if(rp)h+=`<div class="g3"><label class="mini">Entró<input ${HM} data-r="${t.id}" data-ri="${i}" data-rk="s" value="${r.s||t.s}"></label><label class="mini">Salió<input ${HM} data-r="${t.id}" data-ri="${i}" data-rk="e" value="${r.e||t.e}"></label><span class="dur">${fh(dur(r.s||t.s,r.e||t.e))} h</span>${L.length>1?`<button class="del" data-ed="repdel" data-r="${t.id}" data-ri="${i}">Quitar</button>`:''}</div>`;
         h+='</div>';});
       if(L.some(r=>r.p))h+=`<div class="repfoot"><span class="hint ${cov+0.001<tot?'falta':''}" style="margin:0">${cov+0.001<tot?'Cubierto '+fh(cov)+' de '+fh(tot)+' h. Quedan '+fh(tot-cov)+' h sin cubrir.':'Cubierto: '+fh(cov)+' de '+fh(tot)+' h.'}</span><button class="btn" data-ed="repadd" data-r="${t.id}">Agregar otra persona</button></div>`;
       h+='</div>';});
