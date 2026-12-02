@@ -550,6 +550,7 @@ dialog::backdrop{background:rgba(18,19,18,.5);backdrop-filter:blur(2px)}
 input.hm{font-variant-numeric:tabular-nums;text-align:center;font-weight:600;min-width:5.2em;max-width:7em;letter-spacing:.02em}
 input.hm.bad{border-color:var(--f)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--f) 30%,transparent)}
 a.btn{text-decoration:none}
+.wspprev{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:4px}.wspprev img{display:block;width:100%;height:auto}.wspprev .empty{padding:12px;color:#555}
 .wsptxt{width:100%;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:4px}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
@@ -1521,11 +1522,14 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
       <h3>Armar el mes</h3><p class="hint">Reemplaza los turnos de ${ymName(ui.mes)} de las personas de la plantilla; los apoyos no se tocan. Si alguien se fue, sus turnos pasan a quien lo reemplaza. Se puede deshacer.</p>
       <div class="absbtns"><button class="btn pri" data-ed="plarm"${plAreas().some(a=>S.plantilla[a])?'':' disabled'}>Armar ${ymName(ui.mes)} con la plantilla</button></div>`;
     h+=`<footer><button class="btn" data-ed="close">Cerrar</button></footer>`;}
-  else if(m==='wsp'){const ps=[];plAreas().forEach(a=>inArea(a).forEach(p=>{if(!isVac(p.n))ps.push([p.n,tc(p.n)]);}));const txt=wspTexto();
+  else if(m==='wsp'){const ps=[];plAreas().forEach(a=>inArea(a).forEach(p=>{if(!isVac(p.n))ps.push([p.n,tc(p.n)]);}));const img=F.wf!=='texto';
     h+=`<h2>Enviar horario por WhatsApp</h2><p class="f">Solo van los nombres, los días y el horario de entrada y salida. No van horas, contrato, días trabajados ni feriados.</p>`;
     h+=`<div class="two">${fld('Quién',sel('wq',[['','Todos']].concat(ps),F.wq))}${fld('Periodo',sel('wp',[['semana','Semana '+ui.sem],['mes','Todo el mes']],F.wp))}</div>`;
-    h+=`<textarea class="wsptxt" readonly rows="12">${esc(txt)}</textarea>`;
-    h+=`<footer><button class="btn" data-ed="close">Cerrar</button><button class="btn" data-ed="wspcopy">Copiar</button><a class="btn pri" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-ed="wspgo">Abrir WhatsApp</a></footer>`;}
+    h+=`<div class="seg" style="margin-bottom:12px"><button data-ed="wsfmt" data-v="imagen" aria-pressed="${img}">Imagen</button><button data-ed="wsfmt" data-v="texto" aria-pressed="${!img}">Texto</button></div>`;
+    if(img){h+=`<div id="wspPrev" class="wspprev"><p class="empty">Armando la imagen…</p></div>`;
+      h+=`<footer><button class="btn" data-ed="close">Cerrar</button><button class="btn" data-ed="wspdl">Descargar</button><button class="btn pri" data-ed="wspshare">Compartir</button></footer>`;}
+    else{const txt=wspTexto();h+=`<textarea class="wsptxt" readonly rows="12">${esc(txt)}</textarea>`;
+      h+=`<footer><button class="btn" data-ed="close">Cerrar</button><button class="btn" data-ed="wspcopy">Copiar</button><a class="btn pri" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-ed="wspgo">Abrir WhatsApp</a></footer>`;}}
   else if(m==='conn'){h+=`<h2>Conexión con Google</h2><p class="f">Los datos se guardan en tu Google Drive mediante tu script. Esto se configura una vez en cada equipo.</p>`;
     h+=fld('Dirección del script (termina en /exec)',inp('url','text',F.url,' autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"'));
     h+=fld('Clave',inp('key','password',F.key,' autocomplete="off"'),'La misma que pusiste en el script.');
@@ -1559,7 +1563,7 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
     if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
     h+=`<footer>${nuevo?'':'<button class="btn" data-ed="resdel">Borrar</button>'}<button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="ressave">Guardar reserva</button></footer>`;}
   const ro=edSoloLect();if(ro)h=h.replace('<div class="ed">',`<div class="ed"><div class="banner">${esc(ro)}</div>`);
-  dlg.innerHTML=h+'</div>';
+  dlg.innerHTML=h+'</div>';if(m==='wsp'&&F.wf!=='texto')wspPrev();
   if(ro)dlg.querySelectorAll('input,select,textarea,button').forEach(el=>{if(el.dataset.ed!=='close'&&el.dataset.ed!=='novedit')el.disabled=true;});}
 
 /* mes cerrado que tocaría guardar el diálogo abierto (null si ninguno) */
@@ -1590,6 +1594,10 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   if(a==='plsave'){plGuardar();draw();return;}
   if(a==='plarm'){plArmar();return;}
   if(a==='wspgo'){return;}
+  if(a==='wsfmt'){F.wf=b.dataset.v;draw();return;}
+  if(a==='wspdl'||a==='wspshare'){wspArchivos().then(fs=>{if(!fs.length){toast('No hay turnos para enviar.');return;}
+      if(a==='wspshare'&&navigator.canShare&&navigator.canShare({files:fs}))return navigator.share({files:fs,title:'Horario'}).catch(()=>{});
+      fs.forEach(f=>caps.downloads.save({filename:f.name,data:f}));toast(a==='wspshare'?'Este equipo no deja compartir directo: se descargó la imagen. Envíala por WhatsApp.':(fs.length>1?'Imágenes descargadas.':'Imagen descargada.'));});return;}
   if(a==='wspcopy'){const x=wspTexto();(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast('Horario copiado. Pégalo en WhatsApp.')).catch(()=>{const ta=dlg.querySelector('.wsptxt');if(ta){ta.select();document.execCommand('copy');toast('Horario copiado.');}});return;}
   if(a==='xlsgo'){dlg.close();exportX(b.dataset.v,b.dataset.p);return;}
   if(a==='xlspers'){openD('xlsp');return;}
@@ -1752,7 +1760,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='undo'){doUndo();$('#toast').classList.remove('on');}
   else if(a==='copiar'){if(mesCerr(ui.mes))toast(cerrMsg(ui.mes));else copyPrev();}
   else if(a==='plantilla')openD('plant');
-  else if(a==='wsp'){F={wq:'',wp:'semana'};openD('wsp');}
+  else if(a==='wsp'){F={wq:'',wp:'mes'};openD('wsp');}
   else if(a==='cerrar')openD('cerrar');
   else if(a==='reabrir')openD('reabrir');
   else if(a==='save')save();
@@ -1828,6 +1836,49 @@ function plArmar(){const ym=ui.mes;if(mesCerr(ym)){toast(cerrMsg(ym));return;}
   toast(ymName(ym)+' armado con la plantilla ('+A.join(', ')+'): '+add.length+' turnos.',true);}
 function plInfo(a){const P=S.plantilla[a];if(!P)return 'Sin plantilla.';
   return 'Semana A desde el '+fdate(P.ancla)+'. En '+ymName(ui.mes)+': '+weeksOf(ui.mes).map(w=>'sem '+w.n+' = '+(plSem(P,w.days[0].iso)?'B':'A')).join(', ')+'.';}
+
+/* ---------- imagen del horario para WhatsApp: tabla por semana con entrada y salida, como el Excel.
+   Solo nombre, días y horario. La apertura va en una fila aparte con el nombre en gris. ---------- */
+function wspFilas(a,dias){const R=[];
+  inArea(a).forEach(p=>{if(isVac(p.n)||(F.wq&&F.wq!==p.n))return;
+    const cel={c:{},ap:{}};let hay=false,hayAp=false;
+    dias.forEach(d=>{const rp=REPIX[p.n+'|'+d]||[];if(!active(p,d)&&!rp.length)return;const n=NOVIX[p.n+'|'+d];
+      const L=cerrado(d)?[]:sh(p.n,d).filter(x=>!absT(n,x)).concat(rp.map(o=>({s:o.s,e:o.e,t:'c'})));
+      const c=L.filter(x=>x.t!=='ap'),ap=L.filter(x=>x.t==='ap');
+      cel.c[d]=c.length?[c[0].s,c[c.length-1].e]:'L';if(c.length)hay=true;
+      if(ap.length){cel.ap[d]=[ap[0].s,ap[ap.length-1].e];hayAp=true;}});
+    if(!hay&&!hayAp)return;if(!Object.keys(cel.c).length)return;
+    R.push({n:tc(p.n),cel:cel.c});
+    if(hayAp){dias.forEach(d=>{if(!cel.ap[d]&&d in cel.c)cel.ap[d]='L';});R.push({n:tc(p.n),cel:cel.ap,ap:true});}});
+  return R;}
+const hcorta=h=>h.replace(/^0(\d)/,'$1');
+function wspImagen(a){const ym=ui.mes,W=F.wp==='mes'?weeksOf(ym):[weeksOf(ym)[ui.sem-1]];
+  const dias=[].concat(...W.map(w=>w.days.filter(d=>d.inMonth).map(d=>d.iso)));const R=wspFilas(a,dias);if(!R.length)return null;
+  const NW=120,CW=50,RH=20,TH=40,X0=4,Wt=NW+CW*14+X0*2,blk=R.length+2,Ht=TH+W.length*(blk*RH+6)+8,K=2;
+  const cv=document.createElement('canvas');cv.width=Wt*K;cv.height=Ht*K;const g=cv.getContext('2d');g.scale(K,K);
+  const FN='"Plus Jakarta Sans",Calibri,Arial,sans-serif';
+  g.fillStyle='#fff';g.fillRect(0,0,Wt,Ht);
+  g.fillStyle='#1F3864';g.font='700 20px '+FN;g.textBaseline='middle';g.textAlign='left';
+  g.fillText(tc(MESES[+ym.slice(5,7)-1])+' '+ym.slice(0,4)+' – '+a+(F.wp==='mes'?'':' (semana '+ui.sem+')'),X0,TH/2);
+  const box=(x,y,w,h,bg,txt,font,col)=>{g.fillStyle=bg;g.fillRect(x,y,w,h);g.strokeStyle='#A6A6A6';g.lineWidth=.6;g.strokeRect(x+.3,y+.3,w,h);
+    if(txt){g.fillStyle=col||'#000';g.font=font||('12px '+FN);g.textAlign='center';g.fillText(txt,x+w/2,y+h/2+.5);}};
+  const HB='#C5D9EA',SB='#DDEBF7',NB='#E2EFDA',AB='#BFBFBF',OUT='#F2F2F2';
+  let y=TH;
+  W.forEach(w=>{let x=X0;box(x,y,NW,RH,HB,'Semana '+w.n,'700 12px '+FN);
+    w.days.forEach((d,i)=>{box(X0+NW+i*CW*2,y,CW*2,RH,HB,d.inMonth?tc(DIASL[i])+' '+d.day:'','700 12px '+FN);});y+=RH;
+    box(x,y,NW,RH,SB,'Nombre','700 12px '+FN);w.days.forEach((d,i)=>{box(X0+NW+i*CW*2,y,CW,RH,SB,'Entrada','700 11px '+FN);box(X0+NW+i*CW*2+CW,y,CW,RH,SB,'Salida','700 11px '+FN);});y+=RH;
+    R.forEach(r=>{box(x,y,NW,RH,r.ap?AB:NB,r.n,'700 12px '+FN);
+      w.days.forEach((d,i)=>{const v=d.inMonth?r.cel[d.iso]:undefined,bx=X0+NW+i*CW*2,bg=!d.inMonth||v===undefined?OUT:(r.ap?'#EDEDED':'#fff');
+        if(Array.isArray(v)){box(bx,y,CW,RH,bg,hcorta(v[0]));box(bx+CW,y,CW,RH,bg,hcorta(v[1]));}
+        else{box(bx,y,CW,RH,bg,v==='L'?'L':'','12px '+FN,'#A6A6A6');box(bx+CW,y,CW,RH,bg,v==='L'?'L':'','12px '+FN,'#A6A6A6');}});y+=RH;});
+    y+=6;});
+  return cv;}
+function wspArchivos(){const A=plAreas().map(a=>({a,cv:wspImagen(a)})).filter(x=>x.cv);
+  return Promise.all(A.map(x=>new Promise(r=>x.cv.toBlob(b=>r(new File([b],'Horario_'+x.a+'_'+MESES[+ui.mes.slice(5,7)-1]+(F.wp==='mes'?'':'_semana'+ui.sem)+'.png',{type:'image/png'})),'image/png'))));}
+function wspPrev(){const el=dlg.querySelector('#wspPrev');if(!el)return;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{
+    const L=plAreas().map(a=>wspImagen(a)).filter(Boolean);
+    el.innerHTML=L.length?L.map(cv=>`<img src="${cv.toDataURL('image/png')}" alt="Horario">`).join(''):'<p class="empty">No hay turnos para mostrar.</p>';});}
 
 /* ---------- WhatsApp: solo nombre, días y horario de entrada y salida (sin horas, contrato, días trabajados ni feriados) ---------- */
 function wspTexto(){const w=weeksOf(ui.mes)[ui.sem-1];
