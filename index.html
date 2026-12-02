@@ -583,9 +583,35 @@ select.enh{display:none!important}
 .pick-o[aria-selected="true"]{background:color-mix(in srgb,var(--sel) 10%,transparent)}
 .pick-o .ck{color:var(--sel);font-size:14px;margin-left:auto}
 .pick-o:disabled{opacity:.45}
+.pick-o[hidden],.pick-g[hidden]{display:none!important}
 .pv .pa{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);margin-left:4px}
 .mesnav .pick-b{border-radius:10px;font-weight:700;min-width:170px}
 .mesnav .pick-p{min-width:230px}
+
+/* ====== Resumen del trabajador: cifra principal y solo las novedades ====== */
+.rsum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:18px;max-width:640px}
+.rbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rbig b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.rbig span{font-size:17px;font-weight:700;color:var(--muted)}
+.rsub{margin:6px 0 14px;color:var(--muted);font-size:14px}
+.rnov{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.rnov li{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px}
+.rnov li i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--muted)}
+.rnov li b{display:block;font-size:15px}
+.rnov li small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.rn-fer i{background:var(--m)!important}.rn-ok i{background:var(--g)!important}.rn-rep i{background:var(--c)!important}
+.rn-bad i{background:var(--f)!important}.rn-lic i{background:var(--l)!important}.rn-warn i{background:var(--under)!important}
+.rnone{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--g) 12%,transparent);color:var(--g-ink);font-weight:700}
+.rdesc{margin:0 0 8px;font-size:14px;color:var(--f-ink)}
+.rplata{margin:0 0 8px;font-size:14px;font-weight:600}
+.rvac{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.rdet{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.rdet summary,.phor>summary{cursor:pointer;color:var(--sel);font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:6px}
+.rdet summary::-webkit-details-marker,.phor>summary::-webkit-details-marker{display:none}
+.rdet summary::after,.phor>summary::after{content:"›";font-size:18px;line-height:1;transition:transform .15s}
+.rdet[open] summary::after,.phor[open]>summary::after{transform:rotate(90deg)}
+.rdet .stats{margin:10px 0 0}
+.phor>summary{color:var(--ink);font-size:16px;font-weight:800;margin:4px 0 10px}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -1032,13 +1058,42 @@ function vPersona(){let p=person(ui.persona);if(!p||!ACT[p.n]){p=S.personas.find
     const sv=f?(q.saldo==null?'Sin dato':fh(q.saldo)):(p.vac==null?'Sin dato':fh(p.vac-used)),ft=c==='Full',dq=descF({n:p.n,c,q},ui.mes);
     const items=c==='Apoyo'?[['Días de apoyo',fh(q.apoD)],['Horas de apoyo',fh(q.apoH)],['Anticipo',money(q.antic)],['Consumo',money(q.cons)]]
       :[['Días a pagar',fh(q.pagar),1],['Días trabajados',fh(q.trabD)],['Horas trabajadas',fh(q.trabH)],...(dq.hpag!=null?[['Horas a pagar',hmin(dq.hpag),1]]:[]),['Horas de apertura',fh(q.ap)],['Horas extra',fh(q.extra)],['Cubrió turnos',fh(q.cubre)+' h'],['Días libres trabajados',q.libres+(q.libH?' ('+fh(q.libH)+' h)':'')],['Feriados trabajados',q.ferD+(q.fer?' ('+fh(q.fer)+' h)':'')],...(ft?[['Fallas (días a descontar)',dq.fallaD+(dq.fallaD===1?' día':' días'),dq.fallaD>0]]:[]),['Fallas (h a descontar)',fh(dq.fallaH)+' h'],['Atrasos'+(ft?' (no se descuentan)':''),fh(q.atr)+' min'],['Salidas anticipadas'+(ft?' (no se descuentan)':''),fh(q.sal)+' min'],['Total a descontar (horas)',hmin(dq.desc),dq.desc>0],['Vacaciones',fh(q.vac)+' días'],['Saldo vacaciones',sv],['Permiso sin goce',fh(q.psg)+' días'],['Licencia',fh(q.lic)+' días'],['Anticipo',money(q.antic)],['Consumo',money(q.cons)]];
-    h+=`<h3 class="sth">Resumen de ${MESES[+ui.mes.slice(5,7)-1]}${f?' (mes cerrado)':''}</h3><div class="stats">${items.map(([k,v,hi])=>`<div class="st${hi?' hi':''}"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;}
-  if(narrow()){h+='<h3 class="sth">Horario</h3>';weeksOf(ui.mes).forEach(w=>{const st=stats(p,w);h+=`<div class="card wk"><div class="wkh"><b>Semana ${w.n}</b><span class="muted">${w.lbl}</span><span class="wkm st-${p.c==='Apoyo'?'neutral':st.cls}">${fh(st.h)} h${st.meta?' · '+esc(st.meta):''}</span></div>${w.days.filter(x=>x.inMonth).map(x=>{const c=cellBtn(p,x);return c?`<div class="drow"><span class="dl">${DIAS[x.dow]} ${x.day}</span>${c}</div>`:'';}).join('')}</div>`;});return h;}
-  h+='<h3 class="sth">Horario</h3><div class="scroll"><table class="grid"><thead><tr><th class="who">Semana</th>';DIAS.forEach(d=>{h+=`<th scope="col">${d}</th>`;});h+='</tr></thead><tbody>';
+    const mesN=MESES[+ui.mes.slice(5,7)-1],dd=n=>fh(n)+(n===1?' día':' días');
+    let big,bigL,sub;
+    if(c==='Apoyo'){big=fh(q.apoD);bigL=q.apoD===1?'día de apoyo':'días de apoyo';sub=fh(q.apoH)+' h de apoyo';}
+    else if(dq.hpag!=null&&!ft){big=hmin(dq.hpag);bigL='a pagar';sub='Trabajó '+dd(q.trabD)+' · '+fh(q.trabH)+' h';}
+    else{big=fh(q.pagar);bigL=q.pagar===1?'día a pagar':'días a pagar';sub='Trabajó '+dd(q.trabD)+' · '+fh(q.trabH)+' h'+(dq.hpag?' · '+hmin(dq.hpag)+' como part time':'');}
+    /* novedades: solo lo que no está en cero, con lo que significa para el pago */
+    const N=[],nv=(k,tit,val,exp)=>N.push({k,tit,val,exp});
+    if(c!=='Apoyo'){
+      if(q.ferD)nv('fer','Feriado trabajado',dd(q.ferD)+(q.fer?' ('+fh(q.fer)+' h)':''),'Se paga doble');
+      if(q.extra)nv('ok','Horas extra',fh(q.extra)+' h','Se pagan aparte');
+      if(q.ap)nv('ok','Horas de apertura',fh(q.ap)+' h','Fuera de contrato, se pagan aparte');
+      if(q.libres)nv('ok','Día libre trabajado',q.libres+(q.libres===1?' día':' días')+(q.libH?' ('+fh(q.libH)+' h)':''),'Vino en su día libre');
+      if(q.cubre)nv('rep','Cubrió turnos',fh(q.cubre)+' h','Reemplazó a compañeros');
+      if(ft&&dq.fallaD)nv('bad','Falla',dd(dq.fallaD),'Se descuenta en días');
+      if(dq.fallaH)nv('bad','Falla',fh(dq.fallaH)+' h','Se descuenta en horas');
+      if(q.atr)nv(ft?'warn':'bad','Atrasos',fh(q.atr)+' min',ft?'Full time: no se descuentan':'Se descuentan en horas');
+      if(q.sal)nv(ft?'warn':'bad','Salidas anticipadas',fh(q.sal)+' min',ft?'Full time: no se descuentan':'Se descuentan en horas');
+      if(q.lic)nv('lic','Licencia',dd(q.lic),'Esos días no se pagan');
+      if(q.psg)nv('bad','Permiso sin goce',dd(q.psg),'Esos días no se pagan');
+      if(q.vac)nv('ok','Vacaciones',dd(q.vac),'Se pagan normal');}
+    const plata=[q.antic?'Anticipo '+money(q.antic):'',q.cons?'Consumo '+money(q.cons):''].filter(Boolean);
+    h+=`<h3 class="sth">Resumen de ${mesN}${f?' (mes cerrado)':''}</h3><div class="rsum">
+      <div class="rbig"><b>${big}</b><span>${bigL}</span></div><p class="rsub">${sub}</p>
+      ${N.length?`<ul class="rnov">${N.map(x=>`<li class="rn-${x.k}"><i></i><div><b>${x.tit}: ${x.val}</b><small>${x.exp}</small></div></li>`).join('')}</ul>`:'<p class="rnone">✓ Sin novedades este mes</p>'}
+      ${dq.desc>0?`<p class="rdesc">Total a descontar: <b>${hmin(dq.desc)}</b></p>`:''}
+      ${plata.length?`<p class="rplata">${plata.join(' · ')}</p>`:''}
+      ${c!=='Apoyo'?`<p class="rvac">Vacaciones disponibles: ${sv}${sv!=='Sin dato'?' días':''}</p>`:''}
+      <details class="rdet"><summary>Ver detalle completo</summary><div class="stats">${items.map(([k,v,hi])=>`<div class="st${hi?' hi':''}"><span>${k}</span><b>${v}</b></div>`).join('')}</div></details></div>`;}
+  h+=`<details class="phor" id="phor"${ui.phor?' open':''}><summary class="sth">Horario de ${MESES[+ui.mes.slice(5,7)-1]}</summary>`;
+  if(narrow()){weeksOf(ui.mes).forEach(w=>{const st=stats(p,w);h+=`<div class="card wk"><div class="wkh"><b>Semana ${w.n}</b><span class="muted">${w.lbl}</span><span class="wkm st-${p.c==='Apoyo'?'neutral':st.cls}">${fh(st.h)} h${st.meta?' · '+esc(st.meta):''}</span></div>${w.days.filter(x=>x.inMonth).map(x=>{const c=cellBtn(p,x);return c?`<div class="drow"><span class="dl">${DIAS[x.dow]} ${x.day}</span>${c}</div>`:'';}).join('')}</div>`;});return h+'</details>';}
+  h+='<div class="scroll"><table class="grid"><thead><tr><th class="who">Semana</th>';DIAS.forEach(d=>{h+=`<th scope="col">${d}</th>`;});h+='</tr></thead><tbody>';
   weeksOf(ui.mes).forEach(w=>{const st=stats(p,w);
     h+=`<tr><th class="who" scope="row"><span class="nm">Semana ${w.n}</span><span class="badge">${w.lbl}</span>${meter(st,p)}</th>`;
     w.days.forEach(d=>{if(!d.inMonth){h+='<td class="out"></td>';return;}const b=cellBtn(p,d);h+=b?`<td><div style="font-size:12px;color:var(--muted);padding:2px 4px">${d.day}</div>${b}</td>`:'<td class="out"></td>';});h+='</tr>';});
-  return h+'</tbody></table></div>';}
+  return h+'</tbody></table></div></details>';}
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='phor')ui.phor=e.target.open;},true);
 
 const IC={hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
