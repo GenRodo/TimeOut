@@ -1597,7 +1597,7 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xls'){h+=`<h2>Exportar a Excel</h2><p class="f">${ymName(ui.mes)}</p>`;
     h+=`<button class="it" data-ed="xlsgo" data-v="horario"><span><b>Solo el horario</b><small>Una hoja por área con los turnos de cada semana, sin cierre ni pagos.</small></span></button>`;
     h+=`<button class="it" data-ed="xlspers"><span><b>Un trabajador</b><small>Su ficha del mes y sus turnos día a día: horario real, ausencias, reemplazos, horas extra, anticipo y consumo.</small></span></button>`;
-    h+=`<button class="it" data-ed="xlsgo" data-v="cont"><span><b>Para el contador</b><small>Cierre, fichas por trabajador, anticipos, consumo, ausencias, horas extra, días libres trabajados y feriados.</small></span></button>`;
+    h+=`<button class="it" data-ed="xlsgo" data-v="cont"><span><b>Para el contador</b><small>Planilla del contador (una fila por trabajador y turno), cierre, fichas por trabajador, anticipos, consumo, ausencias, horas extra, días libres trabajados y feriados.</small></span></button>`;
     h+=`<button class="it" data-ed="xlsgo" data-v="full"><span><b>Completo</b><small>Todo lo anterior, más el resumen semanal y el horario de cada área.</small></span></button>`;
     h+=`<footer><button class="btn" data-ed="close">Cancelar</button></footer>`;}
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
@@ -2084,7 +2084,7 @@ const XW=(()=>{
         else if(typeof v==='number'&&isFinite(v))x+=`<c r="${ref}" s="${cell.s}"><v>${v}</v></c>`;
         else x+=`<c r="${ref}" s="${cell.s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;});
       x+='</row>';}
-    x+='</sheetData>';if(s.merges.length)x+=`<mergeCells count="${s.merges.length}">${s.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`;
+    x+='</sheetData>';if(s.autofilter)x+=`<autoFilter ref="${s.autofilter}"/>`;if(s.merges.length)x+=`<mergeCells count="${s.merges.length}">${s.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`;
     return x+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'+(s.breaks&&s.breaks.length?`<rowBreaks count="${s.breaks.length}" manualBreakCount="${s.breaks.length}">${s.breaks.map(b=>`<brk id="${b}" max="16383" man="1"/>`).join('')}</rowBreaks>`:'')+'</worksheet>';}
   Book.prototype.build=function(){const sx=this.sheets.map(sheetXml),n=this.sheets.length,H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
     const files=[{name:'[Content_Types].xml',data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+this.sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'},
@@ -2110,6 +2110,36 @@ function buildWorkbook(ym,mode,pn){
   const solo=mode==='horario';  /* "Solo el horario": únicamente las hojas de horario de cada área */
   const uno=mode==='persona'?pn:null;  /* detalle de un trabajador: su ficha y sus turnos del mes */
 
+  /* Resumen para el contador: una fila por trabajador y turno (contrato, apertura, reemplazos, apoyo), como la planilla del contador */
+  if(mode==='cont'||mode==='full'){const s=B.sheet('Contador');
+    const H=['Trabajador','Cargo','Jornada','Turno','Días Full Time','Horas normales PT','Horas extra','Horas día libre','Horas feriado','Fallas','Atrasos (h)','Vacaciones','Licencia','Permiso sin goce de sueldo','Anticipo','Consumo','Días permiso sin goce de sueldo','Días que falló','Días trabajados en feriado','Comentarios'];
+    const NC=H.length,HD={b:1,sz:9,fill:'5B9BD5',color:'FFFFFF',bd:1,h:'center',wrap:1},GR='D9D9D9';
+    [16,19,8,18,8,9,8,8,8,7,8,9,8,9,11,11,18,12,13,36].forEach((w,c)=>s.width(c,w));
+    H.forEach((h,c)=>s.set(0,c,h,HD));s.heights[0]=42;s.freeze={r:1,c:1};let r=1;
+    const dm=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4),dc=d=>d.slice(8)+'-'+d.slice(5,7);
+    const fila=(v,gris)=>{v.forEach((x,c)=>{const num=typeof x==='number',money=c===14||c===15;
+      const st={sz:9,bd:1,h:c<4||c>15?'left':'right',wrap:c>15?1:0};if(gris)st.fill=GR;if(money)st.fmt='"$"#,##0';
+      s.set(r,c,x===''||x==null?'':x,st);});const lines=Math.max(1,...v.slice(16).map(x=>String(x||'').split('\n').length));if(lines>1)s.heights[r]=13*lines;r++;};
+    const z=v=>v?r2(v):0;
+    FI.forEach(f=>{const p=person(f.n),q=Object.assign({},f.q,descF(f,ym)),cargo=f.cargo||(p?cargoOf(p):''),apo=f.c==='Apoyo';
+      const hayFT=!apo&&monthDays(ym).some(d=>p&&cOn(p,d)==='Full'),hayPT=!apo&&monthDays(ym).some(d=>p&&cOn(p,d)==='Part');
+      const jor=apo?'Apoyo':hayFT&&hayPT?'FT/PT':hayFT?'FT':'PT';
+      const NV=S.nov.filter(n=>n.p===f.n);
+      const fallas=NV.filter(n=>n.tipo==='falla'&&ymOf(n.d1)===ym).map(n=>dm(n.d1)).sort();
+      const psg=NV.filter(n=>n.tipo==='psg'&&range(n.d1,n.d2).some(d=>ymOf(d)===ym)).map(n=>n.d1===n.d2?dm(n.d1):'Del '+(+n.d1.slice(8))+(ymOf(n.d1)!==ymOf(n.d2)?' de '+MESES[+n.d1.slice(5,7)-1]:'')+' al '+(+n.d2.slice(8))+' de '+MESES[+n.d2.slice(5,7)-1]);
+      const fer=monthDays(ym).filter(d=>S.feriados[d]&&!cerrado(d)&&workedHours(f.n,d)>0).map(d=>dm(d));
+      const com=[];monthDays(ym).forEach(d=>{if(apo||cerrado(d)||sh(f.n,d).some(t=>t.t==='c'))return;if((REPIX[f.n+'|'+d]||[]).length||(EXIX[f.n+'|'+d]||[]).length){const h=workedHours(f.n,d);if(h>0)com.push('Día libre trabajado '+dc(d)+' '+fh(h)+' h');}});
+      if(q.sal)com.push((hayFT&&!hayPT?'Salidas anticipadas (no se descuentan): ':'Salidas anticipadas: ')+fh(r2(q.sal/60))+' h');
+      if(hayFT&&!hayPT&&q.atr)com.push('Full time: atrasos no se descuentan');
+      const ft=hayFT?Math.max(0,(q.pagar||0)-(q.fallaD||0)):'',pt=hayPT?r2(q.trabHP!=null?q.trabHP:q.trabH):'';
+      if(!apo)fila([tc(f.n),cargo,jor,'Contrato',ft,pt,z(q.extra),z(q.libH),z(q.fer),q.fallas||0,z(q.atr/60),z(q.vac),z(q.lic),z(q.psg),q.antic||0,q.cons||0,psg.join('\n'),fallas.join('\n'),fer.join('\n'),com.join('\n')]);
+      const vac=Array(10).fill(''),ext=x=>[tc(f.n),cargo,jor].concat(x);
+      if(!apo&&q.ap)fila(ext(['Apertura','',r2(q.ap)].concat(vac,['','','','',''])).slice(0,NC),1);
+      const RP={};REPS.forEach(o=>{if(o.p===f.n&&ymOf(o.d)===ym&&o.pago==='cubre'&&!cerrado(o.d))RP[o.de]=(RP[o.de]||0)+dur(o.s,o.e);});
+      if(!apo)Object.keys(RP).forEach(de=>fila(ext(['Reemplazo '+tc(de),'',r2(RP[de])].concat(vac,['','','','',''])).slice(0,NC),1));
+      if(apo||q.apoH)fila(ext(['Apoyo','',z(q.apoH),'','','','','','','','',apo?q.antic||0:'',apo?q.cons||0:'','','','',apo&&com.length?com.join('\n'):'']).slice(0,NC),1);});
+    s.autofilter='A1:'+String.fromCharCode(64+NC)+Math.max(2,r);
+    r++;s.set(r,0,'Días Full Time: días a pagar (base de '+(S.metas.base==='mes'?'los días del mes':'30 días')+') ya descontados licencias, permisos sin goce y fallas de día completo. Horas normales PT: horas trabajadas de contrato, ya sin las fallas; los atrasos van aparte en horas con decimales. Filas grises: apertura, reemplazos y apoyo. Todas las horas van en decimales (7,5 = 7 h 30 min). Horas día libre y Horas feriado son un detalle para pagar el recargo: esas horas ya están sumadas en Horas normales, Horas extra o Reemplazo.',{sz:9,color:'595959'});}
   /* Cierre */
   if(!solo&&!uno){const s=B.sheet('Cierre'),nc=CCOLS.length+3;title(s,'Cierre de '+ymName(ym),nc,S.cerrados[ym]?'Mes cerrado el '+cerrFecha(ym,1)+'. '+gen:gen);
     let r=3;['Área','Trabajador','Contrato'].concat(CCOLS.map(c=>c[1])).forEach((h,c)=>s.set(r,c,h,ST.hdr));s.heights[r]=42;
