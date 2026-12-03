@@ -1736,7 +1736,7 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
       <div class="absbtns"><button class="btn pri" data-ed="plarm"${plAreas().some(a=>S.plantilla[a])?'':' disabled'}>Armar ${ymName(ui.mes)} con la plantilla</button></div>`;
     h+=`<footer><button class="btn" data-ed="close">Cerrar</button></footer>`;}
   else if(m==='wsp'){
-    h+=`<h2>Enviar horario por WhatsApp</h2><p class="f">Imagen del mes completo por sección, con nombres, días y horario de entrada y salida. No van horas, contrato, días trabajados ni feriados.</p>`;
+    h+=`<h2>Enviar horario por WhatsApp</h2><p class="f">Imagen del mes completo por sección, con nombres, días y horario de entrada y salida. Sale el horario completo: no se marcan licencias, vacaciones ni reemplazos, y no van horas, contrato, días trabajados ni feriados.</p>`;
     h+=fld('Sección',sel('wa',AREAS.map(a=>[a,a]).concat([['Todas','Todas (una imagen por sección)']]),F.wa));
     h+=`<div id="wspPrev" class="wspprev"><p class="empty">Armando la imagen…</p></div>`;
     h+=`<footer><button class="btn" data-ed="close">Cerrar</button><button class="btn" data-ed="wspdl">Descargar</button><button class="btn pri" data-ed="wspshare">Compartir</button></footer>`;}
@@ -2325,8 +2325,9 @@ function plInfo(a){const P=S.plantilla[a];if(!P)return 'Sin plantilla.';
 function wspFilas(a,dias){const R=[];
   inArea(a).forEach(p=>{if(isVac(p.n)||(F.wq&&F.wq!==p.n))return;
     const cel={c:{},ap:{}};let hay=false,hayAp=false;
-    dias.forEach(d=>{const rp=REPIX[p.n+'|'+d]||[];if(!active(p,d)&&!rp.length)return;const n=NOVIX[p.n+'|'+d];
-      const L=cerrado(d)?[]:sh(p.n,d).filter(x=>!absT(n,x)).concat(rp.map(o=>({s:o.s,e:o.e,t:'c'})));
+    /* horario completo: los turnos del horario tal cual, sin ausencias (licencias, vacaciones, fallas) ni reemplazos */
+    dias.forEach(d=>{if(!active(p,d))return;
+      const L=cerrado(d)?[]:sh(p.n,d).filter(x=>x.t!=='apoyo');
       const c=L.filter(x=>x.t!=='ap'),ap=L.filter(x=>x.t==='ap');
       cel.c[d]=c.length?[c[0].s,c[c.length-1].e]:'L';if(c.length)hay=true;
       if(ap.length){cel.ap[d]=[ap[0].s,ap[ap.length-1].e];hayAp=true;}});
