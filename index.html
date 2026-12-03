@@ -642,6 +642,42 @@ select.enh{display:none!important}
 .lgnum{display:flex;align-items:center;gap:6px}.lgnum .lgin{width:72px}.lgnum small{color:var(--muted);font-size:12px;white-space:nowrap}
 .lgv{font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums}
 .lgfer{display:flex;flex-direction:column;gap:4px}.lgfer div{display:flex;gap:10px;align-items:baseline;font-size:14px}.lgfer span{min-width:110px;color:var(--muted)}.lgfer small{color:var(--muted)}
+
+/* ====== Laboral (rediseño) ====== */
+.lg-hero,.lg-card{max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.lg-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--sel) 10%,var(--surface)),var(--surface))}
+.lg-hero-top,.lg-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lg-head h3,.lg-card>h3{margin:0 0 4px;font-size:16px}
+.lg-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lg-big{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.lg-sub{margin:4px 0 14px;color:var(--muted);font-size:13px}
+.lg-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-pair>div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.lg-pair span,.lg-res span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.lg-pair b{display:block;font-size:20px;font-weight:800;margin:2px 0}
+.lg-pair small{color:var(--muted);font-size:12px}
+.lg-hint{margin:0 0 12px;color:var(--muted);font-size:13px}
+.lg-calc-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.lg-money{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--bg);flex:1 1 180px}
+.lg-money span{font-weight:800;color:var(--muted);font-size:18px}
+.lg-money input{border:0;background:transparent;font-size:22px;font-weight:800;width:100%;color:var(--ink);padding:6px 0;outline:none}
+.lg-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lg-res>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.lg-res b{display:block;font-size:19px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.lg-res>div:nth-child(2){border-color:color-mix(in srgb,var(--sel) 40%,var(--line));background:color-mix(in srgb,var(--sel) 6%,transparent)}
+.lg-foot{margin:10px 0 0;color:var(--muted);font-size:12px}
+.lg-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.lg-tile{background:var(--soft);border-radius:12px;padding:10px 12px}
+.lg-tile b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.lg-tile span{display:block;font-size:13px;font-weight:700;margin-top:1px}
+.lg-tile small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.lg-fer{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lg-fer li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.lg-fer li span{min-width:104px;color:var(--muted)}
+.lg-fer li.past{opacity:.5}
+.lg-fer em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.lg-fer em.nx{background:color-mix(in srgb,var(--sel) 14%,transparent);color:var(--sel)}
+@media (max-width:520px){.lg-res{grid-template-columns:1fr 1fr}.lg-res>div:last-child{grid-column:1/-1}.lg-big{font-size:34px}}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -1633,6 +1669,13 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
     AREAS.forEach(a=>{const L=inArea(a);if(!L.length)return;h+=`<h3 class="sth">${a}</h3>`+L.map(p=>`<button class="it" data-ed="xlsgo" data-v="persona" data-p="${esc(p.n)}"><span><b>${esc(tc(p.n))}</b><small>${esc(cargoOf(p))}${p.full?' · '+esc(p.full):''}</small></span></button>`).join('');});
     h+=`<footer><button class="btn" data-ed="mexp">Volver</button><button class="btn" data-ed="close">Cancelar</button></footer>`;}
+  else if(m==='lgedit'){const T={imm:'Sueldo mínimo',lim:'Límites de jornada',local:'Reglas del local'}[F.sec],mo=k=>inp(k,'text',F[k],' inputmode="numeric"'),nu=k=>inp(k,'text',F[k],' inputmode="decimal"');
+    h+=`<h2>${T}</h2><p class="f">Cambia lo que necesites y guarda. Los cálculos se actualizan solos.</p>`;
+    if(F.sec==='imm')h+=fld('Ingreso mínimo mensual ($)',mo('imm'),'Trabajadores de 18 a 65 años, jornada completa')+`<div class="two">${fld('Vigente desde',inp('immDesde','date',F.immDesde))}${fld('Próximo ajuste anunciado',inp('prox','date',F.prox),'Ese día la app te recuerda revisarlo')}</div>`;
+    if(F.sec==='lim')h+=`<div class="two">${fld('Jornada full time (h/semana)',nu('jFT'))}${fld('Part time máximo (h/semana)',nu('ptMax'))}</div><div class="two">${fld('Jornada ordinaria máx. (h/día)',nu('maxDia'))}${fld('Horas extra máx. (h/día)',nu('hexDia'))}</div><div class="two">${fld('Recargo hora extra (%)',nu('recargo'))}${fld('Colación mínima (min)',nu('colacion'))}</div><div class="two">${fld('Domingos libres al mes',nu('domingos'))}${fld('Vacaciones (días hábiles/año)',nu('vacDias'))}</div>`;
+    if(F.sec==='local')h+=`<div class="two">${fld('Anticipo máximo full time ($)',mo('antFull'))}${fld('Anticipo máximo part time ($)',mo('antPart'))}</div>`;
+    if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
+    h+=`<footer><button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="lgsave">Guardar</button></footer>`;}
   else if(m==='invprod'){h+=`<h2>${F.id?'Editar producto':'Agregar producto'}</h2><p class="f">Inventario de EXPRESS FOOD y NOVU.</p>`;
     h+=fld('Producto',inp('n','text',F.n,' placeholder="Ej: Pisco Mistral 35°" autocomplete="off"'));
     h+=fld('Categoría',sel('cat',INVCAT.map(c=>[c,c]),F.cat));
@@ -1726,6 +1769,12 @@ function openNov(p,tipo,d,existing){if(existing){F=JSON.parse(JSON.stringify(exi
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   const b=e.target.closest('[data-ed]');if(!b||b.disabled)return;const a=b.dataset.ed;
   if(a==='close'){dlg.close();return;}
+  if(a==='lgsave'){const L=LG(),mo=k=>+String(F[k]||'').replace(/[^\d]/g,''),nu=k=>+String(F[k]||'').replace(',','.'),bad=[];const o={};
+    if(F.sec==='imm'){o.imm=mo('imm');if(!(o.imm>0))bad.push('el sueldo mínimo');if(!F.immDesde)bad.push('la fecha de vigencia');o.immDesde=F.immDesde;o.prox=F.prox||null;}
+    if(F.sec==='lim')['jFT','ptMax','maxDia','hexDia','recargo','colacion','domingos','vacDias'].forEach(k=>{const v=nu(k);if(!isFinite(v)||v<0||String(F[k]).trim()==='')bad.push(k);else o[k]=v;});
+    if(F.sec==='local'){const af=mo('antFull'),ap=mo('antPart');if(!(af>0)||!(ap>0)){F.err='Escribe los dos montos de anticipo.';draw();return;}pushUndo();S.metas.antFull=af;S.metas.antPart=ap;dlg.close();changed();toast('Reglas del local guardadas.',true);return;}
+    if(bad.length){F.err='Revisa los valores: hay campos vacíos o que no son números.';draw();return;}
+    pushUndo();Object.assign(L,o);dlg.close();changed();toast('Datos guardados.',true);return;}
   if(a==='invpsave'){const n=String(F.n||'').trim();if(!n){F.err='Escribe el nombre del producto.';draw();return;}
     const I=INV();if(I.prods.some(p=>p.id!==F.id&&normC(p.n)===normC(n))){F.err='Ya hay un producto con ese nombre.';draw();return;}
     const o={n,cat:F.cat||'Otros',uni:F.uni||'unidad',min:nInv(F.min),ideal:nInv(F.ideal),caja:nInv(F.caja)};pushUndo();
@@ -1896,6 +1945,10 @@ dlg.addEventListener('close',()=>render());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||dlg.contains(b))return;const a=b.dataset.act;
   if(a==='ed')openD('turno',{p:b.dataset.p,d:b.dataset.d,snap:false});
   else if(a==='vista'){ui.vista=b.dataset.v;render();}
+  else if(a==='lgedit'){const L=LG(),sec=b.dataset.v,fm=v=>v==null?'':Math.round(v).toLocaleString('es-CL'),fn=v=>v==null?'':String(v).replace('.',',');
+    F={sec,imm:fm(L.imm),immDesde:L.immDesde,prox:L.prox||'',jFT:fn(L.jFT),ptMax:fn(L.ptMax),maxDia:fn(L.maxDia),hexDia:fn(L.hexDia),recargo:fn(L.recargo),colacion:fn(L.colacion),domingos:fn(L.domingos),vacDias:fn(L.vacDias),antFull:fm(S.metas.antFull),antPart:fm(S.metas.antPart),err:''};openD('lgedit');}
+  else if(a==='lgcalch'){(ui.calc=ui.calc||{s:null}).h=+b.dataset.v;render();}
+  else if(a==='lgferall'){ui.lgFerAll=!ui.lgFerAll;render();}
   else if(a==='invtab'){ui.invTab=b.dataset.v;render();}
   else if(a==='invcat'){ui.invCat=b.dataset.v;render();}
   else if(a==='invpm'){const D=ui.invDraft=ui.invDraft||{f:TODAY,q:{}},id=b.dataset.id,s=invStock(id),cur=nInv(D.q[id]);D.q[id]=String(Math.max(0,(cur!=null?cur:s?s.v:0)+(+b.dataset.v))).replace('.',',');render();}
@@ -1973,6 +2026,7 @@ document.addEventListener('change',e=>{const t=e.target;if(dlg.contains(t))retur
   else if(t.dataset.meta2){pushUndo();S.metas[t.dataset.meta2]=t.value;changed();}
   else if(t.dataset.meta){const v=parseFloat(String(t.value).replace(',','.'));if(isNaN(v))return;pushUndo();S.metas[t.dataset.meta]=v;changed();}});
 document.addEventListener('input',e=>{const t=e.target;if(dlg.contains(t))return;
+  if(t.dataset.calc){const v=+String(t.value).replace(/[^\d]/g,'');(ui.calc=ui.calc||{h:LG().jFT}).s=v||0;lgCalcUpd();return;}
   if(t.dataset.inv){const D=ui.invDraft=ui.invDraft||{f:TODAY,q:{}};D.q[t.dataset.inv]=t.value;const n=Object.keys(D.q).filter(k=>D.q[k]!=='').length,el=document.getElementById('invN');
     if(el)el.textContent=n?n+(n===1?' producto contado':' productos contados'):'Nada contado todavía';document.querySelectorAll('[data-act=invsave],[data-act=invlimpiar]').forEach(x=>x.disabled=!n);return;}
   if(t.dataset.invped){(ui.invPed=ui.invPed||{})[t.dataset.invped]=t.value;return;}});
@@ -2125,33 +2179,40 @@ function invPlantilla(){const B=new XW.Book(),s=B.sheet('Productos'),H=['Product
 const LEGAL0={imm:553553,immDesde:'2026-05-01',prox:'2027-01-01',sFT:null,sPT:null,jFT:42,ptMax:30,maxDia:10,hexDia:2,recargo:50,colacion:30,domingos:2,vacDias:15};
 const LG=()=>{S.legal=Object.assign({},LEGAL0,S.legal||{});return S.legal;};
 const vHora=(sueldo,horas)=>sueldo&&horas?sueldo/30*28/(4*horas):0;
-function vLegal(){const L=LG(),sFT=L.sFT!=null?L.sFT:L.imm,sPT=L.sPT!=null?L.sPT:Math.round(L.imm*L.ptMax/L.jFT),hFT=vHora(sFT,L.jFT),hPT=vHora(sPT,L.ptMax),rc=1+L.recargo/100;
-  const din=(k,v,ph)=>`<input type="text" inputmode="numeric" class="lgin money" data-legal="${k}" value="${v==null?'':Math.round(v).toLocaleString('es-CL')}" placeholder="${ph||''}" aria-label="${k}">`;
-  const num=(k,v,suf)=>`<span class="lgnum"><input type="text" inputmode="decimal" class="lgin" data-legal="${k}" value="${v==null?'':String(v).replace('.',',')}" aria-label="${k}">${suf?`<small>${suf}</small>`:''}</span>`;
-  const fec=(k,v)=>`<input type="date" class="lgin" data-legal="${k}" value="${v||''}">`;
-  const row=(t,ctl,hint)=>`<div class="lgr"><div><b>${t}</b>${hint?`<small>${hint}</small>`:''}</div><div class="lgc">${ctl}</div></div>`;
-  const calc=(t,v,hint)=>`<div class="lgr calc"><div><b>${t}</b>${hint?`<small>${hint}</small>`:''}</div><div class="lgc"><span class="lgv">${money(v)}</span></div></div>`;
+const fAnio=d=>d?(+d.slice(8))+' de '+MESES[+d.slice(5,7)-1]+' de '+d.slice(0,4):'';
+function vLegal(){const L=LG(),C=ui.calc=ui.calc||{s:null,h:L.jFT},rc=1+L.recargo/100;
+  const yr=(ui.mes||TODAY).slice(0,4),FE=Object.keys(S.feriados).filter(d=>d.slice(0,4)===yr).sort(),prox=FE.filter(d=>d>=TODAY);
+  const ptMin=Math.round(L.imm*L.ptMax/L.jFT),hMin=vHora(L.imm,L.jFT);
   let h='';
-  if(L.prox&&TODAY>=L.prox&&L.immDesde<L.prox)h+=`<div class="banner warn"><b>Revisa el sueldo mínimo.</b> Se anunció un ajuste desde el ${fdate(L.prox)} y aquí sigue el monto vigente desde el ${fdate(L.immDesde)}. Cuando se publique en el Diario Oficial, actualízalo abajo.</div>`;
-  h+=`<p class="nota" style="margin-top:0">Valores de referencia para calcular pagos. Se editan a mano; los valores hora se calculan solos. Son aproximados (sueldo ÷ 30 × 28 ÷ (4 × horas semanales)): confírmalos con tu contador antes de pagar.</p>`;
-  h+=`<div class="lista lgcard"><h3>Sueldo mínimo</h3>${row('Ingreso mínimo mensual',din('imm',L.imm),'Trabajadores de 18 a 65 años, jornada completa')}${row('Vigente desde',fec('immDesde',L.immDesde))}${row('Próximo ajuste anunciado',fec('prox',L.prox),'Ese día la app te recuerda revisarlo')}</div>`;
-  h+=`<div class="lista lgcard"><h3>Sueldos y valor hora</h3>
-    ${row('Sueldo base full time',din('sFT',L.sFT,Math.round(L.imm).toLocaleString('es-CL')),L.sFT==null?'Vacío: usa el sueldo mínimo':'')}
-    ${calc('Valor hora full time',hFT,L.jFT+' h semanales')}${calc('Hora extra full time',hFT*rc,'Con '+L.recargo+'% de recargo')}${calc('Valor día full time',sFT/30,'Sueldo ÷ 30')}
-    ${row('Sueldo base part time',din('sPT',L.sPT,Math.round(L.imm*L.ptMax/L.jFT).toLocaleString('es-CL')),L.sPT==null?'Vacío: sueldo mínimo proporcional a '+fh(L.ptMax)+' h':'')}
-    ${calc('Valor hora part time',hPT,fh(L.ptMax)+' h semanales')}${calc('Hora extra part time',hPT*rc,'Con '+L.recargo+'% de recargo')}</div>`;
-  h+=`<div class="lista lgcard"><h3>Límites de jornada</h3>
-    ${row('Jornada full time',num('jFT',L.jFT,'h por semana'),'Baja a 40 h en abril de 2028')}${row('Part time máximo',num('ptMax',L.ptMax,'h por semana'))}
-    ${row('Jornada ordinaria máxima',num('maxDia',L.maxDia,'h por día'))}${row('Horas extra máximas',num('hexDia',L.hexDia,'h por día'))}
-    ${row('Recargo hora extra',num('recargo',L.recargo,'%'))}${row('Colación mínima',num('colacion',L.colacion,'min'),'No cuenta como jornada')}
-    ${row('Domingos libres',num('domingos',L.domingos,'al mes'))}<div class="lgr"><div><b>Días por semana</b><small>La jornada se reparte en 5 o 6 días</small></div><div class="lgc"><span class="lgv">5 o 6</span></div></div></div>`;
-  h+=`<div class="lista lgcard"><h3>Reglas del local</h3>${row('Anticipo máximo full time',`<input type="text" inputmode="numeric" class="lgin money" data-meta="antFull" value="${Math.round(S.metas.antFull||0).toLocaleString('es-CL')}">`)}${row('Anticipo máximo part time',`<input type="text" inputmode="numeric" class="lgin money" data-meta="antPart" value="${Math.round(S.metas.antPart||0).toLocaleString('es-CL')}">`)}
-    <div class="lgr"><div><b>Descuento en consumo</b><small>EXPRESS FOOD; el delivery y NOVU no tienen descuento</small></div><div class="lgc"><span class="lgv">20%</span></div></div>
-    <div class="lgr"><div><b>Días en la liquidación</b></div><div class="lgc"><span class="lgv">30</span></div></div></div>`;
-  const yr=(ui.mes||TODAY).slice(0,4),FE=Object.keys(S.feriados).filter(d=>d.slice(0,4)===yr).sort();
-  h+=`<div class="lista lgcard"><h3>Vacaciones y feriados</h3>${row('Vacaciones al año',num('vacDias',L.vacDias,'días hábiles'),fh(Math.round(L.vacDias/12*100)/100)+' días por mes trabajado')}
-    <h4 style="margin:14px 0 6px">Feriados ${yr}</h4>${FE.length?`<div class="lgfer">${FE.map(d=>`<div><span>${fdate(d)}</span><b>${esc(S.feriados[d].n||'Feriado')}</b>${S.feriados[d].cerrado?'<small>Cerrado</small>':''}</div>`).join('')}</div>`:'<p class="nota">No hay feriados cargados para este año.</p>'}</div>`;
+  if(L.prox&&TODAY>=L.prox&&L.immDesde<L.prox)h+=`<div class="banner warn"><b>Revisa el sueldo mínimo.</b> Se anunció un ajuste desde el ${fdate(L.prox)}. Cuando se publique en el Diario Oficial, actualízalo.</div>`;
+  /* 1. sueldo mínimo */
+  h+=`<section class="lg-hero"><div class="lg-hero-top"><span class="lg-kicker">Sueldo mínimo</span><button class="btn sm" data-act="lgedit" data-v="imm">Editar</button></div>
+    <div class="lg-big">${money(L.imm)}</div><p class="lg-sub">Vigente desde el ${fAnio(L.immDesde)}${L.prox?` · próximo ajuste anunciado: ${fAnio(L.prox)}`:''}</p>
+    <div class="lg-pair"><div><span>Full time · ${fh(L.jFT)} h</span><b>${money(hMin)}</b><small>la hora · extra ${money(hMin*rc)}</small></div>
+      <div><span>Part time · ${fh(L.ptMax)} h</span><b>${money(ptMin)}</b><small>al mes · misma hora ${money(hMin)}</small></div></div></section>`;
+  /* 2. calculadora */
+  const s=C.s!=null?C.s:L.imm,hv=vHora(s,C.h);
+  h+=`<section class="lg-card"><h3>Calcular con cualquier sueldo</h3><p class="lg-hint">Escribe el sueldo base y elige la jornada.</p>
+    <div class="lg-calc-in"><label class="lg-money"><span>$</span><input type="text" inputmode="numeric" data-calc="s" value="${Math.round(s).toLocaleString('es-CL')}" aria-label="Sueldo base"></label>
+      <div class="seg">${[[L.jFT,'Full time '+fh(L.jFT)+' h'],[L.ptMax,'Part time '+fh(L.ptMax)+' h']].map(([v,l])=>`<button data-act="lgcalch" data-v="${v}" aria-pressed="${C.h===v}">${l}</button>`).join('')}</div></div>
+    <div class="lg-res"><div><span>Valor hora</span><b id="lgH">${money(hv)}</b></div><div><span>Hora extra (+${fh(L.recargo)}%)</span><b id="lgX">${money(hv*rc)}</b></div><div><span>Valor día</span><b id="lgD">${money(s/30)}</b></div></div>
+    <p class="lg-foot">Sueldo ÷ 30 × 28 ÷ (4 × horas semanales). Aproximado: confírmalo con tu contador.</p></section>`;
+  /* 3. límites */
+  const T=[[fh(L.jFT)+' h','jornada full time','por semana'],[fh(L.ptMax)+' h','part time máximo','por semana'],[fh(L.maxDia)+' h','jornada ordinaria','máximo por día'],[fh(L.hexDia)+' h','horas extra','máximo por día'],['+'+fh(L.recargo)+'%','recargo','hora extra'],[fh(L.colacion)+' min','colación mínima','no cuenta como jornada'],[fh(L.domingos),'domingos libres','al mes, como mínimo'],['5 o 6','días por semana','para repartir la jornada'],[fh(L.vacDias),'días de vacaciones','hábiles al año']];
+  h+=`<section class="lg-card"><div class="lg-head"><h3>Límites de jornada</h3><button class="btn sm" data-act="lgedit" data-v="lim">Editar</button></div><div class="lg-tiles">${T.map(([v,l,s2])=>`<div class="lg-tile"><b>${v}</b><span>${l}</span><small>${s2}</small></div>`).join('')}</div>
+    <p class="lg-foot">La jornada full time baja a 40 h en abril de 2028.</p></section>`;
+  /* 4. reglas del local */
+  h+=`<section class="lg-card"><div class="lg-head"><h3>Reglas del local</h3><button class="btn sm" data-act="lgedit" data-v="local">Editar</button></div><div class="lg-tiles">
+    <div class="lg-tile"><b>${money(S.metas.antFull)}</b><span>anticipo máximo</span><small>full time, uno al mes</small></div>
+    <div class="lg-tile"><b>${money(S.metas.antPart)}</b><span>anticipo máximo</span><small>part time, uno al mes</small></div>
+    <div class="lg-tile"><b>20%</b><span>descuento en consumo</span><small>EXPRESS FOOD; sin delivery</small></div>
+    <div class="lg-tile"><b>30</b><span>días en la liquidación</span><small>aunque el mes tenga 31</small></div></div></section>`;
+  /* 5. feriados */
+  const fe=d=>`<li class="${d<TODAY?'past':''}${d===prox[0]?' next':''}"><span>${fdate(d)}</span><b>${esc(S.feriados[d].n||'Feriado')}</b>${S.feriados[d].cerrado?'<em>Cerrado</em>':''}${d===prox[0]?'<em class="nx">Próximo</em>':''}</li>`;
+  h+=`<section class="lg-card"><h3>Feriados ${yr}</h3>${FE.length?`<ul class="lg-fer">${(ui.lgFerAll?FE:prox.slice(0,4)).map(fe).join('')||'<li class="past"><span>No quedan feriados este año</span></li>'}</ul>
+    <button class="btn sm" data-act="lgferall" style="margin-top:8px">${ui.lgFerAll?'Ver solo los próximos':'Ver los '+FE.length+' del año'}</button>`:'<p class="lg-hint">No hay feriados cargados para este año.</p>'}</section>`;
   return h;}
+function lgCalcUpd(){const L=LG(),C=ui.calc,s=C.s!=null?C.s:L.imm,hv=vHora(s,C.h),rc=1+L.recargo/100,set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=money(v);};set('lgH',hv);set('lgX',hv*rc);set('lgD',s/30);}
 
 /* ---------- plantilla de 2 semanas: la semana A y la B se repiten. Se guarda por área, anclada al lunes de la semana A,
    así la alternancia sigue igual de un mes al otro aunque el mes empiece a mitad de semana. ---------- */
