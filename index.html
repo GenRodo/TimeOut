@@ -629,6 +629,19 @@ select.enh{display:none!important}
 @media (min-width:761px){.invbar{bottom:16px}}
 .invq input::placeholder{color:var(--muted);font-weight:500;opacity:.55}
 .subbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.subbar .seg button{white-space:nowrap}
+
+/* ====== Datos laborales ====== */
+.lgcard{max-width:720px}
+.lgr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lgr:last-child{border-bottom:0}
+.lgr b{display:block;font-size:14.5px}.lgr small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.lgr.calc b{font-weight:600}.lgr.calc{background:transparent}
+.lgc{flex:none;display:flex;align-items:center;gap:6px}
+.lgin{width:130px;text-align:right;font-weight:700;font-size:15px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.lgin.money{width:140px}.lgin[type=date]{width:auto;text-align:left;font-weight:600}
+.lgnum{display:flex;align-items:center;gap:6px}.lgnum .lgin{width:72px}.lgnum small{color:var(--muted);font-size:12px;white-space:nowrap}
+.lgv{font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums}
+.lgfer{display:flex;flex-direction:column;gap:4px}.lgfer div{display:flex;gap:10px;align-items:baseline;font-size:14px}.lgfer span{min-width:110px;color:var(--muted)}.lgfer small{color:var(--muted)}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -655,7 +668,7 @@ function normReps(){S.nov.forEach(n=>{n.reps=n.reps||{};Object.keys(n.reps).forE
 normReps();
 const FER_BASE={"2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo", "2026-05-01": "Día del Trabajo", "2026-05-21": "Glorias Navales", "2026-06-21": "Día de los Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo", "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen", "2026-09-18": "Independencia Nacional", "2026-09-19": "Glorias del Ejército", "2026-10-12": "Encuentro de Dos Mundos", "2026-10-31": "Iglesias Evangélicas y Protestantes", "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción", "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-03-26": "Viernes Santo", "2027-03-27": "Sábado Santo", "2027-05-01": "Día del Trabajo", "2027-05-21": "Glorias Navales", "2027-06-21": "Día de los Pueblos Indígenas", "2027-06-28": "San Pedro y San Pablo", "2027-07-16": "Virgen del Carmen", "2027-08-15": "Asunción de la Virgen", "2027-09-18": "Independencia Nacional", "2027-09-19": "Glorias del Ejército", "2027-10-11": "Encuentro de Dos Mundos", "2027-10-31": "Iglesias Evangélicas y Protestantes", "2027-11-01": "Todos los Santos", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Navidad"};
 if(!S.feriados){S.feriados={};Object.keys(FER_BASE).forEach(d=>{S.feriados[d]={n:FER_BASE[d],cerrado:false};});}
-S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};S.inventario=S.inventario||{prods:[],conteos:[]};
+S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};S.legal=S.legal||null;S.inventario=S.inventario||{prods:[],conteos:[]};
 if(!S.notasMes){S.notasMes={};if(S.notas&&Object.keys(S.notas).length)S.notasMes[S.meses[0]]=S.notas;}
 if(S.metas.antFull==null)S.metas.antFull=200000;if(S.metas.antPart==null)S.metas.antPart=150000;
 const AUT='Autorizado por supervisor';
@@ -1036,7 +1049,7 @@ function respDif(st){const L=[],n=(x,a,b)=>x+' '+(x===1?a:b);
   if(JSON.stringify(S.limpieza||null)!==JSON.stringify(st.limpieza||null))L.push(st.limpieza?'Listas de limpieza: cambian.':'Listas de limpieza: se quitan.');
   return L;}
 function applyBackup(st){
-  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.inventario=st.inventario||{prods:[],conteos:[]};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
+  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
   if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];changed();dlg.close();toast('Respaldo cargado. Revisa y presiona Guardar para dejarlo.',true);}
 const hs=x=>x.slice(3)==='00'?x.slice(0,2):x;
@@ -1111,7 +1124,7 @@ function vPersona(){let p=person(ui.persona);if(!p||!ACT[p.n]){p=S.personas.find
   return h+'</tbody></table></div></details>';}
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='phor')ui.phor=e.target.open;},true);
 
-const IC={inv:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+const IC={legal:'<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>',inv:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
@@ -1128,8 +1141,8 @@ const IC={inv:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v
  tema:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>',
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',cl:'<path d="m15 18-6-6 6-6"/>',cr:'<path d="m9 18 6-6-6-6"/>'};
 const ico=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const NAV=[['hoy','Hoy','hoy'],['semana','Horario','cal'],['cierre','Cierre','clip'],['pagos','Pagos','wallet'],['persona','Personal','users'],['inventario','Inventario','inv'],['reservas','Reservas','res']];
-const TITLES={hoy:'Hoy',semana:'Horario',resumen:'Horario',mes:'Horario',cierre:'Cierre del mes',pagos:'Anticipos y consumo',persona:'Personal',limpieza:'Limpieza',inventario:'Inventario',reservas:'Reservas'};
+const NAV=[['hoy','Hoy','hoy'],['semana','Horario','cal'],['cierre','Cierre','clip'],['pagos','Pagos','wallet'],['persona','Personal','users'],['inventario','Inventario','inv'],['legal','Laboral','legal']];
+const TITLES={hoy:'Hoy',semana:'Horario',resumen:'Horario',mes:'Horario',cierre:'Cierre del mes',pagos:'Anticipos y consumo',persona:'Personal',limpieza:'Limpieza',inventario:'Inventario',reservas:'Reservas',legal:'Datos laborales'};
 const navOn=v=>ui.vista===v||(v==='semana'&&(ui.vista==='resumen'||ui.vista==='mes'));
 const MQ=window.matchMedia('(max-width: 760px)');const narrow=()=>MQ.matches;
 if(MQ.addEventListener)MQ.addEventListener('change',()=>render());
@@ -1142,17 +1155,17 @@ function render(){index();
   const side=`<aside class="side"><div class="brand"><span class="logo">T</span><div><b>TimeOut</b><small>Horario del personal</small></div></div>
     <nav class="snav" aria-label="Secciones">${NAV.map(([v,l,k])=>`<button data-act="vista" data-v="${v}" title="${l}" class="${navOn(v)?'on':''}"${navOn(v)?' aria-current="page"':''}>${ico(k)}<span>${l}</span></button>`).join('')}</nav>
     <div class="sfoot"><button data-act="crear" title="Crear meses">${ico('calplus')}<span>Crear meses</span></button>${caps.downloads?`<button data-act="export" title="Exportar a Excel">${ico('dl')}<span>Exportar a Excel</span></button>`:''}<button data-act="resp" title="Respaldo">${ico('arch')}<span>Respaldo</span></button><button data-act="tema" title="Tema">${ico('tema')}<span>Tema: ${TEMAS[temaAct()]}</span></button><button data-act="conn" title="Conexión">${ico('users')}<span>Conexión</span></button></div></aside>`;
-  const mesnav=ui.vista==='hoy'||ui.vista==='limpieza'||ui.vista==='inventario'||ui.vista==='reservas'?'':`<div class="mesnav"><button class="icon" data-act="mesmov" data-v="-1" aria-label="Mes anterior"${i<=0?' disabled':''}>${ico('cl')}</button><select data-act="mes" aria-label="Mes">${S.meses.map(m=>`<option value="${m}"${m===ui.mes?' selected':''}>${ymName(m)}${mesCerr(m)?' · cerrado':''}</option>`).join('')}</select><button class="icon" data-act="mesmov" data-v="1" aria-label="Mes siguiente"${i>=S.meses.length-1?' disabled':''}>${ico('cr')}</button></div>`;
+  const mesnav=ui.vista==='hoy'||ui.vista==='limpieza'||ui.vista==='inventario'||ui.vista==='reservas'||ui.vista==='legal'?'':`<div class="mesnav"><button class="icon" data-act="mesmov" data-v="-1" aria-label="Mes anterior"${i<=0?' disabled':''}>${ico('cl')}</button><select data-act="mes" aria-label="Mes">${S.meses.map(m=>`<option value="${m}"${m===ui.mes?' selected':''}>${ymName(m)}${mesCerr(m)?' · cerrado':''}</option>`).join('')}</select><button class="icon" data-act="mesmov" data-v="1" aria-label="Mes siguiente"${i>=S.meses.length-1?' disabled':''}>${ico('cr')}</button></div>`;
   const top=`<header class="topbar"><div class="tl"><button class="icon sidet" data-act="sidet" aria-label="${isMini()?'Mostrar menú':'Ocultar menú'}" title="${isMini()?'Mostrar menú':'Ocultar menú'}">${ico('menu')}</button><h1>${TITLES[ui.vista]}</h1>${mesnav}</div><div class="tr">${est}<button class="icon" data-act="undo" aria-label="Deshacer" title="Deshacer"${undo.length?'':' disabled'}>${ico('undo')}</button><button class="icon mas" data-act="mas" aria-label="Más opciones">${ico('more')}</button><button class="btn pri" data-act="save" aria-label="Guardar"${loading?' disabled':''}>${ico('save')}<span>Guardar</span></button></div></header>`;
   const banner=resBanner()+(window.__scriptViejo?'<div class="banner"><span>Tu script de Google es de una versión anterior y la clave todavía viaja en la dirección web. Pega el Codigo.gs nuevo en script.google.com y publica una versión nueva (Implementar &gt; Gestionar implementaciones &gt; editar &gt; Nueva versión).</span></div>':'')+(window.__vacio?'<div class="banner"><span>Tu Google Drive todavía no tiene datos. Carga tu respaldo y presiona Guardar.</span><button class="btn" data-act="resp">Cargar respaldo</button></div>':'')+(window.__draftMsg?'<div class="banner"><span>Recuperamos cambios que no alcanzaste a guardar.</span><button class="btn" data-act="descartar">Descartar cambios</button></div>':'')
-    +(ui.vista!=='hoy'&&ui.vista!=='cierre'&&ui.vista!=='limpieza'&&ui.vista!=='inventario'&&ui.vista!=='reservas'&&mesCerr(ui.mes)?`<div class="banner"><span>${esc(cerrMsg(ui.mes))}</span><button class="btn" data-act="vista" data-v="cierre">Ver cierre</button></div>`:'');
+    +(ui.vista!=='hoy'&&ui.vista!=='cierre'&&ui.vista!=='limpieza'&&ui.vista!=='inventario'&&ui.vista!=='reservas'&&ui.vista!=='legal'&&mesCerr(ui.mes)?`<div class="banner"><span>${esc(cerrMsg(ui.mes))}</span><button class="btn" data-act="vista" data-v="cierre">Ver cierre</button></div>`:'');
   let sub='';
   if(ui.vista==='semana'||ui.vista==='resumen'||ui.vista==='mes'){
     sub=`<div class="subbar"><div class="seg" aria-label="Vista">${[['semana',narrow()?'Día':'Semana'],['mes','Mes'],['resumen','Resumen semanal']].map(v=>`<button data-act="vista" data-v="${v[0]}" aria-pressed="${ui.vista===v[0]}">${v[1]}</button>`).join('')}</div>`;
     if(ui.vista==='semana'||ui.vista==='mes'){sub+=`<div class="seg" aria-label="Área">${AREAS.concat(['Todas']).map(a=>`<button data-act="area" data-v="${a}" aria-pressed="${ui.area===a}">${a}</button>`).join('')}</div>`;
       if(ui.vista==='semana')sub+=`<div class="seg weeks" aria-label="Semana">${weeksOf(ui.mes).map(w=>`<button data-act="sem" data-v="${w.n}" aria-pressed="${ui.sem===w.n}">Sem ${w.n}<small>${w.lbl}</small></button>`).join('')}</div>`;}
     sub+='</div>';}
-  const body=ui.vista==='hoy'?vHoy():ui.vista==='semana'?vSemana():ui.vista==='mes'?vMes():ui.vista==='resumen'?vResumen():ui.vista==='cierre'?vCierre():ui.vista==='pagos'?vPagos():ui.vista==='limpieza'?vLimpieza():ui.vista==='inventario'?vInventario():ui.vista==='reservas'?vReservas():vPersona();
+  const body=ui.vista==='hoy'?vHoy():ui.vista==='semana'?vSemana():ui.vista==='mes'?vMes():ui.vista==='resumen'?vResumen():ui.vista==='cierre'?vCierre():ui.vista==='pagos'?vPagos():ui.vista==='limpieza'?vLimpieza():ui.vista==='inventario'?vInventario():ui.vista==='reservas'?vReservas():ui.vista==='legal'?vLegal():vPersona();
   $('#root').innerHTML=`<div class="app${isMini()?' mini':''}">${side}<div class="mainw">${top}<main class="content">${banner}${sub}${body}</main></div></div><nav class="bnav" aria-label="Secciones">${NAV.map(([v,l,k])=>`<button data-act="vista" data-v="${v}" class="${navOn(v)?'on':''}"${navOn(v)?' aria-current="page"':''}>${ico(k)}<span>${l}</span></button>`).join('')}</nav>`;
   enhanceSelects($('#root'));}
 
@@ -1418,9 +1431,9 @@ function vSemanaMovil(w,areas){
   return h;}
 
 /* ---------- estado y deshacer ---------- */
-const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla,inv:S.inventario});
+const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla,inv:S.inventario,lg:S.legal});
 function pushUndo(){undo.push(snapshot());if(undo.length>30)undo.shift();}
-function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if('inv' in o)S.inventario=o.inv||{prods:[],conteos:[]};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
+function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if('lg' in o)S.legal=o.lg||null;if('inv' in o)S.inventario=o.inv||{prods:[],conteos:[]};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
 function changed(sinRender){dirty=true;try{localStorage.setItem(DKEY,JSON.stringify({base:S.guardado,data:JSON.parse(snapshot())}));}catch(e){}
   /* sinRender: al escribir en un campo no se redibuja, para no perder el foco ni el clic siguiente */
   if(!sinRender){render();return;}const e=document.querySelector('.topbar .estado');if(e){e.className='estado dirty';e.textContent='Cambios sin guardar';}const u=document.querySelector('.topbar [data-act="undo"]');if(u)u.disabled=false;}
@@ -1941,6 +1954,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='novedit'){const n=S.nov.find(x=>x.id===b.dataset.id);if(n)openNov(null,null,null,n);}
   else if(a==='descartar'){try{localStorage.removeItem(DKEY);}catch(x){}location.reload();}});
 document.addEventListener('change',e=>{const t=e.target;if(dlg.contains(t))return;
+  if(t.dataset.legal||t.dataset.meta){const k=t.dataset.legal||t.dataset.meta,raw=String(t.value||'').trim();let v;
+    if(t.type==='date')v=raw||null;else if(t.classList.contains('money'))v=raw===''?null:Math.round(+raw.replace(/[^\d]/g,''));else v=raw===''?null:+raw.replace(',','.');
+    if(v!=null&&t.type!=='date'&&(!isFinite(v)||v<0)){toast('Escribe un número válido.');render();return;}
+    if(t.dataset.meta&&v==null){render();return;}pushUndo();
+    if(t.dataset.meta){S.metas[k]=v;}else{const L=LG();if(v==null&&!['sFT','sPT'].includes(k))v=LEGAL0[k];L[k]=v;}
+    changed();render();toast('Dato actualizado.');return;}
   if(t.dataset.file==='invx'){const f=t.files&&t.files[0];t.value='';if(f)invCargar(f);return;}
   if(t.dataset.act==='invfecha'){(ui.invDraft=ui.invDraft||{f:TODAY,q:{}}).f=t.value||TODAY;return;}
   if(t.dataset.file==='consx'){const f=t.files&&t.files[0];t.value='';if(f)consCargar(f);return;}
@@ -2101,6 +2120,38 @@ function invPlantilla(){const B=new XW.Book(),s=B.sheet('Productos'),H=['Product
   [['Pechuga de pollo','Cocina','kg',5,10,''],['Pisco Mistral 35°','Barra','botella',3,12,12],['Cloro','Limpieza','litro',2,6,''],['Vasos plumavit 12 oz','Desechables','paquete',2,5,'']].forEach((r,i)=>r.forEach((v,c)=>s.set(i+1,c,v,{sz:10,bd:1,color:'7F7F7F'})));
   s.set(6,0,'Categorías: Cocina, Barra, Limpieza, Desechables u Otros. Mínimo: bajo esa cantidad hay que pedir. Ideal: cuánto quieres tener después de pedir (opcional). Borra los ejemplos grises y escribe tus productos.',{sz:9,color:'595959'});
   caps.downloads.save({filename:'Plantilla_inventario.xlsx',data:new Blob([B.build()])}).then(()=>toast('Plantilla descargada.')).catch(()=>{});}
+
+/* ---------- datos laborales: valores de referencia editables (sueldo mínimo, valor hora, límites de jornada). Se actualizan a mano. ---------- */
+const LEGAL0={imm:553553,immDesde:'2026-05-01',prox:'2027-01-01',sFT:null,sPT:null,jFT:42,ptMax:30,maxDia:10,hexDia:2,recargo:50,colacion:30,domingos:2,vacDias:15};
+const LG=()=>{S.legal=Object.assign({},LEGAL0,S.legal||{});return S.legal;};
+const vHora=(sueldo,horas)=>sueldo&&horas?sueldo/30*28/(4*horas):0;
+function vLegal(){const L=LG(),sFT=L.sFT!=null?L.sFT:L.imm,sPT=L.sPT!=null?L.sPT:Math.round(L.imm*L.ptMax/L.jFT),hFT=vHora(sFT,L.jFT),hPT=vHora(sPT,L.ptMax),rc=1+L.recargo/100;
+  const din=(k,v,ph)=>`<input type="text" inputmode="numeric" class="lgin money" data-legal="${k}" value="${v==null?'':Math.round(v).toLocaleString('es-CL')}" placeholder="${ph||''}" aria-label="${k}">`;
+  const num=(k,v,suf)=>`<span class="lgnum"><input type="text" inputmode="decimal" class="lgin" data-legal="${k}" value="${v==null?'':String(v).replace('.',',')}" aria-label="${k}">${suf?`<small>${suf}</small>`:''}</span>`;
+  const fec=(k,v)=>`<input type="date" class="lgin" data-legal="${k}" value="${v||''}">`;
+  const row=(t,ctl,hint)=>`<div class="lgr"><div><b>${t}</b>${hint?`<small>${hint}</small>`:''}</div><div class="lgc">${ctl}</div></div>`;
+  const calc=(t,v,hint)=>`<div class="lgr calc"><div><b>${t}</b>${hint?`<small>${hint}</small>`:''}</div><div class="lgc"><span class="lgv">${money(v)}</span></div></div>`;
+  let h='';
+  if(L.prox&&TODAY>=L.prox&&L.immDesde<L.prox)h+=`<div class="banner warn"><b>Revisa el sueldo mínimo.</b> Se anunció un ajuste desde el ${fdate(L.prox)} y aquí sigue el monto vigente desde el ${fdate(L.immDesde)}. Cuando se publique en el Diario Oficial, actualízalo abajo.</div>`;
+  h+=`<p class="nota" style="margin-top:0">Valores de referencia para calcular pagos. Se editan a mano; los valores hora se calculan solos. Son aproximados (sueldo ÷ 30 × 28 ÷ (4 × horas semanales)): confírmalos con tu contador antes de pagar.</p>`;
+  h+=`<div class="lista lgcard"><h3>Sueldo mínimo</h3>${row('Ingreso mínimo mensual',din('imm',L.imm),'Trabajadores de 18 a 65 años, jornada completa')}${row('Vigente desde',fec('immDesde',L.immDesde))}${row('Próximo ajuste anunciado',fec('prox',L.prox),'Ese día la app te recuerda revisarlo')}</div>`;
+  h+=`<div class="lista lgcard"><h3>Sueldos y valor hora</h3>
+    ${row('Sueldo base full time',din('sFT',L.sFT,Math.round(L.imm).toLocaleString('es-CL')),L.sFT==null?'Vacío: usa el sueldo mínimo':'')}
+    ${calc('Valor hora full time',hFT,L.jFT+' h semanales')}${calc('Hora extra full time',hFT*rc,'Con '+L.recargo+'% de recargo')}${calc('Valor día full time',sFT/30,'Sueldo ÷ 30')}
+    ${row('Sueldo base part time',din('sPT',L.sPT,Math.round(L.imm*L.ptMax/L.jFT).toLocaleString('es-CL')),L.sPT==null?'Vacío: sueldo mínimo proporcional a '+fh(L.ptMax)+' h':'')}
+    ${calc('Valor hora part time',hPT,fh(L.ptMax)+' h semanales')}${calc('Hora extra part time',hPT*rc,'Con '+L.recargo+'% de recargo')}</div>`;
+  h+=`<div class="lista lgcard"><h3>Límites de jornada</h3>
+    ${row('Jornada full time',num('jFT',L.jFT,'h por semana'),'Baja a 40 h en abril de 2028')}${row('Part time máximo',num('ptMax',L.ptMax,'h por semana'))}
+    ${row('Jornada ordinaria máxima',num('maxDia',L.maxDia,'h por día'))}${row('Horas extra máximas',num('hexDia',L.hexDia,'h por día'))}
+    ${row('Recargo hora extra',num('recargo',L.recargo,'%'))}${row('Colación mínima',num('colacion',L.colacion,'min'),'No cuenta como jornada')}
+    ${row('Domingos libres',num('domingos',L.domingos,'al mes'))}<div class="lgr"><div><b>Días por semana</b><small>La jornada se reparte en 5 o 6 días</small></div><div class="lgc"><span class="lgv">5 o 6</span></div></div></div>`;
+  h+=`<div class="lista lgcard"><h3>Reglas del local</h3>${row('Anticipo máximo full time',`<input type="text" inputmode="numeric" class="lgin money" data-meta="antFull" value="${Math.round(S.metas.antFull||0).toLocaleString('es-CL')}">`)}${row('Anticipo máximo part time',`<input type="text" inputmode="numeric" class="lgin money" data-meta="antPart" value="${Math.round(S.metas.antPart||0).toLocaleString('es-CL')}">`)}
+    <div class="lgr"><div><b>Descuento en consumo</b><small>EXPRESS FOOD; el delivery y NOVU no tienen descuento</small></div><div class="lgc"><span class="lgv">20%</span></div></div>
+    <div class="lgr"><div><b>Días en la liquidación</b></div><div class="lgc"><span class="lgv">30</span></div></div></div>`;
+  const yr=(ui.mes||TODAY).slice(0,4),FE=Object.keys(S.feriados).filter(d=>d.slice(0,4)===yr).sort();
+  h+=`<div class="lista lgcard"><h3>Vacaciones y feriados</h3>${row('Vacaciones al año',num('vacDias',L.vacDias,'días hábiles'),fh(Math.round(L.vacDias/12*100)/100)+' días por mes trabajado')}
+    <h4 style="margin:14px 0 6px">Feriados ${yr}</h4>${FE.length?`<div class="lgfer">${FE.map(d=>`<div><span>${fdate(d)}</span><b>${esc(S.feriados[d].n||'Feriado')}</b>${S.feriados[d].cerrado?'<small>Cerrado</small>':''}</div>`).join('')}</div>`:'<p class="nota">No hay feriados cargados para este año.</p>'}</div>`;
+  return h;}
 
 /* ---------- plantilla de 2 semanas: la semana A y la B se repiten. Se guarda por área, anclada al lunes de la semana A,
    así la alternancia sigue igual de un mes al otro aunque el mes empiece a mitad de semana. ---------- */
@@ -2532,7 +2583,7 @@ function api(method,body){const post=b=>fetch(CONF.url,{method:'POST',body:JSON.
     window.__scriptViejo=true;const sep=CONF.url.includes('?')?'&':'?';
     return fetch(CONF.url+sep+'key='+encodeURIComponent(CONF.key)+'&t='+Date.now()).then(x=>x.json());});}
 function applyState(st){S.personas=st.personas||[];S.turnos=st.turnos||[];S.meses=(st.meses&&st.meses.length?st.meses:S.meses).slice().sort();S.metas=Object.assign({},S.metas,st.metas||{});
-  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.inventario=st.inventario||{prods:[],conteos:[]};
+  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};
   S.notasMes=st.notasMes||(st.notas&&Object.keys(st.notas).length?{[S.meses[0]]:st.notas}:{});S.guardado=st.guardado||null;
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});
   S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
