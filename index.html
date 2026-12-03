@@ -678,6 +678,16 @@ select.enh{display:none!important}
 .lg-fer em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
 .lg-fer em.nx{background:color-mix(in srgb,var(--sel) 14%,transparent);color:var(--sel)}
 @media (max-width:520px){.lg-res{grid-template-columns:1fr 1fr}.lg-res>div:last-child{grid-column:1/-1}.lg-big{font-size:34px}}
+
+/* ====== Liquidación estimada ====== */
+.lq h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 4px}
+.lq-r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.lq-r small{display:block;color:var(--muted);font-size:11.5px}
+.lq-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lq-r.tot{border-bottom:0;font-weight:800}.lq-r.tot span{font-weight:800}
+.lq-liq{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sel) 10%,var(--surface));border:1.5px solid color-mix(in srgb,var(--sel) 35%,var(--line))}
+.lq-liq span{font-weight:800}.lq-liq b{font-size:26px;font-weight:800}
+.lg-afps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lg-afps span{font-size:12.5px;background:var(--soft);border-radius:99px;padding:4px 10px;color:var(--muted)}.lg-afps b{color:var(--ink)}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -1150,7 +1160,8 @@ function vPersona(){let p=person(ui.persona);if(!p||!ACT[p.n]){p=S.personas.find
       ${N.length?`<ul class="rnov">${N.map(x=>`<li class="rn-${x.k}"><i></i><div><b>${x.tit}: ${x.val}</b><small>${x.exp}</small></div></li>`).join('')}</ul>`:'<p class="rnone">✓ Sin novedades este mes</p>'}
       ${dq.desc>0?`<p class="rdesc">Total a descontar: <b>${hmin(dq.desc)}</b></p>`:''}
       ${plata.length?`<p class="rplata">${plata.join(' · ')}</p>`:''}
-      ${c!=='Apoyo'?`<p class="rvac">Vacaciones disponibles: ${sv}${sv!=='Sin dato'?' días':''}</p>`:''}</div>`;}
+      ${c!=='Apoyo'?`<p class="rvac">Vacaciones disponibles: ${sv}${sv!=='Sin dato'?' días':''}</p>`:''}
+      ${c!=='Apoyo'?`<button class="btn" data-act="liq" style="margin-top:10px">Liquidación estimada</button>`:''}</div>`;}
   h+=`<details class="phor" id="phor"${ui.phor?' open':''}><summary class="sth">Horario de ${MESES[+ui.mes.slice(5,7)-1]}</summary>`;
   if(narrow()){weeksOf(ui.mes).forEach(w=>{const st=stats(p,w);h+=`<div class="card wk"><div class="wkh"><b>Semana ${w.n}</b><span class="muted">${w.lbl}</span><span class="wkm st-${p.c==='Apoyo'?'neutral':st.cls}">${fh(st.h)} h${st.meta?' · '+esc(st.meta):''}</span></div>${w.days.filter(x=>x.inMonth).map(x=>{const c=cellBtn(p,x);return c?`<div class="drow"><span class="dl">${DIAS[x.dow]} ${x.day}</span>${c}</div>`:'';}).join('')}</div>`;});return h+'</details>';}
   h+='<div class="scroll"><table class="grid"><thead><tr><th class="who">Semana</th>';DIAS.forEach(d=>{h+=`<th scope="col">${d}</th>`;});h+='</tr></thead><tbody>';
@@ -1669,11 +1680,32 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
     AREAS.forEach(a=>{const L=inArea(a);if(!L.length)return;h+=`<h3 class="sth">${a}</h3>`+L.map(p=>`<button class="it" data-ed="xlsgo" data-v="persona" data-p="${esc(p.n)}"><span><b>${esc(tc(p.n))}</b><small>${esc(cargoOf(p))}${p.full?' · '+esc(p.full):''}</small></span></button>`).join('');});
     h+=`<footer><button class="btn" data-ed="mexp">Volver</button><button class="btn" data-ed="close">Cancelar</button></footer>`;}
-  else if(m==='lgedit'){const T={imm:'Sueldo mínimo',lim:'Límites de jornada',local:'Reglas del local'}[F.sec],mo=k=>inp(k,'text',F[k],' inputmode="numeric"'),nu=k=>inp(k,'text',F[k],' inputmode="decimal"');
+  else if(m==='liq'){const p=person(F.p),nm=tc(F.p),mes=ymName(ui.mes);
+    if(F.edit){const mo=k=>inp(k,'text',F[k],' inputmode="numeric" placeholder="0"'),pt=cMes(p,ui.mes)==='Part';
+      h+=`<h2>Datos de sueldo · ${esc(nm)}</h2><p class="f">Se guardan en su ficha y se usan cada mes para la liquidación estimada.</p>`;
+      h+=`<div class="two">${fld('Sueldo base mensual ($)',mo('sueldo'),pt?'El de su contrato part time':'El de su contrato')}${pt?fld('Horas semanales de contrato',inp('horas','text',F.horas,' inputmode="decimal" placeholder="'+LG().ptMax+'"')):''}</div>`;
+      h+=fld('Contrato',sel('contrato',[['indef','Indefinido'],['plazo','Plazo fijo']],F.contrato));
+      h+=fld('AFP',sel('afp',[['','Elegir AFP']].concat(Object.keys(AFPS).map(k=>[k,k])),F.afp));
+      h+=`<div class="two">${fld('Salud',sel('salud',[['fonasa','Fonasa'],['isapre','Isapre']],F.salud))}${F.salud==='isapre'?fld('Plan de Isapre (UF)',inp('plan','text',F.plan,' inputmode="decimal"')):''}</div>`;
+      h+=`<div class="two">${fld('Bonos imponibles ($)',mo('bonoImp'),'Opcional')}${fld('Colación ($)',mo('colacion'),'No imponible, opcional')}</div>${fld('Movilización ($)',mo('movil'),'No imponible, opcional')}`;
+      if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
+      h+=`<footer><button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="liqsave">Guardar y calcular</button></footer>`;}
+    else{const X=liqCalc(F.p,ui.mes);
+      h+=`<h2>Liquidación estimada</h2><p class="f">${esc(p&&p.full||nm)} · ${mes}</p>`;
+      if(!X)h+='<p class="empty">No hay datos del mes para calcular.</p>';
+      else{const li=(L)=>L.map(([k,v,s])=>`<div class="lq-r"><span>${esc(k)}${s?`<small>${esc(s)}</small>`:''}</span><b>${money(v)}</b></div>`).join('');
+        h+=`<div class="lq"><h3>Haberes imponibles</h3>${li(X.H)}<div class="lq-r tot"><span>Total imponible</span><b>${money(X.imp)}</b></div>`;
+        if(X.NI.length)h+=`<h3>No imponibles</h3>${li(X.NI)}`;
+        h+=`<h3>Descuentos</h3>${li(X.D)}<div class="lq-r tot"><span>Total descuentos</span><b>−${money(X.tD)}</b></div>
+          <div class="lq-liq"><span>Líquido a pagar</span><b>${money(X.liq)}</b></div></div>
+          <p class="hint">Estimación con los valores de Laboral (UF, UTM, comisiones). Valor hora ${money(X.vh)}, hora extra ${money(X.vx)}. No reemplaza la liquidación del contador.</p>`;}
+      h+=`<footer><button class="btn" data-ed="liqedit">Editar datos de sueldo</button><button class="btn pri" data-ed="close">Cerrar</button></footer>`;}}
+  else if(m==='lgedit'){const T={imm:'Sueldo mínimo',lim:'Límites de jornada',local:'Reglas del local',liq:'Valores para la liquidación'}[F.sec],mo=k=>inp(k,'text',F[k],' inputmode="numeric"'),nu=k=>inp(k,'text',F[k],' inputmode="decimal"');
     h+=`<h2>${T}</h2><p class="f">Cambia lo que necesites y guarda. Los cálculos se actualizan solos.</p>`;
     if(F.sec==='imm')h+=fld('Ingreso mínimo mensual ($)',mo('imm'),'Trabajadores de 18 a 65 años, jornada completa')+`<div class="two">${fld('Vigente desde',inp('immDesde','date',F.immDesde))}${fld('Próximo ajuste anunciado',inp('prox','date',F.prox),'Ese día la app te recuerda revisarlo')}</div>`;
     if(F.sec==='lim')h+=`<div class="two">${fld('Jornada full time (h/semana)',nu('jFT'))}${fld('Part time máximo (h/semana)',nu('ptMax'))}</div><div class="two">${fld('Jornada ordinaria máx. (h/día)',nu('maxDia'))}${fld('Horas extra máx. (h/día)',nu('hexDia'))}</div><div class="two">${fld('Recargo hora extra (%)',nu('recargo'))}${fld('Colación mínima (min)',nu('colacion'))}</div><div class="two">${fld('Domingos libres al mes',nu('domingos'))}${fld('Vacaciones (días hábiles/año)',nu('vacDias'))}</div>`;
     if(F.sec==='local')h+=`<div class="two">${fld('Anticipo máximo full time ($)',mo('antFull'))}${fld('Anticipo máximo part time ($)',mo('antPart'))}</div>`;
+    if(F.sec==='liq'){h+=`<div class="two">${fld('UF del mes ($)',nu('uf'))}${fld('UTM del mes ($)',mo('utm'))}</div>${fld('Gratificación',sel('grat',[['mensual','Mensual: 25% con tope'],['anual','Anual (no va en la liquidación mensual)']],F.grat))}<div class="two">${fld('Tope imponible AFP y salud (UF)',nu('topeAfp'))}${fld('Tope seguro de cesantía (UF)',nu('topeAfc'))}</div><h3>Comisión de cada AFP (%)</h3><div class="two">${Object.keys(AFPS).map(k=>fld(k,nu('afp_'+k))).join('')}</div>`;}
     if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
     h+=`<footer><button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="lgsave">Guardar</button></footer>`;}
   else if(m==='invprod'){h+=`<h2>${F.id?'Editar producto':'Agregar producto'}</h2><p class="f">Inventario de EXPRESS FOOD y NOVU.</p>`;
@@ -1769,9 +1801,17 @@ function openNov(p,tipo,d,existing){if(existing){F=JSON.parse(JSON.stringify(exi
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   const b=e.target.closest('[data-ed]');if(!b||b.disabled)return;const a=b.dataset.ed;
   if(a==='close'){dlg.close();return;}
+  if(a==='liqedit'){F.edit=true;draw();return;}
+  if(a==='liqsave'){const mo=k=>+String(F[k]||'').replace(/[^\d]/g,'')||0,s=mo('sueldo');if(!(s>0)){F.err='Escribe el sueldo base.';draw();return;}if(!F.afp){F.err='Elige la AFP.';draw();return;}
+    const pl=+String(F.plan||'').replace(',','.');if(F.salud==='isapre'&&!(pl>0)){F.err='Escribe el valor del plan de Isapre en UF.';draw();return;}
+    const hr=+String(F.horas||'').replace(',','.');const p=person(F.p);pushUndo();p.rem={sueldo:s,horas:hr>0?hr:null,contrato:F.contrato,afp:F.afp,salud:F.salud,plan:F.salud==='isapre'?pl:null,bonoImp:mo('bonoImp'),colacion:mo('colacion'),movil:mo('movil')};
+    changed();F.edit=false;draw();toast('Datos de sueldo guardados.',true);return;}
   if(a==='lgsave'){const L=LG(),mo=k=>+String(F[k]||'').replace(/[^\d]/g,''),nu=k=>+String(F[k]||'').replace(',','.'),bad=[];const o={};
     if(F.sec==='imm'){o.imm=mo('imm');if(!(o.imm>0))bad.push('el sueldo mínimo');if(!F.immDesde)bad.push('la fecha de vigencia');o.immDesde=F.immDesde;o.prox=F.prox||null;}
     if(F.sec==='lim')['jFT','ptMax','maxDia','hexDia','recargo','colacion','domingos','vacDias'].forEach(k=>{const v=nu(k);if(!isFinite(v)||v<0||String(F[k]).trim()==='')bad.push(k);else o[k]=v;});
+    if(F.sec==='liq'){const Q=LQ(),o2={uf:nu('uf'),utm:mo('utm'),topeAfp:nu('topeAfp'),topeAfc:nu('topeAfc')};if(Object.values(o2).some(v=>!(v>0))){F.err='Revisa UF, UTM y topes: deben ser números mayores que cero.';draw();return;}
+      const af={};for(const k of Object.keys(AFPS)){const v=nu('afp_'+k);if(!isFinite(v)||v<0||String(F['afp_'+k]).trim()===''){F.err='Revisa la comisión de '+k+'.';draw();return;}af[k]=v;}
+      pushUndo();Object.assign(Q,o2,{grat:F.grat,afps:af});dlg.close();changed();toast('Valores para la liquidación guardados.',true);return;}
     if(F.sec==='local'){const af=mo('antFull'),ap=mo('antPart');if(!(af>0)||!(ap>0)){F.err='Escribe los dos montos de anticipo.';draw();return;}pushUndo();S.metas.antFull=af;S.metas.antPart=ap;dlg.close();changed();toast('Reglas del local guardadas.',true);return;}
     if(bad.length){F.err='Revisa los valores: hay campos vacíos o que no son números.';draw();return;}
     pushUndo();Object.assign(L,o);dlg.close();changed();toast('Datos guardados.',true);return;}
@@ -1931,7 +1971,7 @@ dlg.addEventListener('change',e=>{const t=e.target;if(edSoloLect()){draw();retur
   if(t.dataset.k&&(ed.mode==='ant'||ed.mode==='cons')){const k=t.dataset.k;F[k]=t.value;F.err='';
     if(ed.mode==='ant'&&k==='p'){const p=person(F.p);F.rut=p&&p.rut||'';F.cargo=p&&p.cargo||'';draw();}else if(ed.mode==='cons'&&k==='local'){draw();}
     if(ed.mode==='ant')antLive();else consLive();return;}
-  if(t.dataset.k){F[t.dataset.k]=t.value;F.err='';if(['d1','d2','dest','c','nc','hasta','o','wq','wp','wa'].includes(t.dataset.k)){if(t.dataset.k==='d1'&&(!F.d2||F.d2<F.d1))F.d2=F.d1;draw();}}});
+  if(t.dataset.k){F[t.dataset.k]=t.value;F.err='';if(['d1','d2','dest','c','nc','hasta','o','wq','wp','wa','salud'].includes(t.dataset.k)){if(t.dataset.k==='d1'&&(!F.d2||F.d2<F.d1))F.d2=F.d1;draw();}}});
 function antLive(){const p=person(F.p),mx=antMax(p,F.fecha),c=p&&(F.fecha?cOn(p,F.fecha):p.c),m=+F.monto||0,ov=mx&&m>mx;const el=dlg.querySelector('#antHint');
   if(el)el.innerHTML=!p?'':mx==null?(c==='Apoyo'?'Apoyo: sin máximo.':'Define si es full o part time para ver su máximo.'):ov?`<span class="warnb">Pasa el máximo de ${money(mx)} (${CLBL[c].toLowerCase()}): queda como autorizado por supervisor.</span>`:`Máximo ${money(mx)} (${CLBL[c].toLowerCase()}).`;
   const o=dlg.querySelector('[data-k=obs]');if(ov&&!F.obs){F.obs=AUT;if(o)o.value=AUT;}else if(!ov&&F.obs===AUT){F.obs='';if(o)o.value='';}
@@ -1946,7 +1986,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='ed')openD('turno',{p:b.dataset.p,d:b.dataset.d,snap:false});
   else if(a==='vista'){ui.vista=b.dataset.v;render();}
   else if(a==='lgedit'){const L=LG(),sec=b.dataset.v,fm=v=>v==null?'':Math.round(v).toLocaleString('es-CL'),fn=v=>v==null?'':String(v).replace('.',',');
-    F={sec,imm:fm(L.imm),immDesde:L.immDesde,prox:L.prox||'',jFT:fn(L.jFT),ptMax:fn(L.ptMax),maxDia:fn(L.maxDia),hexDia:fn(L.hexDia),recargo:fn(L.recargo),colacion:fn(L.colacion),domingos:fn(L.domingos),vacDias:fn(L.vacDias),antFull:fm(S.metas.antFull),antPart:fm(S.metas.antPart),err:''};openD('lgedit');}
+    F={sec,imm:fm(L.imm),immDesde:L.immDesde,prox:L.prox||'',jFT:fn(L.jFT),ptMax:fn(L.ptMax),maxDia:fn(L.maxDia),hexDia:fn(L.hexDia),recargo:fn(L.recargo),colacion:fn(L.colacion),domingos:fn(L.domingos),vacDias:fn(L.vacDias),antFull:fm(S.metas.antFull),antPart:fm(S.metas.antPart),err:''};if(sec==='liq'){const Q=LQ();Object.assign(F,{uf:fn(Q.uf),utm:fm(Q.utm),grat:Q.grat,topeAfp:fn(Q.topeAfp),topeAfc:fn(Q.topeAfc)});Object.keys(AFPS).forEach(k=>F['afp_'+k]=fn(Q.afps[k]));}openD('lgedit');}
+  else if(a==='liq'){const p=person(ui.persona);if(!p)return;const R0=p.rem||{};
+    F={p:p.n,edit:!R0.sueldo,sueldo:R0.sueldo?Math.round(R0.sueldo).toLocaleString('es-CL'):'',horas:R0.horas||'',contrato:R0.contrato||'indef',afp:R0.afp||'',salud:R0.salud||'fonasa',plan:R0.plan==null?'':String(R0.plan).replace('.',','),bonoImp:R0.bonoImp?Math.round(R0.bonoImp).toLocaleString('es-CL'):'',colacion:R0.colacion?Math.round(R0.colacion).toLocaleString('es-CL'):'',movil:R0.movil?Math.round(R0.movil).toLocaleString('es-CL'):'',err:''};openD('liq');}
   else if(a==='lgcalch'){(ui.calc=ui.calc||{s:null}).h=+b.dataset.v;render();}
   else if(a==='lgferall'){ui.lgFerAll=!ui.lgFerAll;render();}
   else if(a==='invtab'){ui.invTab=b.dataset.v;render();}
@@ -2179,6 +2221,38 @@ function invPlantilla(){const B=new XW.Book(),s=B.sheet('Productos'),H=['Product
 const LEGAL0={imm:553553,immDesde:'2026-05-01',prox:'2027-01-01',sFT:null,sPT:null,jFT:42,ptMax:30,maxDia:10,hexDia:2,recargo:50,colacion:30,domingos:2,vacDias:15};
 const LG=()=>{S.legal=Object.assign({},LEGAL0,S.legal||{});return S.legal;};
 const vHora=(sueldo,horas)=>sueldo&&horas?sueldo/30*28/(4*horas):0;
+/* ---------- liquidación estimada: haberes, descuentos legales y líquido. Es una estimación para revisar, no la liquidación oficial. ---------- */
+const AFPS={Capital:1.44,Cuprum:1.44,Habitat:1.27,Modelo:0.58,PlanVital:1.16,Provida:1.45,Uno:0.46};
+const LIQ0={uf:41400,utm:72802,topeAfp:89.9,topeAfc:135.1,grat:'mensual',afps:AFPS};
+const LQ=()=>{const L=LG();L.liq=Object.assign({},LIQ0,L.liq||{});L.liq.afps=Object.assign({},AFPS,L.liq.afps||{});return L.liq;};
+/* impuesto único mensual (tramos en UTM: desde, factor, rebaja) */
+const IUT=[[0,0,0],[13.5,.04,.54],[30,.08,1.74],[50,.135,4.49],[70,.23,11.14],[90,.304,17.8],[120,.35,23.32],[310,.4,38.82]];
+function impUnico(base,utm){const u=base/utm;let t=IUT[0];IUT.forEach(r=>{if(u>r[0])t=r;});return Math.max(0,Math.round((u*t[1]-t[2])*utm));}
+function liqCalc(pn,ym){const p=person(pn),R=p&&p.rem;if(!p||!R||!R.sueldo)return null;const L=LG(),Q=LQ();
+  const f=cierreFilas(ym).find(x=>x.n===pn);if(!f)return null;const q=Object.assign({},f.q,descF(f,ym));
+  const ft=f.c==='Full'||(f.c!=='Part'&&f.c!=='Apoyo'),hs=ft?L.jFT:(R.horas||L.ptMax),vh=vHora(R.sueldo,hs),vx=vh*(1+L.recargo/100);
+  const H=[],D=[],r=Math.round;
+  let base;
+  if(ft){const dias=Math.max(0,(q.pagar||0)-(q.fallaD||0));base=r(R.sueldo*dias/30);H.push(['Sueldo base',base,`${dias} de 30 días`]);
+    if(q.fallaH)D.push(['Falla parcial',r(q.fallaH*vh),fh(r2l(q.fallaH))+' h']);}
+  else{const hp=(q.hpag!=null?q.hpag/60:(q.trabH||0));const hm=hs*30/7;base=r(Math.min(R.sueldo,vh*hp));H.push(['Sueldo base',base,`${fh(r2l(hp))} h trabajadas`]);}
+  const hx=(q.extra||0)+(q.ap||0)+(q.cubre||0),mx=r(hx*vx);if(hx)H.push(['Horas extra',mx,`${fh(r2l(hx))} h × ${money(vx)}${q.ap||q.cubre?' (incluye aperturas y reemplazos)':''}`]);
+  const mf=r((q.fer||0)*vh);if(mf)H.push(['Recargo feriados',mf,`${fh(r2l(q.fer))} h al doble`]);
+  const bonos=(R.bonoImp||0);if(bonos)H.push(['Bonos imponibles',bonos,'']);
+  let grat=0;if(Q.grat==='mensual'){grat=r(Math.min((base+mx+mf+bonos)*0.25,L.imm*4.75/12));H.push(['Gratificación legal',grat,'25%, con tope de 4,75 sueldos mínimos al año']);}
+  const imp=base+mx+mf+bonos+grat;
+  const NI=[];if(R.colacion)NI.push(['Colación',R.colacion,'no imponible']);if(R.movil)NI.push(['Movilización',R.movil,'no imponible']);
+  const topA=Q.topeAfp*Q.uf,topC=Q.topeAfc*Q.uf,bA=Math.min(imp,topA),bC=Math.min(imp,topC);
+  const com=Q.afps[R.afp]!=null?Q.afps[R.afp]:0,afp=r(bA*(10+com)/100);D.unshift(['AFP '+(R.afp||'(sin elegir)'),afp,`10% + ${String(com).replace('.',',')}% de comisión`]);
+  const s7=r(bA*0.07),sal=R.salud==='isapre'&&R.plan?Math.max(s7,r(R.plan*Q.uf)):s7;D.splice(1,0,[R.salud==='isapre'?'Isapre':'Fonasa',sal,R.salud==='isapre'&&R.plan?`plan ${String(R.plan).replace('.',',')} UF (mínimo 7%)`:'7%']);
+  const afc=R.contrato==='plazo'?0:r(bC*0.006);D.splice(2,0,['Seguro de cesantía',afc,R.contrato==='plazo'?'plazo fijo: lo paga solo el empleador':'0,6%']);
+  const trib=Math.max(0,imp-afp-Math.min(sal,r(bA*0.07))-afc),iu=impUnico(trib,Q.utm);D.splice(3,0,['Impuesto único',iu,iu?'':'exento']);
+  const ant=S.anticipos.filter(a=>a.p===pn&&a.ym===ym).reduce((s,a)=>s+a.monto,0),cons=S.consumos.filter(c=>c.p===pn&&ymOf(c.d)===ym).reduce((s,c)=>s+consCalc(c).tot,0);
+  if(ant)D.push(['Anticipo',ant,'']);if(cons)D.push(['Consumo',cons,'']);
+  const tH=imp+NI.reduce((s,x)=>s+x[1],0),tD=D.reduce((s,x)=>s+x[1],0);
+  return {H,NI,D,imp,tH,tD,liq:tH-tD,vh,vx,ft,q};}
+const r2l=x=>Math.round(x*100)/100;
+
 const fAnio=d=>d?(+d.slice(8))+' de '+MESES[+d.slice(5,7)-1]+' de '+d.slice(0,4):'';
 function vLegal(){const L=LG(),C=ui.calc=ui.calc||{s:null,h:L.jFT},rc=1+L.recargo/100;
   const yr=(ui.mes||TODAY).slice(0,4),FE=Object.keys(S.feriados).filter(d=>d.slice(0,4)===yr).sort(),prox=FE.filter(d=>d>=TODAY);
@@ -2207,6 +2281,12 @@ function vLegal(){const L=LG(),C=ui.calc=ui.calc||{s:null,h:L.jFT},rc=1+L.recarg
     <div class="lg-tile"><b>${money(S.metas.antPart)}</b><span>anticipo máximo</span><small>part time, uno al mes</small></div>
     <div class="lg-tile"><b>20%</b><span>descuento en consumo</span><small>EXPRESS FOOD; sin delivery</small></div>
     <div class="lg-tile"><b>30</b><span>días en la liquidación</span><small>aunque el mes tenga 31</small></div></div></section>`;
+  /* 4b. para la liquidación */
+  {const Q=LQ();h+=`<section class="lg-card"><div class="lg-head"><h3>Para la liquidación</h3><button class="btn sm" data-act="lgedit" data-v="liq">Editar</button></div><p class="lg-hint">Valores que cambian cada mes. Actualízalos antes de calcular una liquidación.</p><div class="lg-tiles">
+    <div class="lg-tile"><b>${money(Q.uf)}</b><span>UF</span><small>del mes</small></div><div class="lg-tile"><b>${money(Q.utm)}</b><span>UTM</span><small>del mes</small></div>
+    <div class="lg-tile"><b>${Q.grat==='mensual'?'Mensual':'Anual'}</b><span>gratificación</span><small>${Q.grat==='mensual'?'25%, tope '+money(L.imm*4.75/12):'no va en la liquidación'}</small></div>
+    <div class="lg-tile"><b>${String(Q.topeAfp).replace('.',',')} UF</b><span>tope imponible</span><small>AFP y salud</small></div></div>
+    <div class="lg-afps">${Object.keys(AFPS).map(k=>`<span>${k} <b>${String(Q.afps[k]).replace('.',',')}%</b></span>`).join('')}</div></section>`;}
   /* 5. feriados */
   const fe=d=>`<li class="${d<TODAY?'past':''}${d===prox[0]?' next':''}"><span>${fdate(d)}</span><b>${esc(S.feriados[d].n||'Feriado')}</b>${S.feriados[d].cerrado?'<em>Cerrado</em>':''}${d===prox[0]?'<em class="nx">Próximo</em>':''}</li>`;
   h+=`<section class="lg-card"><h3>Feriados ${yr}</h3>${FE.length?`<ul class="lg-fer">${(ui.lgFerAll?FE:prox.slice(0,4)).map(fe).join('')||'<li class="past"><span>No quedan feriados este año</span></li>'}</ul>
