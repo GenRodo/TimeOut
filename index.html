@@ -688,6 +688,14 @@ select.enh{display:none!important}
 .lq-liq{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sel) 10%,var(--surface));border:1.5px solid color-mix(in srgb,var(--sel) 35%,var(--line))}
 .lq-liq span{font-weight:800}.lq-liq b{font-size:26px;font-weight:800}
 .lg-afps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lg-afps span{font-size:12.5px;background:var(--soft);border-radius:99px;padding:4px 10px;color:var(--muted)}.lg-afps b{color:var(--ink)}
+
+/* ====== Observaciones ====== */
+.cell .obs{display:flex;align-items:flex-start;gap:4px;margin-top:4px;padding:3px 6px;border-radius:7px;background:color-mix(in srgb,var(--sel) 10%,transparent);color:var(--ink);font-size:11px;line-height:1.3;text-align:left;width:100%}
+.cell .obs svg{width:12px;height:12px;flex:none;margin-top:1px;color:var(--sel)}
+.cell .obs i{font-style:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.obsfl textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:4px}
+.obscard{max-width:720px;margin-bottom:14px}.obscard h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px}.obscard h3 svg{width:16px;height:16px;color:var(--sel)}
+.obsrow{display:flex;gap:10px;width:100%;text-align:left;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-size:14px;cursor:pointer}.obsrow b{min-width:90px}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -714,7 +722,7 @@ function normReps(){S.nov.forEach(n=>{n.reps=n.reps||{};Object.keys(n.reps).forE
 normReps();
 const FER_BASE={"2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo", "2026-05-01": "Día del Trabajo", "2026-05-21": "Glorias Navales", "2026-06-21": "Día de los Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo", "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen", "2026-09-18": "Independencia Nacional", "2026-09-19": "Glorias del Ejército", "2026-10-12": "Encuentro de Dos Mundos", "2026-10-31": "Iglesias Evangélicas y Protestantes", "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción", "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-03-26": "Viernes Santo", "2027-03-27": "Sábado Santo", "2027-05-01": "Día del Trabajo", "2027-05-21": "Glorias Navales", "2027-06-21": "Día de los Pueblos Indígenas", "2027-06-28": "San Pedro y San Pablo", "2027-07-16": "Virgen del Carmen", "2027-08-15": "Asunción de la Virgen", "2027-09-18": "Independencia Nacional", "2027-09-19": "Glorias del Ejército", "2027-10-11": "Encuentro de Dos Mundos", "2027-10-31": "Iglesias Evangélicas y Protestantes", "2027-11-01": "Todos los Santos", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Navidad"};
 if(!S.feriados){S.feriados={};Object.keys(FER_BASE).forEach(d=>{S.feriados[d]={n:FER_BASE[d],cerrado:false};});}
-S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};S.legal=S.legal||null;S.inventario=S.inventario||{prods:[],conteos:[]};
+S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};S.obs=S.obs||{};S.legal=S.legal||null;S.inventario=S.inventario||{prods:[],conteos:[]};
 if(!S.notasMes){S.notasMes={};if(S.notas&&Object.keys(S.notas).length)S.notasMes[S.meses[0]]=S.notas;}
 if(S.metas.antFull==null)S.metas.antFull=200000;if(S.metas.antPart==null)S.metas.antPart=150000;
 const AUT='Autorizado por supervisor';
@@ -915,12 +923,13 @@ function chipAbs(t,n){const rs=((n.reps||{})[t.id]||[]).filter(r=>r.p);
 function chipOff(t){return `<span class="chip abs"><b>${t.s}–${t.e}</b><i>No se trabajó</i></span>`;}
 function chipExt(x){return `<span class="chip ext"><b>${x.s}–${x.e}</b><i>${fh(dur(x.s,x.e))} h extra${x.m?': '+esc(x.m):''}</i></span>`;}
 function chipRep(o){return `<span class="chip rep"><b>${o.s}–${o.e}</b><i>Cubre a ${esc(tc(o.de))}, ${PAGO[o.pago]}</i></span>`;}
-function cellBtn(p,d){if(!active(p,d.iso)&&!sh(p.n,d.iso).length&&!REPIX[p.n+'|'+d.iso]&&!EXIX[p.n+'|'+d.iso])return null;
+function cellBtn(p,d){const ob=S.obs[p.n+'|'+d.iso];if(!active(p,d.iso)&&!sh(p.n,d.iso).length&&!REPIX[p.n+'|'+d.iso]&&!EXIX[p.n+'|'+d.iso]&&!ob)return null;
   const own=sh(p.n,d.iso),n=NOVIX[p.n+'|'+d.iso],reps=REPIX[p.n+'|'+d.iso]||[];
   const cz=cerrado(d.iso);let c='';if(cz&&(own.length||reps.length))c+='<span class="tag t-fer">Feriado, no se trabajó</span>';if(n)c+=`<span class="tag t-${n.tipo}">${TIPOS[n.tipo]}</span>`;
   own.forEach(t=>{c+=cz?chipOff(t):absT(n,t)?chipAbs(t,n):chip(t);});reps.forEach(o=>{if(!cz)c+=chipRep(o);});(EXIX[p.n+'|'+d.iso]||[]).forEach(x=>{c+=chipExt(x);});
   if(!c)c='<span class="libre">Libre</span>';
-  const lbl=tc(p.n)+', '+flong(d.iso)+': '+(n?TIPOS[n.tipo]+'. ':'')+(own.length?own.map(t=>t.s+' a '+t.e).join(' y '):(reps.length?'':'libre'))+(reps.length?' Cubre a '+reps.map(o=>tc(o.de)).join(' y '):'');
+  if(ob)c+=`<span class="obs" title="${esc(ob)}">${ico('obs')}<i>${esc(ob)}</i></span>`;
+  const lbl=(ob?'Observación: '+ob+'. ':'')+tc(p.n)+', '+flong(d.iso)+': '+(n?TIPOS[n.tipo]+'. ':'')+(own.length?own.map(t=>t.s+' a '+t.e).join(' y '):(reps.length?'':'libre'))+(reps.length?' Cubre a '+reps.map(o=>tc(o.de)).join(' y '):'');
   return `<button class="cell" data-act="ed" data-p="${esc(p.n)}" data-d="${d.iso}" aria-label="${esc(lbl)}">${c}</button>`;}
 function td(p,d){if(!d.inMonth)return '<td class="out"></td>';const b=cellBtn(p,d);return b?`<td>${b}</td>`:'<td class="out" title="Fuera de su periodo de trabajo"></td>';}
 function meter(st,p){if(p&&p.c==='Apoyo')return `<div class="meter"><div class="row"><span class="h">${fh(st.h)} h</span><span class="m">${st.nd} días</span></div><span class="msg">Apoyo, sin horario fijo</span></div>`;
@@ -1095,7 +1104,7 @@ function respDif(st){const L=[],n=(x,a,b)=>x+' '+(x===1?a:b);
   if(JSON.stringify(S.limpieza||null)!==JSON.stringify(st.limpieza||null))L.push(st.limpieza?'Listas de limpieza: cambian.':'Listas de limpieza: se quitan.');
   return L;}
 function applyBackup(st){
-  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
+  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.obs=st.obs||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
   if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];changed();dlg.close();toast('Respaldo cargado. Revisa y presiona Guardar para dejarlo.',true);}
 const hs=x=>x.slice(3)==='00'?x.slice(0,2):x;
@@ -1171,7 +1180,7 @@ function vPersona(){let p=person(ui.persona);if(!p||!ACT[p.n]){p=S.personas.find
   return h+'</tbody></table></div></details>';}
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='phor')ui.phor=e.target.open;},true);
 
-const IC={legal:'<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>',inv:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+const IC={obs:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',legal:'<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>',inv:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
@@ -1449,6 +1458,8 @@ function vHoy(){const d=ui.dia||TODAY,ym=ymOf(d);
     const sp=own.map(span).concat(reps.map(span),ex.map(span));const st=sp.length?Math.min(...sp.map(x=>x[0])):9999;
     (A[p.a]=A[p.a]||[]).push({p,st});});
   let h=`<div class="dayhead"><div><h2>${cap(flong(d))}</h2>${d===TODAY?'<span class="pill blue">Hoy</span>':''}${fe?`<span class="pill ${cz?'':'red'}">${esc(fe.n)}${cz?', no se trabaja':''}</span>`:''}</div>${nav}</div>`;
+  const OB=Object.keys(S.obs).filter(k=>k.endsWith('|'+d)).map(k=>[k.split('|')[0],S.obs[k]]);
+  if(OB.length)h+=`<div class="card obscard"><h3>${ico('obs')} Observaciones</h3>${OB.map(([n,o])=>`<button class="obsrow" data-act="ed" data-p="${esc(n)}" data-d="${d}"><b>${esc(tc(n))}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
   h+=`<div class="kpis">${[['Trabajando',nTrab],['Horas del día',fh(hTot)],['Ausencias',nAus],['Horas extra',fh(hExt)]].map(([k,v])=>`<div class="card kpi"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
   h+=resHoy(d);
   h+='<div class="agrid">';
@@ -1478,9 +1489,9 @@ function vSemanaMovil(w,areas){
   return h;}
 
 /* ---------- estado y deshacer ---------- */
-const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla,inv:S.inventario,lg:S.legal});
+const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla,inv:S.inventario,lg:S.legal,ob:S.obs});
 function pushUndo(){undo.push(snapshot());if(undo.length>30)undo.shift();}
-function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if('lg' in o)S.legal=o.lg||null;if('inv' in o)S.inventario=o.inv||{prods:[],conteos:[]};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
+function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if('ob' in o)S.obs=o.ob||{};if('lg' in o)S.legal=o.lg||null;if('inv' in o)S.inventario=o.inv||{prods:[],conteos:[]};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
 function changed(sinRender){dirty=true;try{localStorage.setItem(DKEY,JSON.stringify({base:S.guardado,data:JSON.parse(snapshot())}));}catch(e){}
   /* sinRender: al escribir en un campo no se redibuja, para no perder el foco ni el clic siguiente */
   if(!sinRender){render();return;}const e=document.querySelector('.topbar .estado');if(e){e.className='estado dirty';e.textContent='Cambios sin guardar';}const u=document.querySelector('.topbar [data-act="undo"]');if(u)u.disabled=false;}
@@ -1532,6 +1543,7 @@ const contrOpts=()=>[['Full','Full time'],['Part','Part time'],['Apoyo','Apoyo (
 function draw(){let h='<div class="ed">';const m=ed.mode;
   if(m==='turno'){const p=person(ed.p);const l=edList(),n=NOVIX[ed.p+'|'+ed.d],reps=REPIX[ed.p+'|'+ed.d]||[],work=l.filter(t=>t.t!=='apoyo');
     h+=`<h2>${esc(tc(p.n))}</h2><p class="f">${flong(ed.d)}, ${p.a}</p>`;
+    h+=`<label class="fl obsfl">Observación del día<textarea data-obs rows="2" maxlength="300" placeholder="Ej: vino de apoyo como garzón, no como bartender">${esc(S.obs[ed.p+'|'+ed.d]||'')}</textarea></label>`;
     const fe=S.feriados[ed.d];if(fe)h+=`<div class="absbox"><b>Feriado: ${esc(fe.n)}</b><span class="hint" style="margin:0">${fe.cerrado?'No se trabajó: los turnos de este día no cuentan.':'Se trabajó: las horas de este día salen en el detalle de feriados del cierre.'}</span></div>`;
     if(n)h+=`<div class="absbox"><b>${TIPOS[n.tipo]}${n.d1!==n.d2?' del '+fdate(n.d1)+' al '+fdate(n.d2):''}</b>${n.tipo==='atr'?`<span class="hint">${n.min||0} minutos de atraso</span>`:''}${(n.tipo==='atr'?[]:work).map(t=>{if((n.excl||[]).includes(t.id))return `<span class="hint">${t.s}–${t.e}${t.t==='ap'?' (apertura)':''}: trabajó normal</span>`;const rs=((n.reps||{})[t.id]||[]).filter(r=>r.p);return `<span class="hint">${t.s}–${t.e}: ${rs.length?'reemplazo de '+esc(rs.map(r=>tc(r.p)+' ('+(r.s||t.s)+'–'+(r.e||t.e)+')').join(' y ')):'sin reemplazo'}</span>`;}).join('')}<div class="absbtns"><button class="btn" data-ed="novedit" data-id="${n.id}">Editar ausencia</button></div></div>`;
     else if(work.length&&p.c!=='Apoyo')h+=`<div class="absbox"><b>Marcar ausencia</b><div class="absbtns">${Object.keys(TIPOS).map(k=>`<button class="btn" data-ed="novnew" data-tipo="${k}">${TIPOS[k]}</button>`).join('')}</div></div>`;
@@ -1961,6 +1973,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
 
 dlg.addEventListener('change',e=>{const t=e.target;if(edSoloLect()){draw();return;}
   if(t.dataset.file==='resp'){const f=t.files&&t.files[0];if(!f)return;f.text().then(loadBackup).catch(()=>toast('No se pudo leer el archivo.'));return;}
+  if(t.dataset.obs!=null&&ed.mode==='turno'){const k=ed.p+'|'+ed.d,v=String(t.value||'').trim();if((S.obs[k]||'')===v)return;touch();if(v)S.obs[k]=v;else delete S.obs[k];changed();toast(v?'Observación guardada.':'Observación borrada.');return;}
   if(ed.mode==='consimp'){if(t.dataset.imp!=null){F.asig[t.dataset.imp]=t.value;draw();return;}if(t.dataset.k==='local'){F.local=t.value;draw();return;}}
   if(t.dataset.k&&ed.mode==='ext'){const k=t.dataset.k;F[k]=t.value;F.err='';if(k==='p'||k==='d'){extDefault();draw();}else{const el=dlg.querySelector('#extDur');if(el)el.textContent=F.s&&F.e?fh(dur(F.s,F.e))+' h extra':'';}return;}
   if(t.dataset.cl&&ed.mode==='turno'){const s=S.turnos.find(x=>x.id===t.closest('.edrow').dataset.id);if(!s)return;touch();s[t.dataset.cl]=t.value;changed();draw();return;}
@@ -2725,7 +2738,7 @@ function api(method,body){const post=b=>fetch(CONF.url,{method:'POST',body:JSON.
     window.__scriptViejo=true;const sep=CONF.url.includes('?')?'&':'?';
     return fetch(CONF.url+sep+'key='+encodeURIComponent(CONF.key)+'&t='+Date.now()).then(x=>x.json());});}
 function applyState(st){S.personas=st.personas||[];S.turnos=st.turnos||[];S.meses=(st.meses&&st.meses.length?st.meses:S.meses).slice().sort();S.metas=Object.assign({},S.metas,st.metas||{});
-  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};
+  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.obs=st.obs||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};
   S.notasMes=st.notasMes||(st.notas&&Object.keys(st.notas).length?{[S.meses[0]]:st.notas}:{});S.guardado=st.guardado||null;
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});
   S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
