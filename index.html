@@ -696,6 +696,16 @@ select.enh{display:none!important}
 .obsfl textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:4px}
 .obscard{max-width:720px;margin-bottom:14px}.obscard h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px}.obscard h3 svg{width:16px;height:16px;color:var(--sel)}
 .obsrow{display:flex;gap:10px;width:100%;text-align:left;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-size:14px;cursor:pointer}.obsrow b{min-width:90px}
+
+/* ====== Revisión de anticipos ====== */
+.achk{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.achk.si{border-color:color-mix(in srgb,var(--g) 50%,var(--line));background:color-mix(in srgb,var(--g) 6%,transparent)}
+.achk.no{opacity:.6}
+.achk-t b{display:block;font-size:14.5px}.achk-t small{color:var(--muted);font-size:12px}
+.achk-b{display:flex;gap:6px}.achk-b .btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--sel)}
+.achk-m{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:700}
+.achk-m input{flex:1;max-width:200px;font-size:17px;font-weight:800;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.achk-w{grid-column:1/-1;color:var(--under);font-size:12px}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -1692,6 +1702,13 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
     AREAS.forEach(a=>{const L=inArea(a);if(!L.length)return;h+=`<h3 class="sth">${a}</h3>`+L.map(p=>`<button class="it" data-ed="xlsgo" data-v="persona" data-p="${esc(p.n)}"><span><b>${esc(tc(p.n))}</b><small>${esc(cargoOf(p))}${p.full?' · '+esc(p.full):''}</small></span></button>`).join('');});
     h+=`<footer><button class="btn" data-ed="mexp">Volver</button><button class="btn" data-ed="close">Cancelar</button></footer>`;}
+  else if(m==='antchk'){const R0=F.rows,fal=R0.filter(r=>r.q===null).length;
+    h+=`<h2>Antes de generar la imagen</h2><p class="f">Estos trabajadores no tienen anticipo en ${MESES[+ui.mes.slice(5,7)-1]}. ¿Alguno quiere?</p>`;
+    h+=R0.map((r,i)=>{const pp=person(r.p),mx=antMax(pp,TODAY);return `<div class="achk${r.q==='si'?' si':r.q==='no'?' no':''}"><div class="achk-t"><b>¿${esc(tc(r.p))} quiere anticipo?</b><small>${esc(pp.a)} · ${cMes(pp,ui.mes)==='Full'?'full time':'part time'}${mx?' · máximo '+money(mx):''}</small></div>
+      <div class="achk-b"><button class="btn sm${r.q==='si'?' pri':''}" data-ed="antq" data-i="${i}" data-v="si" aria-pressed="${r.q==='si'}">Sí</button><button class="btn sm" data-ed="antq" data-i="${i}" data-v="no" aria-pressed="${r.q==='no'}">No</button></div>
+      ${r.q==='si'?`<label class="achk-m"><span>Monto $</span><input type="text" inputmode="numeric" data-antm="${i}" value="${esc(r.monto)}" placeholder="${mx?Math.round(mx).toLocaleString('es-CL'):'0'}" aria-label="Monto para ${esc(tc(r.p))}"></label>${mx&&+String(r.monto).replace(/\D/g,'')>mx?'<small class="achk-w">Pasa el máximo: quedará como "'+AUT+'"</small>':''}`:''}</div>`;}).join('');
+    if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
+    h+=`<footer><button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="antchkok"${fal?' disabled':''}>${fal?'Responde a todos ('+fal+')':'Generar imagen'}</button></footer>`;}
   else if(m==='liq'){const p=person(F.p),nm=tc(F.p),mes=ymName(ui.mes);
     if(F.edit){const mo=k=>inp(k,'text',F[k],' inputmode="numeric" placeholder="0"'),pt=cMes(p,ui.mes)==='Part';
       h+=`<h2>Datos de sueldo · ${esc(nm)}</h2><p class="f">Se guardan en su ficha y se usan cada mes para la liquidación estimada.</p>`;
@@ -1813,6 +1830,11 @@ function openNov(p,tipo,d,existing){if(existing){F=JSON.parse(JSON.stringify(exi
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   const b=e.target.closest('[data-ed]');if(!b||b.disabled)return;const a=b.dataset.ed;
   if(a==='close'){dlg.close();return;}
+  if(a==='antq'){const r=F.rows[+b.dataset.i];r.q=b.dataset.v;if(r.q==='no')r.monto='';F.err='';draw();if(r.q==='si'){const el=dlg.querySelector(`[data-antm="${b.dataset.i}"]`);if(el)el.focus();}return;}
+  if(a==='antchkok'){const ym=ui.mes,add=[];for(const r of F.rows){if(r.q!=='si')continue;const m=Math.round(+String(r.monto).replace(/\D/g,''));if(!(m>0)){F.err='Escribe el monto de '+tc(r.p)+'.';draw();return;}
+      const pp=person(r.p),fe=ymOf(TODAY)===ym?TODAY:ym+'-01',mx=antMax(pp,fe);add.push({id:nid('a'),p:r.p,ym,fecha:fe,monto:m,obs:mx&&m>mx?AUT:''});}
+    if(add.length){pushUndo();S.anticipos.push(...add);changed();toast(add.length+(add.length===1?' anticipo agregado.':' anticipos agregados.'),true);}
+    dlg.close();render();antCompartir();return;}
   if(a==='liqedit'){F.edit=true;draw();return;}
   if(a==='liqsave'){const mo=k=>+String(F[k]||'').replace(/[^\d]/g,'')||0,s=mo('sueldo');if(!(s>0)){F.err='Escribe el sueldo base.';draw();return;}if(!F.afp){F.err='Elige la AFP.';draw();return;}
     const pl=+String(F.plan||'').replace(',','.');if(F.salud==='isapre'&&!(pl>0)){F.err='Escribe el valor del plan de Isapre en UF.';draw();return;}
@@ -1991,7 +2013,7 @@ function antLive(){const p=person(F.p),mx=antMax(p,F.fecha),c=p&&(F.fecha?cOn(p,
   const rh=dlg.querySelector('#rutHint');if(rh)rh.innerHTML=rutHint(F.rut);}
 function consLive(){const el=dlg.querySelector('#consCalc');if(!el)return;const k=consCalc(F);
   el.innerHTML=!k.m&&!k.dl?'Escribe el monto para ver el total.':F.local==='express'?`Consumo ${money(k.m)} − 20% (${money(k.desc)}) = ${money(k.m-k.desc)}${k.dl?` + delivery ${money(k.dl)}`:''} → <b>Total ${money(k.tot)}</b>`:`<b>Total ${money(k.tot)}</b> (sin descuento)`;}
-dlg.addEventListener('input',e=>{const t=e.target;if(t.dataset.k&&['text','number','textarea','password'].includes(t.type)){F[t.dataset.k]=t.value;if(ed.mode==='ant')antLive();else if(ed.mode==='cons')consLive();}});
+dlg.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.antm!=null){const r=F.rows&&F.rows[+t.dataset.antm];if(r)r.monto=t.value;return;}if(t.dataset.k&&['text','number','textarea','password'].includes(t.type)){F[t.dataset.k]=t.value;if(ed.mode==='ant')antLive();else if(ed.mode==='cons')consLive();}});
 dlg.addEventListener('close',()=>render());
 
 /* ---------- acciones generales ---------- */
@@ -2004,10 +2026,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     F={p:p.n,edit:!R0.sueldo,sueldo:R0.sueldo?Math.round(R0.sueldo).toLocaleString('es-CL'):'',horas:R0.horas||'',contrato:R0.contrato||'indef',afp:R0.afp||'',salud:R0.salud||'fonasa',plan:R0.plan==null?'':String(R0.plan).replace('.',','),bonoImp:R0.bonoImp?Math.round(R0.bonoImp).toLocaleString('es-CL'):'',colacion:R0.colacion?Math.round(R0.colacion).toLocaleString('es-CL'):'',movil:R0.movil?Math.round(R0.movil).toLocaleString('es-CL'):'',err:''};openD('liq');}
   else if(a==='lgcalch'){(ui.calc=ui.calc||{s:null}).h=+b.dataset.v;render();}
   else if(a==='lgferall'){ui.lgFerAll=!ui.lgFerAll;render();}
-  else if(a==='antimg'){const cv=antImagen();if(!cv)return;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{const c2=antImagen();
-      c2.toBlob(b=>{const f=new File([b],'Anticipos_'+MESES[+ui.mes.slice(5,7)-1]+'_'+ui.mes.slice(0,4)+'.png',{type:'image/png'});
-        if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Anticipos'}).catch(()=>{});
-        else caps.downloads.save({filename:f.name,data:f}).then(()=>toast('Imagen descargada.')).catch(()=>{});},'image/png');});}
+  else if(a==='antimg'){const ym=ui.mes,con=new Set(S.anticipos.filter(x=>x.ym===ym).map(x=>x.p)),rows=[];
+    AREAS.forEach(ar=>inArea(ar).forEach(pp=>{if(isVac(pp.n)||con.has(pp.n))return;const c=cMes(pp,ym);if(c!=='Full'&&c!=='Part')return;rows.push({p:pp.n,q:null,monto:''});}));
+    if(rows.length){F={rows,err:''};openD('antchk');}else antCompartir();}
   else if(a==='invtab'){ui.invTab=b.dataset.v;render();}
   else if(a==='invcat'){ui.invCat=b.dataset.v;render();}
   else if(a==='invpm'){const D=ui.invDraft=ui.invDraft||{f:TODAY,q:{}},id=b.dataset.id,s=invStock(id),cur=nInv(D.q[id]);D.q[id]=String(Math.max(0,(cur!=null?cur:s?s.v:0)+(+b.dataset.v))).replace('.',',');render();}
@@ -2331,6 +2352,10 @@ function antImagen(){const ym=ui.mes,mes=MESES[+ym.slice(5,7)-1],A=S.anticipos.f
   g.fillStyle='#7F7F7F';g.font='10.5px '+FN;g.textAlign='left';g.fillText('Máximo: full time '+money(S.metas.antFull)+', part time '+money(S.metas.antPart)+'. Sobre el máximo: "'+AUT+'".',8,y+RH+14);
   return cv;}
 
+function antCompartir(){const cv=antImagen();if(!cv)return;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{const c2=antImagen();
+      c2.toBlob(b=>{const f=new File([b],'Anticipos_'+MESES[+ui.mes.slice(5,7)-1]+'_'+ui.mes.slice(0,4)+'.png',{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Anticipos'}).catch(()=>{});
+        else caps.downloads.save({filename:f.name,data:f}).then(()=>toast('Imagen descargada.')).catch(()=>{});},'image/png');});}
 /* ---------- plantilla de 2 semanas: la semana A y la B se repiten. Se guarda por área, anclada al lunes de la semana A,
    así la alternancia sigue igual de un mes al otro aunque el mes empiece a mitad de semana. ---------- */
 const plAreas=()=>ui.area==='Todas'?AREAS:[ui.area];
