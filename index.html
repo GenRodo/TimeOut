@@ -706,6 +706,13 @@ select.enh{display:none!important}
 .achk-m{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:700}
 .achk-m input{flex:1;max-width:200px;font-size:17px;font-weight:800;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .achk-w{grid-column:1/-1;color:var(--under);font-size:12px}
+
+/* ====== Pagos de consumo ====== */
+tr.paidrow td{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 70%,transparent)}
+tr.paidrow td:last-child,tr.paidrow .paidtag{text-decoration:none}
+.paidtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--g) 15%,transparent);color:var(--g-ink);text-decoration:none!important}
+.paidtag.part{background:color-mix(in srgb,var(--under) 15%,transparent);color:var(--ink)}
+.paidv{color:var(--g-ink);font-weight:700}
 </style></head><body><div id="root" class="wrap"></div><dialog id="ed" aria-label="Editar"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script id="estado" type="application/json">{"version":2,"meses":["2026-10"],"metas":{"f5":44.5,"f6":45,"pt":30,"antFull":200000,"antPart":150000},"personas":[],"turnos":[],"nov":[],"notas":{},"feriados":{"2026-01-01":{"n":"Año Nuevo","cerrado":false},"2026-04-03":{"n":"Viernes Santo","cerrado":false},"2026-04-04":{"n":"Sábado Santo","cerrado":false},"2026-05-01":{"n":"Día del Trabajo","cerrado":false},"2026-05-21":{"n":"Glorias Navales","cerrado":false},"2026-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2026-06-29":{"n":"San Pedro y San Pablo","cerrado":false},"2026-07-16":{"n":"Virgen del Carmen","cerrado":false},"2026-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2026-09-18":{"n":"Independencia Nacional","cerrado":false},"2026-09-19":{"n":"Glorias del Ejército","cerrado":false},"2026-10-12":{"n":"Encuentro de Dos Mundos","cerrado":false},"2026-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2026-11-01":{"n":"Todos los Santos","cerrado":false},"2026-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2026-12-25":{"n":"Navidad","cerrado":false},"2027-01-01":{"n":"Año Nuevo","cerrado":false},"2027-03-26":{"n":"Viernes Santo","cerrado":false},"2027-03-27":{"n":"Sábado Santo","cerrado":false},"2027-05-01":{"n":"Día del Trabajo","cerrado":false},"2027-05-21":{"n":"Glorias Navales","cerrado":false},"2027-06-21":{"n":"Día de los Pueblos Indígenas","cerrado":false},"2027-06-28":{"n":"San Pedro y San Pablo","cerrado":false},"2027-07-16":{"n":"Virgen del Carmen","cerrado":false},"2027-08-15":{"n":"Asunción de la Virgen","cerrado":false},"2027-09-18":{"n":"Independencia Nacional","cerrado":false},"2027-09-19":{"n":"Glorias del Ejército","cerrado":false},"2027-10-11":{"n":"Encuentro de Dos Mundos","cerrado":false},"2027-10-31":{"n":"Iglesias Evangélicas y Protestantes","cerrado":false},"2027-11-01":{"n":"Todos los Santos","cerrado":false},"2027-12-08":{"n":"Inmaculada Concepción","cerrado":false},"2027-12-25":{"n":"Navidad","cerrado":false}},"extras":[],"anticipos":[],"consumos":[],"notasMes":{},"guardado":null}</script>
 <script id="app">
@@ -732,7 +739,7 @@ function normReps(){S.nov.forEach(n=>{n.reps=n.reps||{};Object.keys(n.reps).forE
 normReps();
 const FER_BASE={"2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo", "2026-05-01": "Día del Trabajo", "2026-05-21": "Glorias Navales", "2026-06-21": "Día de los Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo", "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen", "2026-09-18": "Independencia Nacional", "2026-09-19": "Glorias del Ejército", "2026-10-12": "Encuentro de Dos Mundos", "2026-10-31": "Iglesias Evangélicas y Protestantes", "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción", "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-03-26": "Viernes Santo", "2027-03-27": "Sábado Santo", "2027-05-01": "Día del Trabajo", "2027-05-21": "Glorias Navales", "2027-06-21": "Día de los Pueblos Indígenas", "2027-06-28": "San Pedro y San Pablo", "2027-07-16": "Virgen del Carmen", "2027-08-15": "Asunción de la Virgen", "2027-09-18": "Independencia Nacional", "2027-09-19": "Glorias del Ejército", "2027-10-11": "Encuentro de Dos Mundos", "2027-10-31": "Iglesias Evangélicas y Protestantes", "2027-11-01": "Todos los Santos", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Navidad"};
 if(!S.feriados){S.feriados={};Object.keys(FER_BASE).forEach(d=>{S.feriados[d]={n:FER_BASE[d],cerrado:false};});}
-S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};S.obs=S.obs||{};S.legal=S.legal||null;S.inventario=S.inventario||{prods:[],conteos:[]};
+S.extras=S.extras||[];S.anticipos=S.anticipos||[];S.consumos=S.consumos||[];S.cerrados=S.cerrados||{};S.limpieza=S.limpieza||null;S.reservas=S.reservas||[];S.plantilla=S.plantilla||{};S.consPagos=S.consPagos||[];S.obs=S.obs||{};S.legal=S.legal||null;S.inventario=S.inventario||{prods:[],conteos:[]};
 if(!S.notasMes){S.notasMes={};if(S.notas&&Object.keys(S.notas).length)S.notasMes[S.meses[0]]=S.notas;}
 if(S.metas.antFull==null)S.metas.antFull=200000;if(S.metas.antPart==null)S.metas.antPart=150000;
 const AUT='Autorizado por supervisor';
@@ -740,6 +747,11 @@ const money=v=>'$'+Math.round(v||0).toLocaleString('es-CL');
 const cargoOf=p=>(p&&p.cargo)||({Cocina:'Cocinero',Barra:'Bartender',Garzones:'Garzón',Caja:'Cajera'}[p&&p.a]||'');
 const LOCAL={express:'EXPRESS FOOD',novu:'NOVU'};
 function consCalc(c){const m=+c.monto||0,ex=c.local==='express',dl=ex?(+c.delivery||0):0,desc=ex?Math.round(m*0.2):0;return{m,dl,desc,tot:m-desc+dl};}
+/* pagos de consumo: el trabajador paga parte o todo; se aplica a los consumos más antiguos primero y el resto se descuenta */
+const consDe=(pn,ym)=>S.consumos.filter(c=>c.p===pn&&ymOf(c.d)===ym).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const consPag=(pn,ym)=>(S.consPagos||[]).filter(x=>x.p===pn&&x.ym===ym).reduce((s,x)=>s+x.monto,0);
+function consAsign(pn,ym){let r=consPag(pn,ym);const M={};consDe(pn,ym).forEach(c=>{const tot=consCalc(c).tot,u=Math.min(tot,Math.max(0,r));M[c.id]=u;r-=u;});return M;}
+const consNeto=(pn,ym)=>Math.max(0,consDe(pn,ym).reduce((s,c)=>s+consCalc(c).tot,0)-consPag(pn,ym));
 /* contrato por fecha: p.c es el vigente y p.cHist guarda los anteriores con su último día, así un cambio no toca lo ya pasado */
 function cOn(p,d){if(!p)return null;const h=(p.cHist||[]).filter(x=>d<=x.hasta).sort((a,b)=>a.hasta<b.hasta?-1:1)[0];return h?h.c:p.c;}
 const cMes=(p,ym)=>cOn(p,ym+'-01');
@@ -792,6 +804,7 @@ const nid=(p)=>(p||'t')+Date.now().toString(36)+Math.random().toString(36).slice
 const person=n=>S.personas.find(x=>x.n===n);
 const active=(p,d)=>(!p.desde||p.desde<=d)&&(!p.hasta||p.hasta>=d);
 const owner=(n,d)=>{let q=person(n),k=0;while(q&&!active(q,d)&&q.sigue&&k++<20)q=person(q.sigue);return q&&active(q,d)?q:null;};
+const vacVuelta=d=>{let x=addD(d,1);for(let i=0;i<20&&(dow(x)>=5||(S.feriados||{})[x]);i++)x=addD(x,1);return x;};
 const range=(a,b)=>{const r=[];if(!a||!b||b<a)return r;for(let d=a;d<=b&&r.length<400;d=addD(d,1))r.push(d);return r;};
 
 const WCACHE={};
@@ -841,6 +854,7 @@ function novDays(n,ym){if(n.tipo==='atr')return 0;if(n.tipo==='falla')return(!ym
   const one=ymOf(n.d1)===ymOf(n.d2);
   if(n.dias!=null&&one)return(!ym||ymOf(n.d1)===ym)?+n.dias:0;
   return range(n.d1,n.d2).filter(d=>(n.tipo!=='vac'||dow(d)<5)&&(!ym||ymOf(d)===ym)).length;}
+function vacFin(d1,n){n=Math.round(+n||0);if(!d1||n<1)return d1;let d=d1,c=0;for(let i=0;i<400;i++){if(dow(d)<5&&!(S.feriados||{})[d])c++;if(c>=n)return d;d=addD(d,1);}return d;}
 function autoDays(tipo,d1,d2){if(tipo==='falla')return 1;return range(d1,d2).filter(d=>tipo!=='vac'||dow(d)<5).length;}
 function dayHours(p,d,types){return sh(p,d).filter(t=>types.includes(t.t)).reduce((a,t)=>a+dur(t.s,t.e),0);}
 function fallaH(n){return n.horas!=null?+n.horas:sh(n.p,n.d1).filter(t=>absT(n,t)).reduce((a,t)=>a+dur(t.s,t.e),0);}
@@ -868,7 +882,7 @@ function cierre(p,ym){const r={atr:0,sal:0,fer:0,ferD:0,progD:0,progH:0,trabD:0,
       if(o.pago==='apoyo'){r.apoH+=x;apoDays[d]=1;}else if(o.pago==='extra')r.extra+=x;else r.cubre+=x;
       if(p.c!=='Apoyo'&&!sh(p.n,d).some(t=>t.t==='c'))libres[d]=1;});});
   S.nov.filter(n=>n.p===p.n).forEach(n=>{if(n.tipo==='atr'){if(ymOf(n.d1)===ym){r.atr+=+n.min||0;if(cOn(p,n.d1)==='Part')r.atrP+=+n.min||0;}}else if(n.tipo==='falla'){if(ymOf(n.d1)===ym){r.fallas++;r.fallaH+=fallaH(n);}}else r[n.tipo]+=novDays(n,ym);});
-  r.apoD=Object.keys(apoDays).length;r.libres=Object.keys(libres).length;r.libH=Object.keys(libres).reduce((a,d)=>a+workedHours(p.n,d),0);r.antic=S.anticipos.filter(a=>a.p===p.n&&a.ym===ym).reduce((s,a)=>s+a.monto,0);r.cons=S.consumos.filter(c=>c.p===p.n&&ymOf(c.d)===ym).reduce((s,c)=>s+consCalc(c).tot,0);r.pagar=diasPagar(p,ym);
+  r.apoD=Object.keys(apoDays).length;r.libres=Object.keys(libres).length;r.libH=Object.keys(libres).reduce((a,d)=>a+workedHours(p.n,d),0);r.antic=S.anticipos.filter(a=>a.p===p.n&&a.ym===ym).reduce((s,a)=>s+a.monto,0);r.consTot=S.consumos.filter(c=>c.p===p.n&&ymOf(c.d)===ym).reduce((s,c)=>s+consCalc(c).tot,0);r.consPag=Math.min(r.consTot,consPag(p.n,ym));r.cons=r.consTot-r.consPag;r.pagar=diasPagar(p,ym);
   const fs=fallaSplit(p.n,ym);r.fallaD=fs.d;r.fallaHd=fs.h;r.hayPart=monthDays(ym).some(d=>cOn(p,d)==='Part');return r;}
 function diasPagar(p,ym){if(p.c==='Apoyo')return null;const f=ym+'-01',l=lastDay(ym),base=S.metas.base==='mes'?+l.slice(8):30;
   if((p.desde&&p.desde>l)||(p.hasta&&p.hasta<f))return 0;
@@ -1055,15 +1069,18 @@ function vPagos(){const ym=ui.mes,mes=MESES[+ym.slice(5,7)-1],ord=(a,b)=>{const 
       <tr class="tot"><td colspan="4">Total anticipos</td><td class="m">${money(totA)}</td><td colspan="2"></td></tr></tbody></table></div>`;
   h+=`<p class="nota">Máximo por anticipo: full time ${money(S.metas.antFull)}, part time ${money(S.metas.antPart)}. Un anticipo por persona al mes; si pasa del máximo queda como "${AUT}".</p></div>`;
   const C=S.consumos.filter(c=>ymOf(c.d)===ym).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:ord(a,b));
-  h+=`<div class="lista"><div class="hrow"><h3>Consumo de ${mes}</h3><div class="acts"><label class="btn">Cargar Excel de consumos<input type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" data-file="consx" hidden></label><button class="btn pri" data-act="consnew">Registrar consumo</button></div></div>`;
+  h+=`<div class="lista"><div class="hrow"><h3>Consumo de ${mes}</h3><div class="acts"><label class="btn">Cargar Excel de consumos<input type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" data-file="consx" hidden></label>${C.length?'<button class="btn" data-act="cpnew">Registrar pago</button>':''}<button class="btn pri" data-act="consnew">Registrar consumo</button></div></div>`;
   if(!C.length)h+='<p class="nota">No hay consumos registrados este mes.</p>';
   else{const per={};C.forEach(c=>{const x=per[c.p]=per[c.p]||{express:0,novu:0};x[c.local]+=consCalc(c).tot;});
-    const keys=Object.keys(per).sort((a,b)=>ord({p:a},{p:b}));let te=0,tn=0;
-    h+=`<div class="scroll"><table class="ft pg"><thead><tr><th>Trabajador</th><th class="m">EXPRESS FOOD</th><th class="m">NOVU</th><th class="m">Total consumo</th></tr></thead><tbody>${keys.map(k=>{const x=per[k];te+=x.express;tn+=x.novu;return `<tr><td><b>${esc(tc(k))}</b></td><td class="m">${x.express?money(x.express):'–'}</td><td class="m">${x.novu?money(x.novu):'–'}</td><td class="m"><b>${money(x.express+x.novu)}</b></td></tr>`;}).join('')}
-      <tr class="tot"><td>Total</td><td class="m">${money(te)}</td><td class="m">${money(tn)}</td><td class="m">${money(te+tn)}</td></tr></tbody></table></div>`;
+    const keys=Object.keys(per).sort((a,b)=>ord({p:a},{p:b}));let te=0,tn=0,tp=0,tr=0;const AS={};keys.forEach(k=>Object.assign(AS,consAsign(k,ym)));
+    h+=`<div class="scroll"><table class="ft pg"><thead><tr><th>Trabajador</th><th class="m">EXPRESS FOOD</th><th class="m">NOVU</th><th class="m">Total consumo</th><th class="m">Pagado</th><th class="m">A descontar</th></tr></thead><tbody>${keys.map(k=>{const x=per[k],tot=x.express+x.novu,pg=Math.min(tot,consPag(k,ym)),rs=tot-pg;te+=x.express;tn+=x.novu;tp+=pg;tr+=rs;return `<tr><td><b>${esc(tc(k))}</b></td><td class="m">${x.express?money(x.express):'–'}</td><td class="m">${x.novu?money(x.novu):'–'}</td><td class="m">${money(tot)}</td><td class="m">${pg?`<span class="paidv">${money(pg)}</span>`:'–'}</td><td class="m"><b>${rs?money(rs):'<span class="paidv">Pagado</span>'}</b></td></tr>`;}).join('')}
+      <tr class="tot"><td>Total</td><td class="m">${money(te)}</td><td class="m">${money(tn)}</td><td class="m">${money(te+tn)}</td><td class="m">${money(tp)}</td><td class="m">${money(tr)}</td></tr></tbody></table></div>`;
+    const PG=(S.consPagos||[]).filter(x=>x.ym===ym).sort((a,b)=>a.fecha<b.fecha?-1:1);
+    if(PG.length)h+=`<h3 style="font-size:15px;margin:16px 0 8px">Pagos del trabajador</h3><div class="scroll"><table class="ft pg"><thead><tr><th>Fecha</th><th>Trabajador</th><th class="m">Pagó</th><th>Observación</th><th></th></tr></thead><tbody>${PG.map(x=>`<tr><td>${fdate(x.fecha)}</td><td>${esc(tc(x.p))}</td><td class="m"><b>${money(x.monto)}</b></td><td>${esc(x.obs||'')}</td><td><button class="btn sm" data-act="cpedit" data-id="${x.id}">Editar</button></td></tr>`).join('')}</tbody></table></div>`;
     h+=`<h3 style="font-size:15px;margin:16px 0 8px">Detalle</h3><div class="scroll"><table class="ft pg"><thead><tr><th>Fecha</th><th>Trabajador</th><th>Local</th><th class="m">Consumo</th><th class="m">Desc. 20%</th><th class="m">Delivery</th><th class="m">Total</th><th></th></tr></thead><tbody>${C.map(c=>{const k=consCalc(c);
-      return `<tr><td>${fdate(c.d)}</td><td>${esc(tc(c.p))}</td><td>${LOCAL[c.local]}</td><td class="m">${money(k.m)}</td><td class="m">${k.desc?'−'+money(k.desc):'–'}</td><td class="m">${k.dl?money(k.dl):'–'}</td><td class="m"><b>${money(k.tot)}</b></td><td><button class="btn sm" data-act="consedit" data-id="${c.id}">Editar</button></td></tr>`;}).join('')}</tbody></table></div>`;}
-  h+='<p class="nota">EXPRESS FOOD tiene 20% de descuento sobre el consumo; el delivery se cobra completo. NOVU no tiene descuento.</p></div>';
+      const pg=AS[c.id]||0,full=pg>=k.tot&&k.tot>0;
+      return `<tr class="${full?'paidrow':''}"><td>${fdate(c.d)}</td><td>${esc(tc(c.p))}</td><td>${LOCAL[c.local]}</td><td class="m">${money(k.m)}</td><td class="m">${k.desc?'−'+money(k.desc):'–'}</td><td class="m">${k.dl?money(k.dl):'–'}</td><td class="m"><b>${money(k.tot)}</b>${full?'<span class="paidtag">Pagado</span>':pg?`<span class="paidtag part">Pagó ${money(pg)}</span>`:''}</td><td><button class="btn sm" data-act="consedit" data-id="${c.id}">Editar</button></td></tr>`;}).join('')}</tbody></table></div>`;}
+  h+='<p class="nota">EXPRESS FOOD tiene 20% de descuento sobre el consumo; el delivery se cobra completo. NOVU no tiene descuento. Lo que el trabajador paga se aplica a sus consumos más antiguos primero (quedan tachados) y solo el resto se descuenta del sueldo.</p></div>';
   return h;}
 
 function dayGaps(a,d){if(cerrado(d))return[];const L=[];
@@ -1114,7 +1131,7 @@ function respDif(st){const L=[],n=(x,a,b)=>x+' '+(x===1?a:b);
   if(JSON.stringify(S.limpieza||null)!==JSON.stringify(st.limpieza||null))L.push(st.limpieza?'Listas de limpieza: cambian.':'Listas de limpieza: se quitan.');
   return L;}
 function applyBackup(st){
-  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.obs=st.obs||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
+  pushUndo();S.personas=st.personas;S.turnos=st.turnos;S.meses=st.meses.sort();S.metas=Object.assign({},S.metas,st.metas||{});S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.consPagos=st.consPagos||[];S.obs=st.obs||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};S.notasMes=st.notasMes||(st.notas?{[st.meses[0]]:st.notas}:{});
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
   if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];changed();dlg.close();toast('Respaldo cargado. Revisa y presiona Guardar para dejarlo.',true);}
 const hs=x=>x.slice(3)==='00'?x.slice(0,2):x;
@@ -1499,9 +1516,9 @@ function vSemanaMovil(w,areas){
   return h;}
 
 /* ---------- estado y deshacer ---------- */
-const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla,inv:S.inventario,lg:S.legal,ob:S.obs});
+const snapshot=()=>JSON.stringify({p:S.personas,t:S.turnos,m:S.metas,n:S.nov,ms:S.meses,f:S.feriados,x:S.extras,a:S.anticipos,c:S.consumos,nm:S.notasMes,z:S.cerrados,l:S.limpieza,r:S.reservas,pl:S.plantilla,inv:S.inventario,lg:S.legal,ob:S.obs,cp:S.consPagos});
 function pushUndo(){undo.push(snapshot());if(undo.length>30)undo.shift();}
-function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if('ob' in o)S.obs=o.ob||{};if('lg' in o)S.legal=o.lg||null;if('inv' in o)S.inventario=o.inv||{prods:[],conteos:[]};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
+function restore(o){S.personas=o.p;S.turnos=o.t;S.metas=o.m;S.nov=o.n||[];normReps();S.feriados=o.f||S.feriados;S.extras=o.x||[];S.anticipos=o.a||[];S.consumos=o.c||[];S.notasMes=o.nm||S.notasMes;S.meses=o.ms||S.meses;S.cerrados=o.z||{};if('l' in o)S.limpieza=o.l;if('r' in o)S.reservas=o.r||[];if('pl' in o)S.plantilla=o.pl||{};if('ob' in o)S.obs=o.ob||{};if('cp' in o)S.consPagos=o.cp||[];if('lg' in o)S.legal=o.lg||null;if('inv' in o)S.inventario=o.inv||{prods:[],conteos:[]};if(!S.meses.includes(ui.mes))ui.mes=S.meses[S.meses.length-1];}
 function changed(sinRender){dirty=true;try{localStorage.setItem(DKEY,JSON.stringify({base:S.guardado,data:JSON.parse(snapshot())}));}catch(e){}
   /* sinRender: al escribir en un campo no se redibuja, para no perder el foco ni el clic siguiente */
   if(!sinRender){render();return;}const e=document.querySelector('.topbar .estado');if(e){e.className='estado dirty';e.textContent='Cambios sin guardar';}const u=document.querySelector('.topbar [data-act="undo"]');if(u)u.disabled=false;}
@@ -1577,8 +1594,11 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
     if(F.tipo==='atr'){h+=`<div class="two">${fld('Día',inp('d1','date',F.d1))}${fld('Minutos de atraso',inp('min','number',F.min,' min="1" step="1" inputmode="numeric"'))}</div><p class="hint">El turno cuenta como trabajado; los minutos se descuentan en el cierre.</p>`;}
     else if(F.tipo==='falla'){h+=`<div class="two">${fld('Día',inp('d1','date',F.d1))}${fld('Horas a descontar',inp('horas','number',F.horas,` step="0.5" min="0" placeholder="${fh(S.turnos.filter(t=>t.p===F.p&&t.d===F.d1&&t.t!=='apoyo'&&!(F.excl||[]).includes(t.id)).reduce((a,t)=>a+dur(t.s,t.e),0))}"`),'Si lo dejas vacío, se descuentan las horas de los turnos marcados abajo.')}</div>`;}
     else{const auto=autoDays(F.tipo,F.d1,F.d2);
-      h+=`<div class="two">${fld('Desde',inp('d1','date',F.d1))}${fld('Hasta',inp('d2','date',F.d2))}</div>`;
-      h+=fld('Días que cuenta',inp('dias','number',F.dias,` step="1" min="0" placeholder="${auto}"`),F.tipo==='vac'?`Calculado: ${auto} días hábiles (lunes a viernes). Escribe otro número si corresponde, por ejemplo si hay un feriado.`:`Calculado: ${auto} días corridos. Escribe otro número si corresponde.`);
+      if(F.tipo==='vac'){F.vm=F.vm||(F.id?'f':'n');h+=`<div class="seg" style="margin-bottom:10px"><button data-ed="vm" data-vm="n" aria-pressed="${F.vm==='n'}">Inicio + cantidad de días</button><button data-ed="vm" data-vm="f" aria-pressed="${F.vm!=='n'}">Desde – hasta</button></div>`;}
+      if(F.tipo==='vac'&&F.vm==='n'){h+=`<div class="two">${fld('Desde',inp('d1','date',F.d1))}${fld('Días hábiles que pide',inp('vn','number',F.vn,' step="1" min="1" inputmode="numeric" placeholder="Ej: 15"'))}</div>`;
+        if(+F.vn>0)h+=`<p class="hint" style="margin-top:-4px"><b>Termina el ${flong(F.d2)}</b> y vuelve el ${flong(vacVuelta(F.d2))}. Se cuentan lunes a viernes, sin feriados.</p>`;}
+      else h+=`<div class="two">${fld('Desde',inp('d1','date',F.d1))}${fld('Hasta',inp('d2','date',F.d2))}</div>`;
+      if(!(F.tipo==='vac'&&F.vm==='n'))h+=fld('Días que cuenta',inp('dias','number',F.dias,` step="1" min="0" placeholder="${auto}"`),F.tipo==='vac'?`Calculado: ${auto} días hábiles (lunes a viernes). Escribe otro número si corresponde, por ejemplo si hay un feriado.`:`Calculado: ${auto} días corridos. Escribe otro número si corresponde.`);
       if(F.tipo==='vac'){if(p.vac!=null){const prev=F.id?S.nov.find(n=>n.id===F.id):null;const used=vacUsed(p)-(prev&&prev.tipo==='vac'?novDays(prev):0);h+=`<p class="hint">Saldo antes de estas vacaciones: ${fh(p.vac-used)} días.</p>`;}
         else h+='<p class="hint">Aún no tiene días de vacaciones disponibles ingresados. Puedes agregarlos en Editar datos.</p>';}}
     if(F.tipo!=='atr')h+=`<h3>Turnos afectados y reemplazos</h3>`;if(aff.length>1)h+='<p class="hint">Desmarca los turnos que sí trabajó, por ejemplo si hizo la apertura pero faltó a su turno de contrato.</p>';
@@ -1702,6 +1722,14 @@ function draw(){let h='<div class="ed">';const m=ed.mode;
   else if(m==='xlsp'){h+=`<h2>Detalle de un trabajador</h2><p class="f">${ymName(ui.mes)}. Elige a quién.</p>`;
     AREAS.forEach(a=>{const L=inArea(a);if(!L.length)return;h+=`<h3 class="sth">${a}</h3>`+L.map(p=>`<button class="it" data-ed="xlsgo" data-v="persona" data-p="${esc(p.n)}"><span><b>${esc(tc(p.n))}</b><small>${esc(cargoOf(p))}${p.full?' · '+esc(p.full):''}</small></span></button>`).join('');});
     h+=`<footer><button class="btn" data-ed="mexp">Volver</button><button class="btn" data-ed="close">Cancelar</button></footer>`;}
+  else if(m==='cpago'){const ym=ui.mes,ps=[...new Set(S.consumos.filter(c=>ymOf(c.d)===ym).map(c=>c.p))].sort();
+    const pend=pn=>{const tot=consDe(pn,ym).reduce((s,c)=>s+consCalc(c).tot,0),o=F.id?(S.consPagos.find(x=>x.id===F.id)||{monto:0}):{monto:0};return Math.max(0,tot-consPag(pn,ym)+(o.p===pn?o.monto:0));};
+    h+=`<h2>${F.id?'Editar pago de consumo':'Registrar pago de consumo'}</h2><p class="f">El trabajador paga parte o todo su consumo de ${MESES[+ym.slice(5,7)-1]}. Lo pagado se tacha y no se descuenta del sueldo.</p>`;
+    h+=fld('Trabajador',sel('p',[['','Elegir trabajador…']].concat(ps.map(n=>[n,tc(n)+' (debe '+money(pend(n))+')'])),F.p));
+    if(F.p){const pd=pend(F.p);h+=`<div class="two">${fld('Monto que pagó ($)',inp('monto','text',F.monto,' inputmode="numeric" placeholder="0"'),`Consumo pendiente: ${money(pd)}`)}${fld('Fecha',inp('fecha','date',F.fecha))}</div><div class="absbtns" style="margin:-4px 0 10px"><button class="btn sm" data-ed="cptodo">Pagó todo (${money(pd)})</button></div>`;
+      h+=fld('Observación (opcional)',inp('obs','text',F.obs,' placeholder="Ej: pagó en efectivo"'));}
+    if(F.err)h+=`<p class="err">${esc(F.err)}</p>`;
+    h+=`<footer>${F.id?'<button class="btn" data-ed="cpdel">Eliminar pago</button>':''}<button class="btn" data-ed="close">Cancelar</button><button class="btn pri" data-ed="cpsave"${F.p?'':' disabled'}>Guardar</button></footer>`;}
   else if(m==='antchk'){const R0=F.rows,fal=R0.filter(r=>r.q===null).length;
     h+=`<h2>Antes de generar la imagen</h2><p class="f">Estos trabajadores no tienen anticipo en ${MESES[+ui.mes.slice(5,7)-1]}. ¿Alguno quiere?</p>`;
     h+=R0.map((r,i)=>{const pp=person(r.p),mx=antMax(pp,TODAY);return `<div class="achk${r.q==='si'?' si':r.q==='no'?' no':''}"><div class="achk-t"><b>¿${esc(tc(r.p))} quiere anticipo?</b><small>${esc(pp.a)} · ${cMes(pp,ui.mes)==='Full'?'full time':'part time'}${mx?' · máximo '+money(mx):''}</small></div>
@@ -1830,6 +1858,13 @@ function openNov(p,tipo,d,existing){if(existing){F=JSON.parse(JSON.stringify(exi
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
   const b=e.target.closest('[data-ed]');if(!b||b.disabled)return;const a=b.dataset.ed;
   if(a==='close'){dlg.close();return;}
+  if(a==='vm'){F.vm=b.dataset.vm;if(F.vm==='n'){if(!F.vn&&F.d1&&F.d2)F.vn=autoDays('vac',F.d1,F.d2)||'';if(+F.vn>0){F.d2=vacFin(F.d1,F.vn);F.dias=String(Math.round(+F.vn));}}draw();return;}
+  if(a==='cptodo'){const ym=ui.mes,tot=consDe(F.p,ym).reduce((s,c)=>s+consCalc(c).tot,0),o=F.id?S.consPagos.find(x=>x.id===F.id):null;F.monto=Math.max(0,tot-consPag(F.p,ym)+(o&&o.p===F.p?o.monto:0)).toLocaleString('es-CL');draw();return;}
+  if(a==='cpdel'){pushUndo();S.consPagos=S.consPagos.filter(x=>x.id!==F.id);changed();dlg.close();toast('Pago eliminado.',true);return;}
+  if(a==='cpsave'){const m=Math.round(+String(F.monto||'').replace(/\D/g,''));if(!F.p){F.err='Elige al trabajador.';draw();return;}if(!(m>0)){F.err='Escribe cuánto pagó.';draw();return;}if(!F.fecha){F.err='Indica la fecha.';draw();return;}
+    const ym=ui.mes,tot=consDe(F.p,ym).reduce((s,c)=>s+consCalc(c).tot,0),o=F.id?S.consPagos.find(x=>x.id===F.id):null,pd=Math.max(0,tot-consPag(F.p,ym)+(o&&o.p===F.p?o.monto:0));
+    if(m>pd){F.err='Pagó más de lo que debe ('+money(pd)+'). Revisa el monto.';draw();return;}
+    pushUndo();const n={id:F.id||nid('cp'),p:F.p,ym,fecha:F.fecha,monto:m,obs:String(F.obs||'').trim()};if(o)Object.assign(o,n);else S.consPagos.push(n);changed();dlg.close();toast('Pago de '+tc(F.p)+' guardado: '+money(m)+(m===pd?' (pagó todo)':'')+'.',true);return;}
   if(a==='antq'){const r=F.rows[+b.dataset.i];r.q=b.dataset.v;if(r.q==='no')r.monto='';F.err='';draw();if(r.q==='si'){const el=dlg.querySelector(`[data-antm="${b.dataset.i}"]`);if(el)el.focus();}return;}
   if(a==='antchkok'){const ym=ui.mes,add=[];for(const r of F.rows){if(r.q!=='si')continue;const m=Math.round(+String(r.monto).replace(/\D/g,''));if(!(m>0)){F.err='Escribe el monto de '+tc(r.p)+'.';draw();return;}
       const pp=person(r.p),fe=ymOf(TODAY)===ym?TODAY:ym+'-01',mx=antMax(pp,fe);add.push({id:nid('a'),p:r.p,ym,fecha:fe,monto:m,obs:mx&&m>mx?AUT:''});}
@@ -1919,7 +1954,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return;}
       L.push({p:'',pago:'cubre',s,e});draw();return;}
     if(a==='repdel'){F.reps[b.dataset.r].splice(+b.dataset.ri,1);draw();return;}
     if(a==='novdel'){pushUndo();S.nov=S.nov.filter(n=>n.id!==F.id);changed();dlg.close();toast('Ausencia eliminada.',true);return;}
-    if(a==='novsave'){if(F.tipo==='falla'||F.tipo==='atr')F.d2=F.d1;
+    if(a==='novsave'){if(F.tipo==='falla'||F.tipo==='atr')F.d2=F.d1;if(F.tipo==='vac'&&F.vm==='n'){if(!(+F.vn>0)){F.err='Escribe cuántos días de vacaciones pide.';draw();return;}F.d2=vacFin(F.d1,F.vn);F.dias=String(Math.round(+F.vn));}
       if(!F.d1||!F.d2){F.err='Indica las fechas.';draw();return;}
       if(F.d2<F.d1){F.err='La fecha "hasta" es anterior a "desde".';draw();return;}
       if(F.tipo==='atr'&&!(+F.min>0)){F.err='Escribe los minutos de atraso.';draw();return;}
@@ -2006,7 +2041,8 @@ dlg.addEventListener('change',e=>{const t=e.target;if(edSoloLect()){draw();retur
   if(t.dataset.k&&(ed.mode==='ant'||ed.mode==='cons')){const k=t.dataset.k;F[k]=t.value;F.err='';
     if(ed.mode==='ant'&&k==='p'){const p=person(F.p);F.rut=p&&p.rut||'';F.cargo=p&&p.cargo||'';draw();}else if(ed.mode==='cons'&&k==='local'){draw();}
     if(ed.mode==='ant')antLive();else consLive();return;}
-  if(t.dataset.k){F[t.dataset.k]=t.value;F.err='';if(['d1','d2','dest','c','nc','hasta','o','wq','wp','wa','salud'].includes(t.dataset.k)){if(t.dataset.k==='d1'&&(!F.d2||F.d2<F.d1))F.d2=F.d1;draw();}}});
+  if(t.dataset.k){F[t.dataset.k]=t.value;F.err='';if(['d1','d2','dest','c','nc','hasta','o','wq','wp','wa','salud'].includes(t.dataset.k)||(ed.mode==='cpago'&&t.dataset.k==='p')){if(t.dataset.k==='d1'&&(!F.d2||F.d2<F.d1))F.d2=F.d1;if(F.vm==='n'&&F.tipo==='vac'&&+F.vn>0){F.d2=vacFin(F.d1,F.vn);F.dias=String(Math.round(+F.vn));}draw();}
+    else if(t.dataset.k==='vn'&&ed.mode==='nov'){if(+F.vn>0){F.d2=vacFin(F.d1,F.vn);F.dias=String(Math.round(+F.vn));}draw();}}});
 function antLive(){const p=person(F.p),mx=antMax(p,F.fecha),c=p&&(F.fecha?cOn(p,F.fecha):p.c),m=+F.monto||0,ov=mx&&m>mx;const el=dlg.querySelector('#antHint');
   if(el)el.innerHTML=!p?'':mx==null?(c==='Apoyo'?'Apoyo: sin máximo.':'Define si es full o part time para ver su máximo.'):ov?`<span class="warnb">Pasa el máximo de ${money(mx)} (${CLBL[c].toLowerCase()}): queda como autorizado por supervisor.</span>`:`Máximo ${money(mx)} (${CLBL[c].toLowerCase()}).`;
   const o=dlg.querySelector('[data-k=obs]');if(ov&&!F.obs){F.obs=AUT;if(o)o.value=AUT;}else if(!ov&&F.obs===AUT){F.obs='';if(o)o.value='';}
@@ -2026,6 +2062,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     F={p:p.n,edit:!R0.sueldo,sueldo:R0.sueldo?Math.round(R0.sueldo).toLocaleString('es-CL'):'',horas:R0.horas||'',contrato:R0.contrato||'indef',afp:R0.afp||'',salud:R0.salud||'fonasa',plan:R0.plan==null?'':String(R0.plan).replace('.',','),bonoImp:R0.bonoImp?Math.round(R0.bonoImp).toLocaleString('es-CL'):'',colacion:R0.colacion?Math.round(R0.colacion).toLocaleString('es-CL'):'',movil:R0.movil?Math.round(R0.movil).toLocaleString('es-CL'):'',err:''};openD('liq');}
   else if(a==='lgcalch'){(ui.calc=ui.calc||{s:null}).h=+b.dataset.v;render();}
   else if(a==='lgferall'){ui.lgFerAll=!ui.lgFerAll;render();}
+  else if(a==='cpnew'||a==='cpedit'){const o=a==='cpedit'?(S.consPagos||[]).find(x=>x.id===b.dataset.id):null;
+    F={id:o?o.id:null,p:o?o.p:'',monto:o?Math.round(o.monto).toLocaleString('es-CL'):'',fecha:o?o.fecha:(ymOf(TODAY)===ui.mes?TODAY:ui.mes+'-01'),obs:o?o.obs||'':'',err:''};openD('cpago');}
   else if(a==='antimg'){const ym=ui.mes,con=new Set(S.anticipos.filter(x=>x.ym===ym).map(x=>x.p)),rows=[];
     AREAS.forEach(ar=>inArea(ar).forEach(pp=>{if(isVac(pp.n)||con.has(pp.n))return;const c=cMes(pp,ym);if(c!=='Full'&&c!=='Part')return;rows.push({p:pp.n,q:null,monto:''});}));
     if(rows.length){F={rows,err:''};openD('antchk');}else antCompartir();}
@@ -2285,7 +2323,7 @@ function liqCalc(pn,ym){const p=person(pn),R=p&&p.rem;if(!p||!R||!R.sueldo)retur
   const s7=r(bA*0.07),sal=R.salud==='isapre'&&R.plan?Math.max(s7,r(R.plan*Q.uf)):s7;D.splice(1,0,[R.salud==='isapre'?'Isapre':'Fonasa',sal,R.salud==='isapre'&&R.plan?`plan ${String(R.plan).replace('.',',')} UF (mínimo 7%)`:'7%']);
   const afc=R.contrato==='plazo'?0:r(bC*0.006);D.splice(2,0,['Seguro de cesantía',afc,R.contrato==='plazo'?'plazo fijo: lo paga solo el empleador':'0,6%']);
   const trib=Math.max(0,imp-afp-Math.min(sal,r(bA*0.07))-afc),iu=impUnico(trib,Q.utm);D.splice(3,0,['Impuesto único',iu,iu?'':'exento']);
-  const ant=S.anticipos.filter(a=>a.p===pn&&a.ym===ym).reduce((s,a)=>s+a.monto,0),cons=S.consumos.filter(c=>c.p===pn&&ymOf(c.d)===ym).reduce((s,c)=>s+consCalc(c).tot,0);
+  const ant=S.anticipos.filter(a=>a.p===pn&&a.ym===ym).reduce((s,a)=>s+a.monto,0),cons=consNeto(pn,ym);
   if(ant)D.push(['Anticipo',ant,'']);if(cons)D.push(['Consumo',cons,'']);
   const tH=imp+NI.reduce((s,x)=>s+x[1],0),tD=D.reduce((s,x)=>s+x[1],0);
   return {H,NI,D,imp,tH,tD,liq:tH-tD,vh,vx,ft,q};}
@@ -2787,7 +2825,7 @@ function api(method,body){const post=b=>fetch(CONF.url,{method:'POST',body:JSON.
     window.__scriptViejo=true;const sep=CONF.url.includes('?')?'&':'?';
     return fetch(CONF.url+sep+'key='+encodeURIComponent(CONF.key)+'&t='+Date.now()).then(x=>x.json());});}
 function applyState(st){S.personas=st.personas||[];S.turnos=st.turnos||[];S.meses=(st.meses&&st.meses.length?st.meses:S.meses).slice().sort();S.metas=Object.assign({},S.metas,st.metas||{});
-  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.obs=st.obs||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};
+  S.nov=st.nov||[];S.feriados=st.feriados||S.feriados;S.extras=st.extras||[];S.anticipos=st.anticipos||[];S.consumos=st.consumos||[];S.cerrados=st.cerrados||{};S.limpieza=st.limpieza||null;S.reservas=st.reservas||[];S.plantilla=st.plantilla||{};S.consPagos=st.consPagos||[];S.obs=st.obs||{};S.legal=st.legal||null;S.inventario=st.inventario||{prods:[],conteos:[]};
   S.notasMes=st.notasMes||(st.notas&&Object.keys(st.notas).length?{[S.meses[0]]:st.notas}:{});S.guardado=st.guardado||null;
   S.personas.forEach(p=>{if(!('desde' in p))p.desde=null;if(!('hasta' in p))p.hasta=null;if(!('vac' in p))p.vac=null;});
   S.turnos.forEach((t,i)=>{if(!t.id)t.id='t'+i;});normReps();
